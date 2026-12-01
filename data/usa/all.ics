@@ -23,8 +23,8 @@ DTSTART:20260301T220000Z
 DTEND:20260302T000000Z
 SUMMARY:FT: USA Women vs Argentina 2–0
 LOCATION:GEODIS Park\, Nashville\, Tennessee
-DESCRIPTION:SheBelieves Cup · 2026 SheBelieves Cup\nhttps://jerredcook.gi
- thub.io/wc2026/
+DESCRIPTION:HerLENS Cup · 2026 SheBelieves Cup\nhttps://jerredcook.github
+ .io/wc2026/
 END:VEVENT
 BEGIN:VEVENT
 UID:usa-401846989@capday
@@ -33,8 +33,8 @@ DTSTART:20260304T234500Z
 DTEND:20260305T014500Z
 SUMMARY:FT: USA Women vs Canada 1–0
 LOCATION:ScottsMiracle-Gro Field\, Columbus\, Ohio
-DESCRIPTION:SheBelieves Cup · 2026 SheBelieves Cup\nhttps://jerredcook.gi
- thub.io/wc2026/
+DESCRIPTION:HerLENS Cup · 2026 SheBelieves Cup\nhttps://jerredcook.github
+ .io/wc2026/
 END:VEVENT
 BEGIN:VEVENT
 UID:usa-401846991@capday
@@ -43,8 +43,8 @@ DTSTART:20260307T203000Z
 DTEND:20260307T223000Z
 SUMMARY:FT: USA Women vs Colombia 1–0
 LOCATION:Sports Illustrated Stadium\, Harrison\, New Jersey
-DESCRIPTION:SheBelieves Cup · 2026 SheBelieves Cup\nhttps://jerredcook.gi
- thub.io/wc2026/
+DESCRIPTION:HerLENS Cup · 2026 SheBelieves Cup\nhttps://jerredcook.github
+ .io/wc2026/
 END:VEVENT
 BEGIN:VEVENT
 UID:usa-401857906@capday
@@ -270,6 +270,36 @@ SUMMARY:USA Women vs Panama
 LOCATION:Dignity Health Sports Park\, Carson\, California
 DESCRIPTION:Women's International Friendly\nWatch: TNT / truTV / HBO Max 
  / Universo / Peacock\nhttps://jerredcook.github.io/wc2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:usa-401937556@capday
+DTSTAMP:20270228T190000Z
+DTSTART:20270228T190000Z
+DTEND:20270228T210000Z
+SUMMARY:USA Women vs Canada
+LOCATION:Inter&Co Stadium\, Orlando\, Florida
+DESCRIPTION:HerLENS Cup · 2027 HerLENS Cup\nhttps://jerredcook.github.io/
+ wc2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:usa-401937559@capday
+DTSTAMP:20270304T000000Z
+DTSTART:20270304T000000Z
+DTEND:20270304T020000Z
+SUMMARY:USA Women vs South Korea
+LOCATION:TQL Stadium\, Cincinnati\, Ohio
+DESCRIPTION:HerLENS Cup · 2027 HerLENS Cup\nhttps://jerredcook.github.io/
+ wc2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:usa-401937552@capday
+DTSTAMP:20270306T203000Z
+DTSTART:20270306T203000Z
+DTEND:20270306T223000Z
+SUMMARY:USA Women vs Japan
+LOCATION:Sports Illustrated Stadium\, Harrison\, New Jersey
+DESCRIPTION:HerLENS Cup · 2027 HerLENS Cup\nhttps://jerredcook.github.io/
+ wc2026/
 END:VEVENT
 BEGIN:VEVENT
 UID:usa-401935564@capday
