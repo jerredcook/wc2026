@@ -1,7 +1,13 @@
 {
  "chapters": {
   "middlesex-county": {
-   "notes": [],
+   "notes": [
+    {
+     "date": "2026-12-01",
+     "text": "There is no official watch party for this match.",
+     "official": false
+    }
+   ],
    "songs": [
     {
      "title": "We Love Ya",
