@@ -8,7 +8,9 @@
 /* The app's version. This line is the only place the number lives: the footer,
    the anonymous error reports and the release check all read it from here.
    "-pre" means "on the way to that version, not released yet". See CHANGELOG.md. */
-const VERSION = "0.3.1";
+const VERSION = "0.3.2";
+/* The feed shortens Telemundo to "Tele", which reads as a typo. Every place a channel is drawn goes through this. */
+const tvName = x => (x === "Tele" ? "Telemundo" : String(x));
 
 /* W / D / L from one side's point of view; a level score with a shootout goes to the shootout winner. */
 const outcome = (us, them, pen) => us > them ? "W" : us < them ? "L" : pen ? (pen[0] > pen[1] ? "W" : "L") : "D";
@@ -294,5 +296,5 @@ function parseTables(T) {
 }
 
 if (typeof module === "object" && module.exports) {
-  module.exports = { VERSION, outcome, norm, winExpectancy, COMPS, compInfo, matchLine, callVerdict, formScore, parseSummary, cleanName, packChallenge, parseChallenge, mergeRivals, callDistance, rankCalls, MAX_RIVALS, MAX_NAME, factOrder, statsReady, callPoints, callRecord, WORLD, worldLeagues, parseBoard, boardActive, parseTables };
+  module.exports = { VERSION, tvName, outcome, norm, winExpectancy, COMPS, compInfo, matchLine, callVerdict, formScore, parseSummary, cleanName, packChallenge, parseChallenge, mergeRivals, callDistance, rankCalls, MAX_RIVALS, MAX_NAME, factOrder, statsReady, callPoints, callRecord, WORLD, worldLeagues, parseBoard, boardActive, parseTables };
 }

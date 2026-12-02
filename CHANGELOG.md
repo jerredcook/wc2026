@@ -11,6 +11,11 @@ How the numbers work, for a version like 0.1.2:
 
 Schedules, squads, scores and rankings refresh on their own all day. Those are content updates, not new versions, and are not listed here.
 
+## 0.3.2 — 2026-12-01
+
+- **Where to watch, up top.** The watch party card at the top of the page now names the channels showing the match ("Watch on Paramount+"), so you no longer have to scroll down to the match card to find them.
+- **Telemundo by name.** The channel list used to shorten Telemundo to "Tele". It now reads "Telemundo".
+
 ## 0.3.1 — 2026-11-25
 
 - **A match with no official watch party.** The chapter's leaders can now mark a match as having no official watch party. The card still shows where the chapter usually watches, with the leaders' note, but no longer calls it an official watch party.

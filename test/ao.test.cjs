@@ -135,6 +135,24 @@ async function aoPage() {
   return p;
 }
 
+test("ao page: the watch party card names the channels showing the match, until it is over", async () => {
+  const p = await aoPage(), line = () => (/<div class="aotv">(.*?)<\/div>/.exec(p.html("aoWatch")) || [])[1];
+  p.run("focus().tv = ['TNT', 'Tele', '<i>x</i>']; renderWatch()");
+  assert.equal(line(), "📺 Watch on <b>TNT</b>, <b>Telemundo</b>, <b>&lt;i&gt;x&lt;/i&gt;</b>", "the feed's names as plain text, Telemundo spelled out");
+  assert.ok(p.html("aoWatch").indexOf('class="aotv"') < p.html("aoWatch").indexOf('class="aohome"'), "above the chapter's block, on the first screen");
+  p.run("S.live[focus().id] = { state: 'in', tv: ['Paramount+'] }; renderWatch()");
+  assert.equal(line(), "📺 Watch on <b>Paramount+</b>", "the live feed's channels win when it names any");
+  p.run("S.live[focus().id] = { state: 'in', tv: [] }; renderWatch()");
+  assert.match(line(), /TNT/, "and the schedule's are kept when it names none");
+  p.run("S.live[focus().id] = { state: 'post', tv: ['Paramount+'] }; renderWatch()");
+  assert.equal(line(), undefined, "nothing to watch once the match is over");
+  p.run("delete S.live[focus().id]; focus().tv = []; renderWatch()");
+  assert.equal(line(), undefined, "and no empty line before the channels are announced");
+  p.run("focus().tv = 'Fox'; renderWatch()");
+  assert.equal(line(), undefined, "a malformed list draws nothing");
+  assert.match(p.text("aoWatch"), /Your chapter · official watch party AO Central New Jersey/, "the rest of the card is untouched");
+});
+
 test("ao page: the watch party card lists every chapter's party for the match, nearest first", async () => {
   const p = await aoPage(), t = p.text("aoWatch");
   assert.match(t, /Your chapter · official watch party AO Central New Jersey Hailey's Harp & Pub 400 Main St, Metuchen, NJ/);

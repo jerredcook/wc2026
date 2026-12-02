@@ -325,6 +325,7 @@ dialog input{display:block;width:100%;margin:8px 0 12px;padding:10px;border:1px 
 .aoacts{display:flex;gap:8px;flex:1 0 100%}
 .aoacts .btn{background:var(--card);flex:1 1 0;text-align:center;padding:9px 10px}
 .aonear{font-size:12.5px;font-weight:700;color:var(--good);margin-top:4px}
+.aotv{font-size:12.5px;color:var(--ink2);margin-top:4px;line-height:1.45}.aotv b{color:var(--ink);font-weight:700}
 .aonotes{flex:1 0 100%;background:var(--card);border-left:3px solid var(--red);border-radius:8px;padding:8px 10px}
 .aonote{font-size:13.5px;line-height:1.4;margin-top:3px;overflow-wrap:anywhere}
 .aosong{border-bottom:1px solid var(--line)}
@@ -885,7 +886,7 @@ function renderHero() {
   const tv = (L.tv && L.tv.length ? L.tv : m.tv) || [];
   const first = /2nd/i.test(m.leg) && d.results.find(r => r.opp.id === m.opp.id && r.lg === m.lg && D(m.date) - D(r.date) < 12 * 864e5);
   const rows = [], ci = compInfo(m);
-  const watchHtml = st === "post" ? "" : `<div class="watch"><span class="exl">Watch on</span>${tv.length ? tv.map(t => `<span class="chip">${h(t)}</span>`).join("") : `<span style="color:var(--ink3);font-size:13px">to be announced</span>`}</div>`;
+  const watchHtml = st === "post" ? "" : `<div class="watch"><span class="exl">Watch on</span>${tv.length ? tv.map(t => `<span class="chip">${h(tvName(t))}</span>`).join("") : `<span style="color:var(--ink3);font-size:13px">to be announced</span>`}</div>`;
   if (first) rows.push(`<div class="mrow"><span class="lab">First leg</span><span>USA ${first.us}–${first.them} ${h(m.opp.name)} &middot; ${fmtShort(first.date)}</span></div>`);
   if (L.series) rows.push(`<div class="mrow"><span class="lab">Series</span><span>${h(L.series)}</span></div>`);
 
@@ -1102,7 +1103,7 @@ function addCal(id) {
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//AO Matchday//EN", "BEGIN:VEVENT",
     "UID:usa-" + m.id + "@capday", "DTSTAMP:" + z(Date.now()), "DTSTART:" + z(m.date), "DTEND:" + z(D(m.date).getTime() + 2 * 36e5),
     "SUMMARY:" + title, "LOCATION:" + [m.venue, m.city].filter(Boolean).join(", ").replace(/,/g, "\\,"),
-    "DESCRIPTION:" + [[m.comp, m.round, m.leg].filter(Boolean).join(" · "), m.tv.length ? "Watch: " + m.tv.join(" / ") : ""].filter(Boolean).join("\\n").replace(/,/g, "\\,"),
+    "DESCRIPTION:" + [[m.comp, m.round, m.leg].filter(Boolean).join(" · "), m.tv.length ? "Watch: " + m.tv.map(tvName).join(" / ") : ""].filter(Boolean).join("\\n").replace(/,/g, "\\,"),
     "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
@@ -1198,7 +1199,7 @@ function renderFixtures() {
     `<div class="m tap" role="button" tabindex="0" onclick="pickTeam('${t}')"><div class="md">${fmtShort(m.date)}<small>${fmtTime(m.date)}</small></div>
       <div><div class="mt"><span class="wm" title="${NAME[t]}">${NAME[t][0]}</span>${img(m.opp.logo, "")}${m.ha === "H" ? "vs" : "at"} ${h(m.opp.name)}</div>
       <div class="ms">${ctag(m)} ${h([compLine(m), m.city].filter(Boolean).join(" · "))}</div>${fixtureNote(m)}
-      ${m.tv.length ? `<div class="chips" style="margin-top:5px">${m.tv.map(x => `<span class="chip">${h(x)}</span>`).join("")}</div>` : ""}</div><span></span></div>`).join("") +
+      ${m.tv.length ? `<div class="chips" style="margin-top:5px">${m.tv.map(x => `<span class="chip">${h(tvName(x))}</span>`).join("")}</div>` : ""}</div><span></span></div>`).join("") +
     `<div class="acts"><button class="btn" onclick="openSub()">📅 Add all matches to my calendar</button></div>` + aheadHtml());
 }
 /* Dates further out than the fixture feed knows (hand-written, data/usa/ahead.json). */

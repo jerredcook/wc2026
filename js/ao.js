@@ -102,12 +102,15 @@ function renderWatch() {
   const notes = aoNotes(m).map(n => `<div class="aonote">${h(n.text)}</div>`).join("");
   const said = notes ? `<div class="aonotes"><div class="kicker">From the chapter</div>${notes}</div>` : "";
   const title = (m.ha === "H" ? "USA vs " : "USA at ") + m.opp.name + (S.team === "women" ? " (W)" : "");
+  /* Where to watch from home: the same channels the match card names, here on the first screen. Nothing once the match is over, or before they are announced. */
+  const now = S.live[m.id] || {}, tv = (now.state || m.state) === "post" ? [] : (Array.isArray(now.tv) && now.tv.length ? now.tv : Array.isArray(m.tv) ? m.tv : []);
   const all = aoParties(m), home = all.find(x => x.c.slug === AO.home), rest = all.filter(x => x.c.slug !== AO.home);
   const hc = aoChapter(AO.home);
   /* Closed, the card is the one thing a member needs: where their own chapter is watching. Every other party in the country folds away under it. */
   el.innerHTML = `<div class="card aocard">
     <div class="kicker">Watch with American Outlaws</div>
     <div class="cnote" style="margin:2px 0 0">${h(title)} · ${h(fmtDay(m.date))} · ${h(fmtTime(m.date))}</div>
+    ${tv.length ? `<div class="aotv">📺 Watch on ${tv.map(x => `<b>${h(tvName(x))}</b>`).join(", ")}</div>` : ""}
     ${aoNear(m) != null ? `<div class="aonear">🚗 You could go: ${h(m.venue)} is ${h(aoNearText(aoNear(m)).replace(/^[AI]/, c => c.toLowerCase()))}.</div>` : ""}
     ${home ? `<div class="aohome">${aoCrest(home.c)}<div class="aot"><div class="kicker" style="color:var(--red)">Your chapter${home.p.official && !aoNotOfficial(m) ? " · official watch party" : ""}</div>
         <div class="aon big">${h(aoName(home.c))}</div><b>${h(home.p.venue)}</b>${home.p.address ? `<small>${h(home.p.address)}</small>` : ""}</div>
