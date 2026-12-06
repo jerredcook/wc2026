@@ -27,4 +27,25 @@ DESCRIPTION:USMNT vs Jamaica · AO Orlando watch party
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
+BEGIN:VEVENT
+UID:ao-orlando-20270228T1900Z-1@capday
+DTSTAMP:20270228T190000Z
+DTSTART:20270228T190000Z
+DTEND:20270228T210000Z
+SUMMARY:USWNT vs Canada · AO Orlando watch party
+LOCATION:Ivanhoe Park Lager House\, 23 N Orange Blossom Trl\, Orlando\, F
+ L\, 32805
+DESCRIPTION:Official American Outlaws watch party.\nhttps://theamericanou
+ tlaws.com/chapters/orlando
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:USWNT vs Canada · AO Orlando watch party
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:USWNT vs Canada · AO Orlando watch party
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
 END:VCALENDAR
