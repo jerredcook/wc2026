@@ -429,11 +429,16 @@ async function build(key) {
   if (!fixtures.length && !results.length) throw new Error("no matches in the schedule feed");
   console.log(`  ${fixtures.length} fixtures, ${results.length} results`);
 
+  let prev = null;
+  try { prev = JSON.parse(await readFile(join(ROOT, "data", "usa", key + ".json"), "utf8")); } catch { /* first run */ }
+
   /* Squads: the next fixture's competition first (the current call-up list),
-     then the standing squads. Union by athlete id; `cur` marks the current one. */
+     then the standing squads, then the competitions just played. Union by
+     athlete id; `cur` marks the current one. */
   const next = fixtures[0];
-  let players = await squadPool(T.id, [...new Set([next && next.lg, ...T.squads].filter(Boolean))], next && next.lg);
-  if (players.length < 11) throw new Error("squad feed returned only " + players.length + " players");
+  const got = squadOrPrev(await squadPool(T.id, squadSlugs(next, T.squads, results), next && next.lg), prev);
+  let players = got.players;
+  if (got.thin) console.warn("  ! " + got.thin + " — keeping last run's players, so the matches and results are still written");
 
   /* Wikipedia decides who is in the pool (called up / recent call-ups) and
      supplies caps; ESPN players are matched by name for their club form. If
@@ -457,9 +462,6 @@ async function build(key) {
     squadNote = w.note; capsAsOf = w.asOf;
     console.log(`  wikipedia: ${players.filter(p => p.called).length} called up + ${players.filter(p => !p.called).length} recent; ${matched} matched to club form; caps as of ${capsAsOf || "?"}`);
   } catch (e) { console.warn("  ! wikipedia squad: " + e.message + " — using the feed's squad list"); }
-
-  let prev = null;
-  try { prev = JSON.parse(await readFile(join(ROOT, "data", "usa", key + ".json"), "utf8")); } catch { /* first run */ }
 
   /* Players the squad feed does not list: look their clubs up. If that fails
      for a player this time, last run's answer for him stands. */
@@ -510,6 +512,28 @@ async function build(key) {
   CAL[key] = calEvents(T.label, fixtures, results);
   await writeFile(join(ROOT, "data", "usa", key + ".ics"), ics(`AO Matchday — USA ${T.label}`, CAL[key]));
   console.log(`  wrote data/usa/${key}.json (${players.filter(p => p.club).length}/${players.length} players with club form)`);
+  /* The file is written, but the run still fails, so that an empty squad feed is seen and not lived with. */
+  if (got.thin) throw new Error(got.thin + " (the matches and results were written; the players are last run's)");
+}
+
+/* Which competitions' squad lists to read. The next fixture's comes first, then
+   the standing ones, then those of the latest results. That last part matters
+   when a tournament ends: the next fixture is then a friendly months away, and
+   the feed's friendly list can be empty (the women's was on 2026-11-28 and
+   2026-12-06), while the tournament's list still names the squad. */
+export function squadSlugs(next, standing, results) {
+  return [...new Set([next && next.lg, ...(standing || []), ...(results || []).slice(0, 3).map(m => m && m.lg)].filter(Boolean))];
+}
+
+/* Fewer than eleven players is not a squad. Last run's players then stand, so
+   that a squad feed with nothing in it cannot also stop the matches and results
+   being written; `thin` says what happened and the run is failed at the end.
+   With no earlier file to fall back on there is nothing to write. */
+export function squadOrPrev(players, prev) {
+  if (players.length >= 11) return { players, thin: "" };
+  const thin = "squad feed returned only " + players.length + " players";
+  if (!prev || !Array.isArray(prev.pool) || prev.pool.length < 11) throw new Error(thin);
+  return { players: prev.pool.map(p => ({ ...p })), thin };
 }
 
 /* ── Calendar feeds ──────────────────────────────────────────────────────────

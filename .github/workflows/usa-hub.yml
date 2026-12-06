@@ -36,7 +36,12 @@ jobs:
 
       # The data is only committed if the whole test suite passes with it.
       - name: Check the data and the app against it
-        run: node --test
+        # Tried twice, as the deploy does: on the hosted runner the browser the layout tests need sometimes does not
+        # answer in time (on 2026-12-06 that alone stopped a listings refresh). A real fault fails both times.
+        run: |
+          node --test && exit 0
+          echo "::warning::The tests failed once. Trying a second time before giving up."
+          node --test
 
       # GitHub pauses scheduled workflows after 60 days without repository
       # activity (this is what silently froze the rankings in 2026). In a long

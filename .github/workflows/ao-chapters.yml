@@ -36,7 +36,12 @@ jobs:
 
       # The listings are only committed if the whole test suite passes with them.
       - name: Check the listings and the app against them
-        run: node --test
+        # Tried twice, as the deploy does: on the hosted runner the browser the layout tests need sometimes does not
+        # answer in time (on 2026-12-06 that alone stopped a listings refresh). A real fault fails both times.
+        run: |
+          node --test && exit 0
+          echo "::warning::The tests failed once. Trying a second time before giving up."
+          node --test
 
       - name: Commit changed listings
         id: commit

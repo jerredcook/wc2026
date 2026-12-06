@@ -47,7 +47,12 @@ jobs:
       # and a note that is committed but cannot be deployed would also hold up every later data refresh.
       - name: Check the notes and the app against them
         if: steps.diff.outputs.changed == 'true'
-        run: node --test
+        # Tried twice, as the deploy does: on the hosted runner the browser the layout tests need sometimes does not
+        # answer in time (on 2026-12-06 that alone stopped a listings refresh). A real fault fails both times.
+        run: |
+          node --test && exit 0
+          echo "::warning::The tests failed once. Trying a second time before giving up."
+          node --test
 
       - name: Commit changed notes
         id: commit

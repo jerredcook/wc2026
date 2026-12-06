@@ -2,7 +2,7 @@
    the validation gate that stops thin data replacing good data. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { wikiPlayer, unwiki, nameKey, ics, calEvents, validate, stamp, CHECK_EVERY, clubKey, indexClubs, findAthlete, keepPrevClubs, venueAt } from "../scripts/build-usa.mjs";
+import { wikiPlayer, unwiki, nameKey, ics, calEvents, validate, stamp, CHECK_EVERY, clubKey, indexClubs, findAthlete, keepPrevClubs, venueAt, squadSlugs, squadOrPrev } from "../scripts/build-usa.mjs";
 
 test("wikiPlayer: a called-up player row", () => {
   const p = wikiPlayer("{{nat fs g player|no=|pos=DF|name={{sortname|Antonee|Robinson}}|age={{birth date and age|1997|8|8}}|caps=62|goals=5|club=[[Fulham F.C.|Fulham]]|clubnat=ENG}}", true);
@@ -95,6 +95,29 @@ test("stamp: 'updated' moves only when the content changes; 'checked' is refresh
 });
 
 /* ── Club lookup for players the squad feed does not list ── */
+test("squad sources: the next fixture's competition, the standing ones, then the competitions just played", () => {
+  const friendly = { lg: "fifa.friendly.w" }, cup = { lg: "concacaf.womens.championship" };
+  // What broke on 2026-12-06: the tournament is over, the next fixture is a friendly, and the friendly list is empty.
+  assert.deepEqual(squadSlugs(friendly, ["fifa.friendly.w"], [cup, cup, cup, { lg: "fifa.wwc" }]), ["fifa.friendly.w", "concacaf.womens.championship"],
+    "the tournament just played is asked too, each list once, and only the three latest results count");
+  assert.deepEqual(squadSlugs(cup, ["fifa.friendly.w"], [cup, friendly]), ["concacaf.womens.championship", "fifa.friendly.w"], "the next fixture's list comes first: it marks the current squad");
+  assert.deepEqual(squadSlugs(undefined, ["fifa.friendly", "fifa.world"], []), ["fifa.friendly", "fifa.world"], "no fixture and no results: the standing lists");
+  assert.deepEqual(squadSlugs(null, null, [null, {}, { lg: "" }, { lg: "x" }]), [], "a result without a competition adds nothing, and one past the third is not read");
+});
+
+test("squad: a feed with fewer than eleven players keeps last run's, and says so", () => {
+  const eleven = Array.from({ length: 11 }, (_, i) => ({ id: "" + i, name: "P" + i, pos: "M", rec: [] }));
+  const full = squadOrPrev(eleven, null);
+  assert.equal(full.players, eleven); assert.equal(full.thin, "");
+  const prev = { pool: Array.from({ length: 30 }, (_, i) => ({ id: "o" + i, name: "Old " + i, pos: "D", rec: [{ r: "W" }] })) };
+  const kept = squadOrPrev([], prev);
+  assert.equal(kept.thin, "squad feed returned only 0 players");
+  assert.deepEqual(kept.players, prev.pool); assert.notEqual(kept.players[0], prev.pool[0], "copies, so the old file's own entries are not altered");
+  assert.equal(squadOrPrev(eleven.slice(0, 10), prev).players.length, 30, "ten is still not a squad");
+  for (const none of [null, {}, { pool: "x" }, { pool: eleven.slice(0, 10) }])
+    assert.throws(() => squadOrPrev([], none), /squad feed returned only 0 players/, "with no earlier squad to keep, nothing is written");
+});
+
 test("clubKey: the same club written two ways gives the same key", () => {
   assert.equal(clubKey("St. Louis City SC"), clubKey("St. Louis CITY SC"));
   assert.equal(clubKey("Gotham FC"), clubKey("NJ/NY Gotham FC"));
