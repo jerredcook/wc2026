@@ -2,7 +2,7 @@
    the validation gate that stops thin data replacing good data. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { wikiPlayer, unwiki, nameKey, ics, calEvents, validate, stamp, CHECK_EVERY, clubKey, indexClubs, findAthlete, keepPrevClubs, venueAt, squadSlugs, squadOrPrev } from "../scripts/build-usa.mjs";
+import { wikiPlayer, unwiki, nameKey, ics, calEvents, validate, stamp, CHECK_EVERY, clubKey, indexClubs, findAthlete, keepPrevClubs, venueAt, squadSlugs, squadOrPrev, wikiFromPrev } from "../scripts/build-usa.mjs";
 
 test("wikiPlayer: a called-up player row", () => {
   const p = wikiPlayer("{{nat fs g player|no=|pos=DF|name={{sortname|Antonee|Robinson}}|age={{birth date and age|1997|8|8}}|caps=62|goals=5|club=[[Fulham F.C.|Fulham]]|clubnat=ENG}}", true);
@@ -116,6 +116,20 @@ test("squad: a feed with fewer than eleven players keeps last run's, and says so
   assert.equal(squadOrPrev(eleven.slice(0, 10), prev).players.length, 30, "ten is still not a squad");
   for (const none of [null, {}, { pool: "x" }, { pool: eleven.slice(0, 10) }])
     assert.throws(() => squadOrPrev([], none), /squad feed returned only 0 players/, "with no earlier squad to keep, nothing is written");
+});
+
+test("squad article unread: last run's call-ups, caps and note stand", () => {
+  const pool = [...Array.from({ length: 11 }, (_, i) => ({ id: "" + i, name: "Called " + i, pos: "D", age: 25, caps: 10 + i, goals: i, called: true, cur: true, flag: i ? "" : "INJ", latest: "",
+    club: { id: "9", name: "A Club", abbr: "AC", logo: "x" }, rec: [{ d: "2026-11-01T00:00Z" }], inj: !i })),
+    { id: "w-recent-one", name: "Recent One", pos: "F", age: null, caps: 1, goals: 0, called: false, cur: false, flag: "", latest: "v CAN, October 6, 2026", club: null, rec: [], inj: false }, null, { pos: "M" }];
+  const w = wikiFromPrev({ pool, squadNote: "The following 24 players were called up.", capsAsOf: "November 17, 2026" });
+  assert.equal(w.note, "The following 24 players were called up."); assert.equal(w.asOf, "November 17, 2026");
+  assert.equal(w.players.length, 12, "every named player, called up or recent");
+  assert.deepEqual(w.players[0], { name: "Called 0", pos: "D", age: 25, caps: 10, goals: 0, called: true, flag: "INJ", latest: "", wclub: "A Club" }, "what the article gives, and nothing of the club form, which is read fresh");
+  assert.deepEqual(w.players[11], { name: "Recent One", pos: "F", age: null, caps: 1, goals: 0, called: false, flag: "", latest: "v CAN, October 6, 2026", wclub: "" });
+  // A file that was itself made from the feed's bare list (nobody marked as called up) is not an answer to keep.
+  for (const prev of [null, {}, { pool: "x" }, { pool: pool.slice(0, 10) }, { pool: pool.slice(0, 11).map(p => ({ ...p, called: undefined })) }, { pool: pool.slice(0, 11).map(p => ({ ...p, called: "true" })) }])
+    assert.equal(wikiFromPrev(prev), null);
 });
 
 test("clubKey: the same club written two ways gives the same key", () => {

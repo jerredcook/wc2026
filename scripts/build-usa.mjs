@@ -443,10 +443,15 @@ async function build(key) {
   /* Wikipedia decides who is in the pool (called up / recent call-ups) and
      supplies caps; ESPN players are matched by name for their club form. If
      the article can't be read, the ESPN list stands as before. */
-  let squadNote = "", capsAsOf = "";
+  let squadNote = "", capsAsOf = "", w = null;
   try {
-    const w = await wikiSquad(T.wiki);
+    w = await wikiSquad(T.wiki);
     if (w.players.filter(p => p.called).length < 11) throw new Error("only " + w.players.length + " players parsed");
+  } catch (e) {
+    w = wikiFromPrev(prev);
+    console.warn("  ! wikipedia squad: " + e.message + (w ? " — keeping last run's call-ups and caps" : " — using the feed's squad list"));
+  }
+  if (w) {
     const byName = new Map(players.map(p => [nameKey(p.name), p]));
     const byLast = new Map(); for (const p of players) { const k = nameKey(p.name).split(" ").pop(); byLast.set(k, byLast.has(k) ? null : p); }
     let matched = 0;
@@ -461,7 +466,7 @@ async function build(key) {
     players.sort((a, b) => (b.called - a.called) || order[a.pos] - order[b.pos] || (b.caps || 0) - (a.caps || 0));
     squadNote = w.note; capsAsOf = w.asOf;
     console.log(`  wikipedia: ${players.filter(p => p.called).length} called up + ${players.filter(p => !p.called).length} recent; ${matched} matched to club form; caps as of ${capsAsOf || "?"}`);
-  } catch (e) { console.warn("  ! wikipedia squad: " + e.message + " — using the feed's squad list"); }
+  }
 
   /* Players the squad feed does not list: look their clubs up. If that fails
      for a player this time, last run's answer for him stands. */
@@ -523,6 +528,22 @@ async function build(key) {
    2026-12-06), while the tournament's list still names the squad. */
 export function squadSlugs(next, standing, results) {
   return [...new Set([next && next.lg, ...(standing || []), ...(results || []).slice(0, 3).map(m => m && m.lg)].filter(Boolean))];
+}
+
+/* When the squad article cannot be read, last run's answer stands: who is called
+   up, their caps and goals, and the note, rebuilt from the file already written;
+   club form is still read fresh. Wikipedia answers "too many requests" to the
+   hosted runner on some runs, and falling back to the feed's bare list took the
+   men's pool from 52 players with caps to 38 without (2026-12-05 and 12-06).
+   Null when the earlier file was not made from the article either. */
+export function wikiFromPrev(prev) {
+  const pool = prev && Array.isArray(prev.pool) ? prev.pool.filter(p => p && p.name) : [];
+  if (pool.filter(p => p.called === true).length < 11) return null;
+  return {
+    note: String(prev.squadNote || ""), asOf: String(prev.capsAsOf || ""),
+    players: pool.map(p => ({ name: p.name, pos: p.pos, age: p.age || null, caps: p.caps, goals: p.goals, called: p.called === true,
+      flag: p.flag || "", latest: p.latest || "", wclub: (p.club && p.club.name) || "" })),
+  };
 }
 
 /* Fewer than eleven players is not a squad. Last run's players then stand, so
