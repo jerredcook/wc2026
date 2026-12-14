@@ -7,22 +7,22 @@ X-WR-CALNAME:AO St. Louis watch parties
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:ao-st-louis-20261213T2030Z-0@capday
-DTSTAMP:20261213T203000Z
-DTSTART:20261213T203000Z
-DTEND:20261213T223000Z
-SUMMARY:USMNT vs Jamaica · AO St. Louis watch party
+UID:ao-st-louis-20270113T0300Z-0@capday
+DTSTAMP:20270113T030000Z
+DTSTART:20270113T030000Z
+DTEND:20270113T050000Z
+SUMMARY:USWNT vs Panama · AO St. Louis watch party
 LOCATION:Amsterdam Tavern\, 3175 Morganford Rd\, St. Louis\, MO\, 63116
 DESCRIPTION:Official American Outlaws watch party.\nhttps://theamericanou
  tlaws.com/chapters/st-louis
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:USMNT vs Jamaica · AO St. Louis watch party
+DESCRIPTION:USWNT vs Panama · AO St. Louis watch party
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:USMNT vs Jamaica · AO St. Louis watch party
+DESCRIPTION:USWNT vs Panama · AO St. Louis watch party
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
@@ -32,7 +32,7 @@ DTSTAMP:20270113T030000Z
 DTSTART:20270113T030000Z
 DTEND:20270113T050000Z
 SUMMARY:USWNT vs Panama · AO St. Louis watch party
-LOCATION:Amsterdam Tavern\, 3175 Morganford Rd\, St. Louis\, MO\, 63116
+LOCATION:The Sports Bra\, 7344 Manchester Rd\, Maplewood\, MO\, 63143
 DESCRIPTION:Official American Outlaws watch party.\nhttps://theamericanou
  tlaws.com/chapters/st-louis
 BEGIN:VALARM
@@ -47,22 +47,22 @@ TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ao-st-louis-20270113T0300Z-2@capday
-DTSTAMP:20270113T030000Z
-DTSTART:20270113T030000Z
-DTEND:20270113T050000Z
-SUMMARY:USWNT vs Panama · AO St. Louis watch party
-LOCATION:The Sports Bra\, 7344 Manchester Rd\, Maplewood\, MO\, 63143
+UID:ao-st-louis-20270228T1900Z-2@capday
+DTSTAMP:20270228T190000Z
+DTSTART:20270228T190000Z
+DTEND:20270228T210000Z
+SUMMARY:USWNT vs Canada · AO St. Louis watch party
+LOCATION:Amsterdam Tavern\, 3175 Morganford Rd\, St. Louis\, MO\, 63116
 DESCRIPTION:Official American Outlaws watch party.\nhttps://theamericanou
  tlaws.com/chapters/st-louis
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:USWNT vs Panama · AO St. Louis watch party
+DESCRIPTION:USWNT vs Canada · AO St. Louis watch party
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:USWNT vs Panama · AO St. Louis watch party
+DESCRIPTION:USWNT vs Canada · AO St. Louis watch party
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
@@ -72,7 +72,7 @@ DTSTAMP:20270228T190000Z
 DTSTART:20270228T190000Z
 DTEND:20270228T210000Z
 SUMMARY:USWNT vs Canada · AO St. Louis watch party
-LOCATION:Amsterdam Tavern\, 3175 Morganford Rd\, St. Louis\, MO\, 63116
+LOCATION:The Sports Bra\, 7344 Manchester Rd\, Maplewood\, MO\, 63143
 DESCRIPTION:Official American Outlaws watch party.\nhttps://theamericanou
  tlaws.com/chapters/st-louis
 BEGIN:VALARM
@@ -87,22 +87,42 @@ TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ao-st-louis-20270228T1900Z-4@capday
-DTSTAMP:20270228T190000Z
-DTSTART:20270228T190000Z
-DTEND:20270228T210000Z
-SUMMARY:USWNT vs Canada · AO St. Louis watch party
+UID:ao-st-louis-20270304T0000Z-4@capday
+DTSTAMP:20270304T000000Z
+DTSTART:20270304T000000Z
+DTEND:20270304T020000Z
+SUMMARY:USWNT vs Korea · AO St. Louis watch party
+LOCATION:Amsterdam Tavern\, 3175 Morganford Rd\, St. Louis\, MO\, 63116
+DESCRIPTION:Official American Outlaws watch party.\nhttps://theamericanou
+ tlaws.com/chapters/st-louis
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:USWNT vs Korea · AO St. Louis watch party
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:USWNT vs Korea · AO St. Louis watch party
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ao-st-louis-20270304T0000Z-5@capday
+DTSTAMP:20270304T000000Z
+DTSTART:20270304T000000Z
+DTEND:20270304T020000Z
+SUMMARY:USWNT vs Korea · AO St. Louis watch party
 LOCATION:The Sports Bra\, 7344 Manchester Rd\, Maplewood\, MO\, 63143
 DESCRIPTION:Official American Outlaws watch party.\nhttps://theamericanou
  tlaws.com/chapters/st-louis
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:USWNT vs Canada · AO St. Louis watch party
+DESCRIPTION:USWNT vs Korea · AO St. Louis watch party
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:USWNT vs Canada · AO St. Louis watch party
+DESCRIPTION:USWNT vs Korea · AO St. Louis watch party
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT

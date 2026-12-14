@@ -46,4 +46,24 @@ DESCRIPTION:USWNT vs Canada · AO Long Island watch party
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
+BEGIN:VEVENT
+UID:ao-long-island-20270304T0000Z-2@capday
+DTSTAMP:20270304T000000Z
+DTSTART:20270304T000000Z
+DTEND:20270304T020000Z
+SUMMARY:USWNT vs Korea · AO Long Island watch party
+LOCATION:The Main Event\, 1815 Broadhollow Rd\, Farmingdale\, NY\, 11735
+DESCRIPTION:Official American Outlaws watch party.\nhttps://theamericanou
+ tlaws.com/chapters/long-island
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:USWNT vs Korea · AO Long Island watch party
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:USWNT vs Korea · AO Long Island watch party
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
 END:VCALENDAR
