@@ -12,10 +12,9 @@ DTSTAMP:20270113T030000Z
 DTSTART:20270113T030000Z
 DTEND:20270113T050000Z
 SUMMARY:USWNT vs Panama · AO Atlanta watch party
-LOCATION:Fadó Irish Pub Midtown\, 933 Peachtree St NE\, Atlanta\, GA\, 30
- 309
-DESCRIPTION:Official American Outlaws watch party.\nhttps://theamericanou
- tlaws.com/chapters/atlanta
+LOCATION:Jolene Jolene\, 1963 Hosea L Williams Dr SE\, Atlanta\, GA\, 303
+ 17
+DESCRIPTION:https://theamericanoutlaws.com/chapters/atlanta
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:USWNT vs Panama · AO Atlanta watch party
@@ -45,6 +44,26 @@ END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:USWNT vs Canada · AO Atlanta watch party
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ao-atlanta-20270304T0000Z-2@capday
+DTSTAMP:20270304T000000Z
+DTSTART:20270304T000000Z
+DTEND:20270304T020000Z
+SUMMARY:USWNT vs Korea · AO Atlanta watch party
+LOCATION:Jolene Jolene\, 1963 Hosea L Williams Dr SE\, Atlanta\, GA\, 303
+ 17
+DESCRIPTION:https://theamericanoutlaws.com/chapters/atlanta
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:USWNT vs Korea · AO Atlanta watch party
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:USWNT vs Korea · AO Atlanta watch party
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
