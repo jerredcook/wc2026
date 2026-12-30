@@ -1,0 +1,75 @@
+name: Tournament data (Women's World Cup 2027)
+
+# Rebuilds data/cup/w2027.json, the tournament's teams, groups, stadiums and
+# matches, from ESPN's feed and FIFA's knockout schedule (scripts/build-cup.mjs),
+# and commits it when it changed: a kickoff moved, a channel added, a play-off
+# winner named. One request to the feed. The script leaves the previous file in
+# place and exits non-zero if the feed cannot be read or does not add up to the
+# tournament.
+
+on:
+  schedule:
+    - cron: "25 8 * * *"    # once a day while the tournament is months away (GitHub may run it hours late; that is fine for now)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  actions: write     # to start the deploy after committing (see "Publish the new data")
+
+concurrency:
+  group: cup
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+
+      - name: Read the tournament from the feed
+        run: node scripts/build-cup.mjs
+
+      # The data is only committed if the whole test suite passes with it.
+      - name: Check the data and the app against it
+        # Tried twice, as the deploy does: on the hosted runner the browser the layout tests need sometimes does not
+        # answer in time. A real fault fails both times.
+        run: |
+          node --test && exit 0
+          echo "::warning::The tests failed once. Trying a second time before giving up."
+          node --test
+
+      - name: Commit changed data
+        id: commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain data/cup)" ]; then
+            git add data/cup
+            git commit -m "Update tournament data ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git pull --rebase origin main
+            git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+            echo "Pushed updated data."
+          else
+            echo "No changes — nothing to commit."
+          fi
+
+      # A push made by a workflow does not start other workflows, so the deploy
+      # has to be started explicitly or the new data never reaches the live site.
+      - name: Publish the new data
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # GitHub sometimes answers this with a server error, so it is tried a few times.
+        run: |
+          for try in 1 2 3 4 5; do
+            gh workflow run deploy-pages.yml --ref main && exit 0
+            echo "Could not start the deploy (try $try of 5)."
+            if [ "$try" -lt 5 ]; then sleep $((try * 20)); fi
+          done
+          exit 1
