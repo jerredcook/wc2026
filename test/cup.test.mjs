@@ -33,7 +33,8 @@ test("cup: the 2027 feed builds the whole tournament", () => {
   }
   assert.equal(d.teams.length + d.open.length, 32);
   assert.equal(d.venues.length, 8);
-  assert.deepEqual(d.venues.map(v => v.city), ["Belo Horizonte", "Brasília", "Fortaleza", "Porto Alegre", "Recife", "Rio de Janeiro", "Salvador", "Sao Paulo"]);
+  assert.deepEqual(d.venues.filter(v => /^Est/.test(v.name)).map(v => v.name), ["Estádio Mineirão", "Estádio Beira-Rio", "Estádio do Maracanã"], "names the feed writes without accents are spelled out");
+  assert.deepEqual(d.venues.map(v => v.city), ["Belo Horizonte", "Brasília", "Fortaleza", "Porto Alegre", "Recife", "Rio de Janeiro", "Salvador", "São Paulo"]);
   assert.equal(new Set(d.matches.map(m => m.id)).size, 64, "no match twice");
   assert.deepEqual(d.matches.map(m => m.date), d.matches.map(m => m.date).slice().sort(), "in kickoff order");
   assert.ok(d.matches.every(m => m.tv.length && d.venues.some(v => v.id === m.venue)), "every match has a stadium and a channel");
@@ -46,7 +47,7 @@ test("cup: the United States' group and its three matches", () => {
   assert.equal(usa.group, "H");
   assert.deepEqual(H.teams.map(id => d.teams.find(t => t.id === id).name), ["Philippines", "Republic of Ireland", "Sweden", "United States"]);
   const mine = d.matches.filter(m => m.home === usa.id || m.away === usa.id);
-  assert.deepEqual(mine.map(m => [m.date, cityOf(d, m)]), [["2027-06-29T00:00Z", "Porto Alegre"], ["2027-07-04T19:00Z", "Sao Paulo"], ["2027-07-09T00:00Z", "Brasília"]]);
+  assert.deepEqual(mine.map(m => [m.date, cityOf(d, m)]), [["2027-06-29T00:00Z", "Porto Alegre"], ["2027-07-04T19:00Z", "São Paulo"], ["2027-07-09T00:00Z", "Brasília"]]);
   assert.ok(usa.logo.startsWith("https://"));
 });
 
@@ -73,8 +74,8 @@ test("cup: every knockout match is placed by its day and city and carries FIFA's
   assert.deepEqual(at(50), ["r16", "2027-07-10T19:00Z", "Recife", "1C v 2D"]);
   assert.deepEqual(at(56), ["r16", "2027-07-13T21:00Z", "Brasília", "1H v 2G"]);
   assert.deepEqual(at(58), ["qf", "2027-07-16T19:00Z", "Rio de Janeiro", "W53 v W54"]);
-  assert.deepEqual(at(61), ["sf", "2027-07-20T19:00Z", "Sao Paulo", "W57 v W58"]);
-  assert.deepEqual(at(63), ["third", "2027-07-24T19:00Z", "Sao Paulo", "L61 v L62"]);
+  assert.deepEqual(at(61), ["sf", "2027-07-20T19:00Z", "São Paulo", "W57 v W58"]);
+  assert.deepEqual(at(63), ["third", "2027-07-24T19:00Z", "São Paulo", "L61 v L62"]);
   assert.deepEqual(at(64), ["final", "2027-07-25T19:00Z", "Rio de Janeiro", "W61 v W62"]);
   assert.ok(ko.every(m => m.home === null && m.away === null), "no knockout team is known yet");
   assert.ok(d.matches.filter(m => !m.no).every(m => m.stage === "group"), "only knockout matches are numbered");

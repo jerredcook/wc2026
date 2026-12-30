@@ -388,7 +388,7 @@
  "venues": [
   {
    "id": "5109",
-   "name": "Estadio Mineirão",
+   "name": "Estádio Mineirão",
    "city": "Belo Horizonte"
   },
   {
@@ -403,7 +403,7 @@
   },
   {
    "id": "5376",
-   "name": "Estadio Beira-Rio",
+   "name": "Estádio Beira-Rio",
    "city": "Porto Alegre"
   },
   {
@@ -413,7 +413,7 @@
   },
   {
    "id": "5120",
-   "name": "Estadio do Maracana",
+   "name": "Estádio do Maracanã",
    "city": "Rio de Janeiro"
   },
   {
@@ -424,7 +424,7 @@
   {
    "id": "5375",
    "name": "Neo Química Arena",
-   "city": "Sao Paulo"
+   "city": "São Paulo"
   }
  ],
  "matches": [
@@ -1297,5 +1297,5 @@
    ]
   }
  ],
- "captured": "2026-12-30T21:50Z"
+ "captured": "2026-12-30T22:02Z"
 }

@@ -144,6 +144,12 @@ test("World Cup page: layout holds as it opens on a small phone", opts, async ()
 for (const w of [320, 360, 390, 768]) {
   test(`World Cup page: layout holds at ${w}px wide with every section opened`, opts, async () => checkLayout(await probe("url=/worldcup.html&w=" + w + "&expand=1&sections=" + WC_ALL)));
 }
+/* The Women's World Cup page: as it opens (sections folded), and with every section and its parts opened. */
+const CUP_IDS = "head,focus,groups,schedule,bracket,stadiums";
+test("Women's World Cup page: layout holds as it opens on a small phone", opts, async () => checkLayout(await probe("url=/womens-world-cup.html&w=360&sections=" + CUP_IDS)));
+for (const w of [320, 360, 390, 768]) {
+  test(`Women's World Cup page: layout holds at ${w}px wide with every section opened`, opts, async () => checkLayout(await probe("url=/womens-world-cup.html&w=" + w + "&open=1&sections=" + CUP_IDS)));
+}
 test("a challenge link opens on the friend's call, in a real browser", opts, async () => {
   const men = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "usa", "men.json"), "utf8")), m = men.fixtures[0];
   if (!m) return;   // nothing scheduled: there is no match to challenge on

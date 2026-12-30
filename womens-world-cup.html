@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Women's World Cup 2027 — AO Matchday</title>
+<meta name="description" content="The 2027 Women's World Cup in Brazil: the eight groups, all 64 matches in your own time zone, and the road to the final. Unofficial fan page.">
+<!-- A first look, not yet linked from the app: kept out of search engines until it is. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://jerredcook.github.io/wc2026/womens-world-cup.html">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15161a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="ao-icon-192.png">
+<link rel="apple-touch-icon" href="ao-touch-icon.png">
+<script>
+/* Same theme preference as the rest of the app: saved choice, else the system's. */
+(function(){try{var p=JSON.parse(localStorage.getItem("wc2026.prefs.v1")||"{}");var t=p.theme;
+if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";
+if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+</script>
+<style>
+:root{
+  --bg:#f5f5f7;--card:#fff;--ink:#1a1a1a;--ink2:#555;--ink3:#8a8a8f;--line:#ececf0;--chip:#f1f2f5;
+  --navy:#0b2a5b;--red:#c8102e;--good:#0d6b52;--goodbg:#e2f5ee;--warn:#b07a00;--warnbg:#fbf1d6;
+  --shadow:0 1px 3px rgba(0,0,0,.08);
+}
+html[data-theme="dark"]{
+  --bg:#15161a;--card:#1e2026;--ink:#e9eaed;--ink2:#b4b8c0;--ink3:#80868f;--line:#2a2d35;--chip:#272a32;
+  --navy:#8fb4ff;--red:#ff6b81;--good:#5fd6a8;--goodbg:#16331f;--warn:#e9c767;--warnbg:#3a3320;
+  --shadow:0 1px 3px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);
+  padding:20px 16px calc(32px + env(safe-area-inset-bottom,0px));line-height:1.35}
+.wrap{max-width:760px;margin:0 auto}
+a{color:var(--navy)}
+h1{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.sub{font-size:13px;color:var(--ink2);margin:2px 0 14px}
+.back{display:inline-flex;align-items:center;min-height:36px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:6px 14px;margin-bottom:12px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.ctitle{font-size:15px;font-weight:700;margin-bottom:2px}
+.cnote{font-size:12px;color:var(--ink3);margin-bottom:10px}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.chip{font-size:12px;font-weight:600;background:var(--chip);border-radius:12px;padding:2px 9px;white-space:nowrap}
+.notice{font-size:13px;line-height:1.4;padding:12px 14px}
+.notice.warn{border-left:4px solid var(--warn);background:var(--warnbg)}
+.foot{font-size:11px;color:var(--ink3);line-height:1.6;margin-top:18px}
+
+/* The countdown */
+.cd .cdn{font-size:20px;font-weight:600;margin:4px 0 2px}
+.cd .cdn b{font-weight:800;color:var(--navy)}
+.cd .cnote{margin-bottom:0;font-size:12.5px;color:var(--ink2)}
+
+/* A team: its badge and name. A side not yet decided is quieter. */
+.lg{width:18px;height:18px;object-fit:contain;vertical-align:-4px;margin-right:5px}
+.tm,.vs{display:inline-block;max-width:100%}
+.vs .tm{display:inline}
+.tm.slot{color:var(--ink2);font-weight:500}
+.v{color:var(--ink3);font-weight:500;font-size:12px;margin:0 2px}
+
+/* One match: when, who, and a line saying what and where */
+.m{display:grid;grid-template-columns:68px 1fr;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line)}
+.m.lead{grid-template-columns:86px 1fr}
+.m:last-child{border-bottom:0}
+.md{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.25;padding-top:1px}
+.md small{display:block;font-weight:600;color:var(--ink3);font-size:11px}
+.mt{font-size:14px;font-weight:600;min-width:0;line-height:1.5}
+.mw{font-size:12px;font-weight:500;color:var(--ink3);line-height:1.35;margin-top:1px}
+.m.me .mt{color:var(--navy)}
+.dayh{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:14px 0 0;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.path{list-style:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink2);line-height:1.45}
+.path li+li{margin-top:4px}
+.path b{color:var(--ink)}
+
+/* Folding sections: one line when closed (title and a preview), the body when open */
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.sec{padding:0}
+.sec>details>summary{display:flex;align-items:center;gap:10px;padding:12px 16px;min-height:56px}
+.sec>details>summary::after{content:"";flex:0 0 auto;width:8px;height:8px;margin:0 4px 3px 0;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);transform:rotate(45deg);transition:transform .15s}
+.sec>details[open]>summary::after{transform:rotate(-135deg);margin-bottom:-3px}
+.sec .sh{flex:1;min-width:0}
+.sec .st{display:block;font-size:15px;font-weight:700}
+.sec .ss{display:block;font-size:12px;font-weight:500;color:var(--ink3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec>details[open]>summary .ss{display:none}
+.sec .sb{padding:0 16px 16px}
+.sec .sb>.cnote:first-child{margin-top:-4px}
+/* A part of a section that folds in turn (the two halves of the schedule) */
+.fold{border-top:1px solid var(--line)}
+.fold>summary{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-height:44px;padding:12px 0;font-size:14px;font-weight:700}
+.fold>summary::before{content:"▸";color:var(--ink3);font-size:12px}
+.fold[open]>summary::before{content:"▾"}
+.fold>summary .n{font-size:12px;font-weight:500;color:var(--ink3)}
+.fold[open]>summary{padding-bottom:0}
+
+/* Groups */
+.grps{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.grp{border:1px solid var(--line);border-radius:10px;padding:9px 10px 6px;min-width:0}
+.gh{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:3px}
+.gt{font-size:14px;font-weight:600;padding:4px 0;line-height:1.3}
+.gt.me{color:var(--navy)}
+.gt small{display:block;font-size:11px;font-weight:500;color:var(--ink3)}
+
+/* The knockout rounds as a tree: each match above the two that feed it */
+.bkt{margin-top:2px}
+.bkt.third{margin-top:10px;padding-top:6px;border-top:1px solid var(--line)}
+.bk{margin-left:5px;padding-left:11px;border-left:2px solid var(--line)}
+.bm{padding:7px 0}
+.bw{font-size:12px;color:var(--ink2);line-height:1.35}
+.bw b{color:var(--ink)}
+.bt{font-size:14px;font-weight:600;line-height:1.5;margin-top:1px}
+.bm.me .bt{color:var(--navy)}
+.chip.you{background:var(--goodbg);color:var(--good);margin-left:2px}
+
+/* Stadiums */
+.sd{padding:8px 0;border-bottom:1px solid var(--line)}
+.sd:last-child{border-bottom:0}
+.sc{font-size:14px;font-weight:700}
+.sn{font-size:12px;color:var(--ink2);margin-top:1px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back btn" href="ao.html">&larr; AO Matchday</a>
+  <h1>Women's World Cup 2027</h1>
+  <p class="sub">Groups, schedule and the road to the final</p>
+
+  <div id="head"><div class="card cnote" style="margin-bottom:14px">Loading the tournament&hellip;</div></div>
+  <div id="focus"></div>
+  <div id="groups"></div>
+  <div id="schedule"></div>
+  <div id="bracket"></div>
+  <div id="stadiums"></div>
+
+  <p class="foot">
+    <span id="stamp"></span>
+    Match data from ESPN's public feed; the knockout pairings from FIFA's match schedule. Kickoff times are shown in your time zone and can still change.
+    An unofficial fan page, built by a member of AO Central New Jersey: not affiliated with FIFA and not a product of American Outlaws national.
+    Visits are counted anonymously, without cookies. <a href="privacy.html">Privacy</a>
+  </p>
+</div>
+
+<script src="js/cup.js"></script>
+<script>
+"use strict";
+/* The page: loads the tournament file, draws each section with js/cup.js, and remembers which sections are open. */
+const EDITION = "w2027", FOCUS = "USA", KEY = "cup." + EDITION;
+const $ = id => document.getElementById(id);
+const S = { d: null, tries: 0, open: {} }, SEC_DEF = {};
+try { const o = JSON.parse(localStorage.getItem(KEY + ".open") || "{}") || {}; for (const k of Object.keys(o)) if (/^s\.[a-z]+$/.test(k)) S.open[k] = !!o[k]; } catch (e) {}
+
+/* Count a named action in GoatCounter (shows up as an event, e.g. "wwc: open-bracket"). */
+function track(name) { name = "wwc: " + name; try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {} }
+
+/* A folding section: one line when closed (title and a preview), the body when open. */
+function sec(key, title, preview, body, open) {
+  key = "s." + key; SEC_DEF[key] = !!open;
+  const on = S.open[key] != null ? S.open[key] : !!open;
+  return `<div class="card sec"><details ${on ? "open" : ""} ontoggle="setOpen('${key}',this.open)"><summary><span class="sh"><span class="st">${title}</span>${preview ? `<span class="ss">${preview}</span>` : ""}</span></summary><div class="sb">${body}</div></details></div>`;
+}
+function setOpen(key, on) {
+  const was = S.open[key] != null ? S.open[key] : !!SEC_DEF[key];
+  if (was === on) return;
+  S.open[key] = on; if (on) track("open-" + key.slice(2));
+  try { const o = {}; for (const k of Object.keys(S.open)) if (/^s\.[a-z]+$/.test(k)) o[k] = S.open[k]; localStorage.setItem(KEY + ".open", JSON.stringify(o)); } catch (e) {}
+}
+
+function render() {
+  const d = S.d;
+  $("head").innerHTML = Cup.head(d, new Date());
+  $("focus").innerHTML = Cup.focusCard(d, FOCUS);
+  $("groups").innerHTML = sec("groups", "Groups", Cup.groupsLine(d), Cup.groups(d, FOCUS));
+  $("schedule").innerHTML = sec("schedule", "Schedule", Cup.scheduleLine(d), Cup.schedule(d, FOCUS));
+  $("bracket").innerHTML = sec("bracket", "Bracket", Cup.bracketLine(d), Cup.bracket(d, FOCUS));
+  $("stadiums").innerHTML = sec("stadiums", "Stadiums", Cup.stadiumsLine(d), Cup.stadiums(d, FOCUS));
+  const at = Date.parse(d.captured);
+  $("stamp").textContent = isNaN(at) ? "" : "Schedule last changed " + new Date(at).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" }) + ". ";
+}
+
+/* A failed load says so and tries again (5, 10, 20 … up to 60 seconds apart); a file of the wrong shape counts as not loaded. */
+async function load() {
+  try {
+    const opt = { cache: "no-store" }; if (window.AbortSignal && AbortSignal.timeout) opt.signal = AbortSignal.timeout(10000);
+    const r = await fetch("data/cup/" + EDITION + ".json", opt);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const d = await r.json();
+    if (!d || !Array.isArray(d.matches) || !d.matches.length || !Array.isArray(d.groups) || !Array.isArray(d.teams) || !Array.isArray(d.venues)) throw new Error("not the expected shape");
+    S.d = d; S.tries = 0; render();
+  } catch (e) {
+    S.tries++;
+    if (!S.d) $("head").innerHTML = `<div class="card notice warn" role="status">The tournament could not be loaded. Trying again&hellip;</div>`;
+    setTimeout(load, Math.min(60, 5 * Math.pow(2, S.tries - 1)) * 1000);
+  }
+}
+load();
+/* The countdown moves on its own. */
+setInterval(() => { if (S.d) $("head").innerHTML = Cup.head(S.d, new Date()); }, 60000);
+
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+<!-- Visit counting: GoatCounter (no cookies, no personal data). -->
+<script>
+/* This GoatCounter account is shared with other projects: label everything "capday". */
+window.goatcounter = { path: function (p) { return "capday" + p.replace(/^\/wc2026/, ""); } };
+</script>
+<script data-goatcounter="https://jerredcook.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>

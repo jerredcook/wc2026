@@ -34,6 +34,8 @@ export const EDITIONS = {
     start: "2027-06-24", end: "2027-07-25", zone: "America/Sao_Paulo",
     groups: ["A", "B", "C", "D", "E", "F", "G", "H"], size: 4, through: 2,
     counts: { group: 48, r16: 8, qf: 4, sf: 2, third: 1, final: 1 },
+    /* The feed writes a few names without their accents. */
+    spell: { "Sao Paulo": "São Paulo", "Estadio do Maracana": "Estádio do Maracanã", "Estadio Mineirão": "Estádio Mineirão", "Estadio Beira-Rio": "Estádio Beira-Rio" },
     /* Places decided by the play-off finals. When the feed names the winner, the slot is filled and drops out. */
     open: [
       { slot: "A4", among: ["Austria", "El Salvador"], on: "2027-02-26" },
@@ -88,7 +90,7 @@ export function slim(board) {
 export function build(board, ed, old, now = new Date()) {
   const problems = [], teams = new Map(), venues = new Map(), matches = [];
   const groups = new Map(ed.groups.map(g => [g, { name: g, teams: [], open: [] }]));
-  const openOf = g => ed.open.find(o => o.slot[0] === g);
+  const openOf = g => ed.open.find(o => o.slot[0] === g), spell = s => (ed.spell && ed.spell[s]) || s;
   const ko = new Map(ed.knockout.map(([no, stage, day, city, home, away]) => [stage + "|" + day + "|" + cityKey(city), { no, home, away, used: 0 }]));
 
   for (const e of (board && Array.isArray(board.events) ? board.events : [])) {
@@ -97,7 +99,7 @@ export function build(board, ed, old, now = new Date()) {
     if (!c || !Array.isArray(c.competitors) || c.competitors.length !== 2 || !e.id || isNaN(Date.parse(e.date))) { problems.push(`match ${e && e.id} cannot be read`); continue; }
     if (!stage) { problems.push(`match ${e.id} is in a stage the script does not know ("${e.season && e.season.slug}")`); continue; }
     const v = c.venue || {}, city = (v.address && v.address.city) || "";
-    if (v.id) venues.set(String(v.id), { id: String(v.id), name: v.fullName || "", city });
+    if (v.id) venues.set(String(v.id), { id: String(v.id), name: spell(v.fullName || ""), city: spell(city) });
     const side = ha => { const x = c.competitors.find(k => k.homeAway === ha); return x && !isOpenTeam(x.team) ? x.team : null; };
     const home = side("home"), away = side("away");
     const m = { id: String(e.id), date: e.date, stage, venue: v.id ? String(v.id) : null, home: home ? String(home.id) : null, away: away ? String(away.id) : null,

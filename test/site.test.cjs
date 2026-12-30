@@ -11,7 +11,7 @@ const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const exists = f => fs.existsSync(path.join(ROOT, f));
 const inline = html => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 
-for (const page of ["index.html", "worldcup.html"]) {
+for (const page of ["index.html", "worldcup.html", "womens-world-cup.html"]) {
   test(`${page}: every inline script parses`, () => {
     for (const src of inline(read(page))) new Function(src);
   });
@@ -41,7 +41,7 @@ test("index.html: an element hidden with the hidden attribute is not forced visi
 });
 
 test("every local file the app refers to exists", () => {
-  const html = read("index.html") + read("worldcup.html");
+  const html = read("index.html") + read("worldcup.html") + read("womens-world-cup.html");
   for (const m of html.matchAll(/(?:src|href)="([^"#?:]+\.(?:js|png|svg|webmanifest|html|json))"/g)) assert.ok(exists(m[1]), `missing file: ${m[1]}`);
   const man = JSON.parse(read("manifest.webmanifest"));
   for (const i of man.icons) assert.ok(exists(i.src), `manifest icon missing: ${i.src}`);
@@ -136,7 +136,7 @@ test("every GitHub action is pinned to an exact commit, with its version noted",
 });
 
 test("the pages load scripts only from this site", () => {
-  for (const f of ["index.html", "worldcup.html", "privacy.html", "usa.html"]) {
+  for (const f of ["index.html", "worldcup.html", "womens-world-cup.html", "privacy.html", "usa.html"]) {
     for (const m of read(f).matchAll(/<script[^>]*\ssrc="([^"]+)"/g)) {
       assert.ok(!/^(https?:)?\/\//.test(m[1]), `${f} loads a script from another site: ${m[1]}`);
       assert.ok(exists(m[1].split("?")[0]), `${f} loads ${m[1]}, which does not exist`);
@@ -202,7 +202,7 @@ test("no style name is defined twice: a second rule for the same name silently r
      Every row was drawn 20px wide. A rule that stands alone (".name{") may appear once per page; the one exception
      is the match card, whose second rule is its dark theme. */
   const fs = require("node:fs"), path = require("node:path"), root = path.join(__dirname, "..");
-  for (const page of ["index.html", "ao.html", "worldcup.html", "ao-sign.html", "privacy.html"]) {
+  for (const page of ["index.html", "ao.html", "worldcup.html", "womens-world-cup.html", "ao-sign.html", "privacy.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8"), css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join("\n")
       .replace(/@(?:media|supports)[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, "");     // a rule inside @media is an adjustment for a screen size, not a second definition
     const seen = {};
