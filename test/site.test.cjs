@@ -90,6 +90,7 @@ test("every workflow that pushes also starts the deploy, and is allowed to", () 
     if (!/^\s*git push\s*$/m.test(y)) continue;
     pushers++;
     assert.match(y, /gh workflow run deploy-pages\.yml/, `${f} pushes but never starts the deploy`);
+    assert.match(y, /for try in 1 2 3 4 5; do\s+gh workflow run deploy-pages\.yml --ref main && exit 0\s[^]*?\bdone\s+exit 1/, `${f} should try again when GitHub cannot start the deploy, and fail if it never can`);
     assert.match(y, /^\s*actions: write/m, `${f} needs "actions: write" to start the deploy`);
     assert.match(y, /echo "pushed=true" >> "\$GITHUB_OUTPUT"/, `${f} should record that it pushed`);
   }
@@ -125,7 +126,9 @@ test("every GitHub action is pinned to an exact commit, with its version noted",
     for (const m of fs.readFileSync(path.join(dir, f), "utf8").matchAll(/uses:\s*(\S+)(.*)/g)) {
       n++;
       assert.match(m[1], /^[\w.-]+\/[\w.-]+@[0-9a-f]{40}$/, `${f}: "${m[1]}" should be pinned to a full commit id, not a tag`);
-      assert.match(m[2], /#\s*v\d+\.\d+\.\d+/, `${f}: note the version after "${m[1]}" so a reader knows what the commit is`);
+      // The label must stand alone. Dependabot rewrites it only then: a note written after
+      // it left "v4.0.5" beside a 5.0.1 commit in December 2026.
+      assert.match(m[2], /^\s*#\s*v\d+\.\d+\.\d+\s*$/, `${f}: after "${m[1]}" write the version and nothing else (# v1.2.3), so a reader knows what the commit is and updates keep the label right`);
     }
   }
   assert.ok(n >= 10, "expected to find the workflows' actions");
@@ -191,5 +194,24 @@ test("every committed calendar file ends its lines the way the calendar format r
     const s = fs.readFileSync(path.join(root, f), "latin1");
     assert.ok(s.startsWith("BEGIN:VCALENDAR\r\n") && s.endsWith("END:VCALENDAR\r\n"), f + " does not start and end as a calendar file");
     assert.ok(!/(^|[^\r])\n/.test(s), f + " has a line that ends without a carriage return: some calendar apps reject that");
+  }
+});
+
+test("no style name is defined twice: a second rule for the same name silently restyles whatever used the first", () => {
+  /* On Nov 18 2026 the match rows of a new section were given the class "wm", which already styled a 20px badge.
+     Every row was drawn 20px wide. A rule that stands alone (".name{") may appear once per page; the one exception
+     is the match card, whose second rule is its dark theme. */
+  const fs = require("node:fs"), path = require("node:path"), root = path.join(__dirname, "..");
+  for (const page of ["index.html", "ao.html", "worldcup.html", "ao-sign.html", "privacy.html"]) {
+    const html = fs.readFileSync(path.join(root, page), "utf8"), css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join("\n")
+      .replace(/@(?:media|supports)[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, "");     // a rule inside @media is an adjustment for a screen size, not a second definition
+    const seen = {};
+    for (const m of css.matchAll(/(?:^|[}\n])\s*\.([A-Za-z0-9_-]+)\s*\{/g)) seen[m[1]] = (seen[m[1]] || 0) + 1;
+    /* The World Cup page adds to some of its own rules further down (a "small screens and tap targets" block): the same
+       component, styled in two places. Those names are listed here; any other name defined twice is two different
+       things sharing a name, as "sc-row" was until Nov 19 2026 (top scorers, and the group-stage "what needs to happen" rows). */
+    const sameThing = page === "worldcup.html" ? ["grid", "st-grid", "st-card", "pk-row", "rs-modes", "rs-collapse", "rs-rname", "dg-line", "td-row", "td-game", "td-meta"] : ["hero"];
+    const twice = Object.keys(seen).filter(k => seen[k] > 1 && !sameThing.includes(k));
+    assert.deepEqual(twice, [], page + " defines these style names more than once: " + twice.join(", "));
   }
 });

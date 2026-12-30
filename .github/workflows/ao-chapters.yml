@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -36,7 +36,12 @@ jobs:
 
       # The listings are only committed if the whole test suite passes with them.
       - name: Check the listings and the app against them
-        run: node --test
+        # Tried twice, as the deploy does: on the hosted runner the browser the layout tests need sometimes does not
+        # answer in time (on 2026-12-06 that alone stopped a listings refresh). A real fault fails both times.
+        run: |
+          node --test && exit 0
+          echo "::warning::The tests failed once. Trying a second time before giving up."
+          node --test
 
       - name: Commit changed listings
         id: commit
@@ -60,4 +65,11 @@ jobs:
         if: steps.commit.outputs.pushed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run deploy-pages.yml --ref main
+        # GitHub sometimes answers this with a server error (on 2026-11-25 a 504 left new data unpublished), so it is tried a few times.
+        run: |
+          for try in 1 2 3 4 5; do
+            gh workflow run deploy-pages.yml --ref main && exit 0
+            echo "Could not start the deploy (try $try of 5)."
+            if [ "$try" -lt 5 ]; then sleep $((try * 20)); fi
+          done
+          exit 1

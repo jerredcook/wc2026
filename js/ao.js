@@ -32,7 +32,7 @@ const aoCrest = c => c.logo ? `<img class="crest" src="${h(c.logo)}" alt="" load
 function aoStatus(c) {
   if (!c.status) return "";
   const k = c.status === "Official" ? "ok" : c.status === "Rebuilding" ? "rb" : "un";
-  return `<span class="st ${k}">${h(c.status)}${c.num ? " · #" + c.num : ""}</span>`;
+  return `<span class="aost ${k}">${h(c.status)}${c.num ? " · #" + c.num : ""}</span>`;
 }
 
 /* The match the hub's match card is showing. */
@@ -87,6 +87,14 @@ function aoNotes(m) {
   return w.notes.filter(n => ok(n) && n.date === day).concat(w.notes.filter(n => ok(n) && !n.date)).slice(0, 2);
 }
 
+/* The leaders can say a match has no official watch party (a "no" beside that match's date in their sheet).
+   AO's own listing may still name the bar, so the card keeps the place and only drops the word "official". */
+function aoNotOfficial(m) {
+  const w = aoWritten(); if (!w || !Array.isArray(w.notes) || !m) return false;
+  const day = aoEtDay(m.date);
+  return w.notes.some(n => n && n.official === false && typeof n.date === "string" && n.date === day);
+}
+
 function renderWatch() {
   const el = $("aoWatch"); if (!el) return;
   const m = aoMatch();
@@ -94,14 +102,17 @@ function renderWatch() {
   const notes = aoNotes(m).map(n => `<div class="aonote">${h(n.text)}</div>`).join("");
   const said = notes ? `<div class="aonotes"><div class="kicker">From the chapter</div>${notes}</div>` : "";
   const title = (m.ha === "H" ? "USA vs " : "USA at ") + m.opp.name + (S.team === "women" ? " (W)" : "");
+  /* Where to watch from home: the same channels the match card names, here on the first screen. Nothing once the match is over, or before they are announced. */
+  const now = S.live[m.id] || {}, tv = (now.state || m.state) === "post" ? [] : (Array.isArray(now.tv) && now.tv.length ? now.tv : Array.isArray(m.tv) ? m.tv : []);
   const all = aoParties(m), home = all.find(x => x.c.slug === AO.home), rest = all.filter(x => x.c.slug !== AO.home);
   const hc = aoChapter(AO.home);
   /* Closed, the card is the one thing a member needs: where their own chapter is watching. Every other party in the country folds away under it. */
   el.innerHTML = `<div class="card aocard">
     <div class="kicker">Watch with American Outlaws</div>
     <div class="cnote" style="margin:2px 0 0">${h(title)} · ${h(fmtDay(m.date))} · ${h(fmtTime(m.date))}</div>
+    ${tv.length ? `<div class="aotv">📺 Watch on ${tv.map(x => `<b>${h(tvName(x))}</b>`).join(", ")}</div>` : ""}
     ${aoNear(m) != null ? `<div class="aonear">🚗 You could go: ${h(m.venue)} is ${h(aoNearText(aoNear(m)).replace(/^[AI]/, c => c.toLowerCase()))}.</div>` : ""}
-    ${home ? `<div class="aohome">${aoCrest(home.c)}<div class="aot"><div class="kicker" style="color:var(--red)">Your chapter${home.p.official ? " · official watch party" : ""}</div>
+    ${home ? `<div class="aohome">${aoCrest(home.c)}<div class="aot"><div class="kicker" style="color:var(--red)">Your chapter${home.p.official && !aoNotOfficial(m) ? " · official watch party" : ""}</div>
         <div class="aon big">${h(aoName(home.c))}</div><b>${h(home.p.venue)}</b>${home.p.address ? `<small>${h(home.p.address)}</small>` : ""}</div>
         ${said}<div class="aoacts">${home.p.address ? `<a class="btn" href="${h(aoMaps(home.p.address))}" target="_blank" rel="noopener" onclick="track('directions')">📍 Directions</a>` : ""}
         <button class="btn" onclick="aoSub()">📅 Add to calendar</button></div></div>`

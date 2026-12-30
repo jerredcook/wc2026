@@ -2,7 +2,7 @@
    the validation gate that stops thin data replacing good data. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { wikiPlayer, unwiki, nameKey, ics, calEvents, validate, stamp, CHECK_EVERY, clubKey, indexClubs, findAthlete, keepPrevClubs, venueAt } from "../scripts/build-usa.mjs";
+import { wikiPlayer, unwiki, nameKey, ics, calEvents, validate, stamp, CHECK_EVERY, clubKey, indexClubs, findAthlete, keepPrevClubs, venueAt, squadSlugs, squadOrPrev, wikiFromPrev } from "../scripts/build-usa.mjs";
 
 test("wikiPlayer: a called-up player row", () => {
   const p = wikiPlayer("{{nat fs g player|no=|pos=DF|name={{sortname|Antonee|Robinson}}|age={{birth date and age|1997|8|8}}|caps=62|goals=5|club=[[Fulham F.C.|Fulham]]|clubnat=ENG}}", true);
@@ -95,6 +95,43 @@ test("stamp: 'updated' moves only when the content changes; 'checked' is refresh
 });
 
 /* ── Club lookup for players the squad feed does not list ── */
+test("squad sources: the next fixture's competition, the standing ones, then the competitions just played", () => {
+  const friendly = { lg: "fifa.friendly.w" }, cup = { lg: "concacaf.womens.championship" };
+  // What broke on 2026-12-06: the tournament is over, the next fixture is a friendly, and the friendly list is empty.
+  assert.deepEqual(squadSlugs(friendly, ["fifa.friendly.w"], [cup, cup, cup, { lg: "fifa.wwc" }]), ["fifa.friendly.w", "concacaf.womens.championship"],
+    "the tournament just played is asked too, each list once, and only the three latest results count");
+  assert.deepEqual(squadSlugs(cup, ["fifa.friendly.w"], [cup, friendly]), ["concacaf.womens.championship", "fifa.friendly.w"], "the next fixture's list comes first: it marks the current squad");
+  assert.deepEqual(squadSlugs(undefined, ["fifa.friendly", "fifa.world"], []), ["fifa.friendly", "fifa.world"], "no fixture and no results: the standing lists");
+  assert.deepEqual(squadSlugs(null, null, [null, {}, { lg: "" }, { lg: "x" }]), [], "a result without a competition adds nothing, and one past the third is not read");
+});
+
+test("squad: a feed with fewer than eleven players keeps last run's, and says so", () => {
+  const eleven = Array.from({ length: 11 }, (_, i) => ({ id: "" + i, name: "P" + i, pos: "M", rec: [] }));
+  const full = squadOrPrev(eleven, null);
+  assert.equal(full.players, eleven); assert.equal(full.thin, "");
+  const prev = { pool: Array.from({ length: 30 }, (_, i) => ({ id: "o" + i, name: "Old " + i, pos: "D", rec: [{ r: "W" }] })) };
+  const kept = squadOrPrev([], prev);
+  assert.equal(kept.thin, "squad feed returned only 0 players");
+  assert.deepEqual(kept.players, prev.pool); assert.notEqual(kept.players[0], prev.pool[0], "copies, so the old file's own entries are not altered");
+  assert.equal(squadOrPrev(eleven.slice(0, 10), prev).players.length, 30, "ten is still not a squad");
+  for (const none of [null, {}, { pool: "x" }, { pool: eleven.slice(0, 10) }])
+    assert.throws(() => squadOrPrev([], none), /squad feed returned only 0 players/, "with no earlier squad to keep, nothing is written");
+});
+
+test("squad article unread: last run's call-ups, caps and note stand", () => {
+  const pool = [...Array.from({ length: 11 }, (_, i) => ({ id: "" + i, name: "Called " + i, pos: "D", age: 25, caps: 10 + i, goals: i, called: true, cur: true, flag: i ? "" : "INJ", latest: "",
+    club: { id: "9", name: "A Club", abbr: "AC", logo: "x" }, rec: [{ d: "2026-11-01T00:00Z" }], inj: !i })),
+    { id: "w-recent-one", name: "Recent One", pos: "F", age: null, caps: 1, goals: 0, called: false, cur: false, flag: "", latest: "v CAN, October 6, 2026", club: null, rec: [], inj: false }, null, { pos: "M" }];
+  const w = wikiFromPrev({ pool, squadNote: "The following 24 players were called up.", capsAsOf: "November 17, 2026" });
+  assert.equal(w.note, "The following 24 players were called up."); assert.equal(w.asOf, "November 17, 2026");
+  assert.equal(w.players.length, 12, "every named player, called up or recent");
+  assert.deepEqual(w.players[0], { name: "Called 0", pos: "D", age: 25, caps: 10, goals: 0, called: true, flag: "INJ", latest: "", wclub: "A Club" }, "what the article gives, and nothing of the club form, which is read fresh");
+  assert.deepEqual(w.players[11], { name: "Recent One", pos: "F", age: null, caps: 1, goals: 0, called: false, flag: "", latest: "v CAN, October 6, 2026", wclub: "" });
+  // A file that was itself made from the feed's bare list (nobody marked as called up) is not an answer to keep.
+  for (const prev of [null, {}, { pool: "x" }, { pool: pool.slice(0, 10) }, { pool: pool.slice(0, 11).map(p => ({ ...p, called: undefined })) }, { pool: pool.slice(0, 11).map(p => ({ ...p, called: "true" })) }])
+    assert.equal(wikiFromPrev(prev), null);
+});
+
 test("clubKey: the same club written two ways gives the same key", () => {
   assert.equal(clubKey("St. Louis City SC"), clubKey("St. Louis CITY SC"));
   assert.equal(clubKey("Gotham FC"), clubKey("NJ/NY Gotham FC"));

@@ -135,6 +135,24 @@ async function aoPage() {
   return p;
 }
 
+test("ao page: the watch party card names the channels showing the match, until it is over", async () => {
+  const p = await aoPage(), line = () => (/<div class="aotv">(.*?)<\/div>/.exec(p.html("aoWatch")) || [])[1];
+  p.run("focus().tv = ['TNT', 'Tele', '<i>x</i>']; renderWatch()");
+  assert.equal(line(), "📺 Watch on <b>TNT</b>, <b>Telemundo</b>, <b>&lt;i&gt;x&lt;/i&gt;</b>", "the feed's names as plain text, Telemundo spelled out");
+  assert.ok(p.html("aoWatch").indexOf('class="aotv"') < p.html("aoWatch").indexOf('class="aohome"'), "above the chapter's block, on the first screen");
+  p.run("S.live[focus().id] = { state: 'in', tv: ['Paramount+'] }; renderWatch()");
+  assert.equal(line(), "📺 Watch on <b>Paramount+</b>", "the live feed's channels win when it names any");
+  p.run("S.live[focus().id] = { state: 'in', tv: [] }; renderWatch()");
+  assert.match(line(), /TNT/, "and the schedule's are kept when it names none");
+  p.run("S.live[focus().id] = { state: 'post', tv: ['Paramount+'] }; renderWatch()");
+  assert.equal(line(), undefined, "nothing to watch once the match is over");
+  p.run("delete S.live[focus().id]; focus().tv = []; renderWatch()");
+  assert.equal(line(), undefined, "and no empty line before the channels are announced");
+  p.run("focus().tv = 'Fox'; renderWatch()");
+  assert.equal(line(), undefined, "a malformed list draws nothing");
+  assert.match(p.text("aoWatch"), /Your chapter · official watch party AO Central New Jersey/, "the rest of the card is untouched");
+});
+
 test("ao page: the watch party card lists every chapter's party for the match, nearest first", async () => {
   const p = await aoPage(), t = p.text("aoWatch");
   assert.match(t, /Your chapter · official watch party AO Central New Jersey Hailey's Harp & Pub 400 Main St, Metuchen, NJ/);
@@ -187,6 +205,52 @@ test("ao: the page is the chapter's app in every place it names itself", () => {
   assert.equal(man.name, "AO Matchday");
   for (const [what, text] of [["the page", html.replace(/ao-concept/g, "")], ["the install details", JSON.stringify(man)], ["the sign", read("ao-sign.html")]]) assert.ok(!/concept/i.test(text), what + " still says concept");
   assert.equal((html.match(/not a product of American Outlaws national/gi) || []).length, 2, "the band and the footer both say whose app it is not");
+});
+
+/* A PNG's pixels, read with nothing but Node (8-bit RGB, not interlaced: what the icon files are). */
+function pixels(file) {
+  const b = fs.readFileSync(path.join(root, file)), w = b.readUInt32BE(16), h = b.readUInt32BE(20), idat = [];
+  assert.equal([b[24], b[25], b[28]].join("/"), "8/2/0", file + " should be plain 8-bit colour with no see-through parts (a phone paints those black)");
+  for (let o = 8; o < b.length;) { const len = b.readUInt32BE(o); if (b.toString("latin1", o + 4, o + 8) === "IDAT") idat.push(b.subarray(o + 8, o + 8 + len)); o += 12 + len; }
+  const raw = require("node:zlib").inflateSync(Buffer.concat(idat)), row = w * 3, out = Buffer.alloc(h * row);
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * (row + 1)], line = raw.subarray(y * (row + 1) + 1, (y + 1) * (row + 1));
+    for (let x = 0; x < row; x++) {
+      const a = x >= 3 ? out[y * row + x - 3] : 0, up = y ? out[(y - 1) * row + x] : 0, c = x >= 3 && y ? out[(y - 1) * row + x - 3] : 0;
+      let v = line[x];
+      if (f === 1) v += a; else if (f === 2) v += up; else if (f === 3) v += (a + up) >> 1;
+      else if (f === 4) { const p = a + up - c, pa = Math.abs(p - a), pb = Math.abs(p - up), pc = Math.abs(p - c); v += pa <= pb && pa <= pc ? a : pb <= pc ? up : c; }
+      out[y * row + x] = v & 255;
+    }
+  }
+  return { w, h, at: (x, y) => [out[y * row + x * 3], out[y * row + x * 3 + 1], out[y * row + x * 3 + 2]] };
+}
+
+test("ao: the app's picture is the chapter's crest, on every page and in the install details", () => {
+  const NAVY = [11, 42, 91], navy = p => p.every((v, i) => Math.abs(v - NAVY[i]) <= 3);
+  const man = JSON.parse(read("ao.webmanifest")), cap = ["icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+  assert.deepEqual(man.icons.map(i => i.sizes + " " + i.purpose).sort(), ["192x192 any", "512x512 any", "512x512 maskable"], "a small icon, a large one, and one Android can cut to its own shape");
+  for (const i of [...man.icons, { src: "ao-touch-icon.png", sizes: "180x180", purpose: "any" }]) {
+    assert.ok(!cap.includes(i.src), i.src + " is Cap Day's picture");
+    const px = pixels(i.src), mid = px.w / 2;
+    assert.equal(px.w + "x" + px.h, i.sizes, i.src + " is not the size it is listed as");
+    for (const [x, y] of [[0, 0], [px.w - 1, 0], [0, px.h - 1], [px.w - 1, px.h - 1]]) assert.ok(navy(px.at(x, y)), i.src + " should be navy to its corners: the phone rounds them off itself");
+    let drawn = 0, outside = 0;
+    for (let y = 0; y < px.h; y += 2) for (let x = 0; x < px.w; x += 2) if (!navy(px.at(x, y))) { drawn++; if (Math.hypot(x - mid, y - mid) > px.w * 0.4) outside++; }
+    assert.ok(drawn > px.w * px.h / 4 * 0.2, i.src + " has no crest on it");
+    // Android keeps only a circle 80% as wide as the picture: on the icon made for it, nothing of the crest may be outside.
+    if (i.purpose === "maskable") assert.equal(outside, 0, "part of the crest would be cut off on Android");
+    else assert.ok(outside > 0, i.src + " shows the crest as large as the square allows");
+  }
+  for (const f of ["ao.html", "worldcup.html", "privacy.html", "ao-sign.html"]) {
+    const html = read(f);
+    for (const c of cap) assert.ok(!html.includes('"' + c + '"'), f + " still uses Cap Day's " + c);
+    assert.match(html, /<link rel="icon" href="ao-icon-192\.png">/, f + " has no icon for the browser tab");
+  }
+  for (const f of ["ao.html", "worldcup.html"]) assert.match(read(f), /<link rel="apple-touch-icon" href="ao-touch-icon\.png">/, f + " has no icon for an iPhone home screen");
+  const shell = /const SHELL = (\[[^\]]*\])/.exec(read("sw.js"))[1];
+  for (const f of ["ao-icon-192.png", "ao-touch-icon.png"]) assert.ok(shell.includes(`"./${f}"`), f + " is not kept for offline use");
+  assert.ok(pixels("ao-og.png").at(220, 300).some((v, i) => Math.abs(v - NAVY[i]) > 40), "the share picture has nothing where the crest goes");
 });
 
 test("ao: the sign for the bar points at the AO page and can be printed", () => {
@@ -378,6 +442,27 @@ test("ao page: the leaders' note for this match shows on the watch party card, a
   assert.ok(!/another match|third note/.test(t), "not another match's note, and two at most");
   assert.equal((html.match(/class="aonote"/g) || []).length, 2);
   assert.ok(html.indexOf('class="aonotes"') < html.indexOf('class="aoacts"') && html.indexOf('class="aonotes"') < html.indexOf("<details"), "inside the chapter's own block, not in the folded list");
+});
+
+test("ao page: when the leaders say a match has no official watch party, the card keeps the place and drops the word official", async () => {
+  const say = notes => ({ "middlesex-county": { notes, songs: [] }, nyc: { notes: [{ date: "2026-11-14", official: false }], songs: [] } });
+  const p = await aoWritten(null, say([{ date: "2026-11-14", text: "There is no official watch party due to the holiday weekend.", official: false }])), t = p.text("aoWatch");
+  assert.match(t, /Your chapter AO Central New Jersey Hailey's Harp & Pub 400 Main St, Metuchen, NJ From the chapter There is no official watch party due to the holiday weekend\. 📍 Directions/, "the card, the place, the note and the buttons all stay");
+  assert.ok(!/official watch party AO/.test(t), "the label is gone");
+  assert.equal((p.html("aoWatch").match(/class="aonote"/g) || []).length, 1);
+
+  const bare = await aoWritten(null, say([{ date: "2026-11-14", official: false }])), bt = bare.text("aoWatch");
+  assert.match(bt, /Your chapter AO Central New Jersey Hailey's Harp & Pub/, "a no without a note still drops the label");
+  assert.ok(!/From the chapter|undefined/.test(bt), "and draws no empty note");
+
+  // Only that match's day, only a real `false`, and only the chapter that said it.
+  for (const notes of [[{ date: "2026-11-15", text: "tomorrow's match", official: false }], [{ text: "no date", official: false }], [{ date: "2026-11-14", text: "x", official: "false" }],
+    [{ date: "2026-11-14", text: "x", official: 0 }], [{ date: "2026-11-14", text: "x" }], [null, { date: 20261114, official: false }]]) {
+    const q = await aoWritten(null, say(notes));
+    assert.match(q.text("aoWatch"), /Your chapter · official watch party AO Central New Jersey/, JSON.stringify(notes));
+  }
+  const other = await aoWritten(null, { "middlesex-county": { notes: [], songs: [] }, nyc: { notes: [{ date: "2026-11-14", official: false }], songs: [] } });
+  assert.match(other.text("aoWatch"), /Your chapter · official watch party AO Central New Jersey/, "another chapter's no does not touch ours");
 });
 
 test("ao page: a note belongs to the match's day in U.S. Eastern time", async () => {

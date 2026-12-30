@@ -32,6 +32,9 @@ swapRe(/<meta property="og:site_name" content="[^"]*">/, `<meta property="og:sit
 swapRe(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="The matchday app of AO Central New Jersey.">`);
 swapRe(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="https://jerredcook.github.io/wc2026/ao.html">`);
 swap(`<link rel="manifest" href="manifest.webmanifest">`, `<link rel="manifest" href="ao.webmanifest">`);
+// The app's picture is the chapter's own crest (the harp), not Cap Day's cap.
+swap(`<link rel="icon" href="icon-192.png">`, `<link rel="icon" href="ao-icon-192.png">`);
+swap(`<link rel="apple-touch-icon" href="apple-touch-icon.png">`, `<link rel="apple-touch-icon" href="ao-touch-icon.png">`);
 swap(`<meta name="apple-mobile-web-app-title" content="Cap Day">`, `<meta name="apple-mobile-web-app-title" content="AO Matchday">`);
 
 swap(`</style>`, `
@@ -45,6 +48,7 @@ swap(`</style>`, `
 .aoacts{display:flex;gap:8px;flex:1 0 100%}
 .aoacts .btn{background:var(--card);flex:1 1 0;text-align:center;padding:9px 10px}
 .aonear{font-size:12.5px;font-weight:700;color:var(--good);margin-top:4px}
+.aotv{font-size:12.5px;color:var(--ink2);margin-top:4px;line-height:1.45}.aotv b{color:var(--ink);font-weight:700}
 .aonotes{flex:1 0 100%;background:var(--card);border-left:3px solid var(--red);border-radius:8px;padding:8px 10px}
 .aonote{font-size:13.5px;line-height:1.4;margin-top:3px;overflow-wrap:anywhere}
 .aosong{border-bottom:1px solid var(--line)}
@@ -67,10 +71,10 @@ swap(`</style>`, `
 .aod{flex:0 0 auto;text-align:right;font-size:12px;font-weight:700;color:var(--ink2);display:flex;flex-direction:column;gap:4px}
 .aod a,.aol a{font-weight:600;text-decoration:none}
 .aol{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px;font-size:12px}
-.st{display:inline-block;font-size:10.5px;font-weight:800;border-radius:5px;padding:1px 6px;vertical-align:1px;white-space:nowrap}
-.st.ok{background:var(--goodbg);color:var(--good)}
-.st.rb{background:var(--warnbg);color:var(--warn)}
-.st.un{background:var(--chip);color:var(--ink2)}
+.aost{display:inline-block;font-size:10.5px;font-weight:800;border-radius:5px;padding:1px 6px;vertical-align:1px;white-space:nowrap}
+.aost.ok{background:var(--goodbg);color:var(--good)}
+.aost.rb{background:var(--warnbg);color:var(--warn)}
+.aost.un{background:var(--chip);color:var(--ink2)}
 a.btn{display:inline-block;text-decoration:none;color:var(--ink)}
 .aohome .chip{background:var(--card)}
 .aoq{display:block;width:100%;margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--card);color:var(--ink)}

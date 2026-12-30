@@ -5,14 +5,29 @@ The version you have is shown at the bottom of the app.
 
 How the numbers work, for a version like 0.1.2:
 
-- The last number goes up for a fix (0.1.1 → 0.1.2).
-- The middle number goes up when something new is added (0.1.2 → 0.2.0).
+- The last number goes up for a fix or a small change (0.1.1 → 0.1.2).
+- The middle number goes up for a bigger change (0.1.2 → 0.2.0).
 - 1.0.0 is reserved for the first app-store release.
 
 Schedules, squads, scores and rankings refresh on their own all day. Those are content updates, not new versions, and are not listed here.
 
-## 0.2.0 — not yet released
+## 0.3.2 — 2026-12-01
 
+- **Where to watch, up top.** The watch party card at the top of the page now names the channels showing the match ("Watch on Paramount+"), so you no longer have to scroll down to the match card to find them.
+- **Telemundo by name.** The channel list used to shorten Telemundo to "Tele". It now reads "Telemundo".
+
+## 0.3.1 — 2026-11-25
+
+- **A match with no official watch party.** The chapter's leaders can now mark a match as having no official watch party. The card still shows where the chapter usually watches, with the leaders' note, but no longer calls it an official watch party.
+
+## 0.3.0 — 2026-11-21
+
+- **The chapter's crest is the app's picture.** AO Central New Jersey's harp crest now shows as the app's icon on a phone's home screen, in the browser tab, and in the picture that appears when the link is shared. If the app is already on your phone's home screen, it keeps the old icon: remove it and add it again to get the new one. (On Android, Chrome may instead ask you to approve the new icon when you open the app.)
+
+## 0.2.0 — 2026-11-19
+
+- **Other international matches.** A new section with the latest or next matches in every active national-team tournament, the USA's own first, with live scores and each tournament's tables. It follows the Women / Men switch.
+- **Your record.** Your score calls now earn points: 3 for the exact score, 1 for the right result. The running total shows with your call, and each past result shows what you called. It is kept on your phone.
 - **The score over two matches.** In the second match of a two-match tie, the match card now says how the tie stands ("USA leads 8–0 over the two matches"), and the round's standing counts the match in progress.
 - **Cap Day is now AO Matchday.** The Cap Day name is retired for now. The old address opens AO Matchday, the World Cup page leads back to it, and the calendars, the privacy page and the picture that shows when the link is shared all carry the new name.
 - **AO Matchday is AO Central New Jersey's app.** The version of Cap Day under American Outlaws naming is no longer a concept: the chapter uses it. It shows where the chapter is watching each match, and every other chapter's watch party in the country, nearest first, with a search by city, state or bar. The listings are read from American Outlaws' site twice a day.
