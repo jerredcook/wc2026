@@ -88,4 +88,7 @@ jobs:
       - name: Deploy to GitHub Pages (attempt 3, final)
         id: deploy3
         if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v4.0.5  · no continue-on-error: if this fails, Pages is genuinely down → fail loudly
+        # No continue-on-error: if this fails too, Pages is genuinely down → fail loudly.
+        # This note has its own line on purpose. Written after the version label, it stopped
+        # the automatic updates from correcting the label ("v4.0.5" was left on a 5.0.1 pin).
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

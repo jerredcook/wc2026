@@ -126,7 +126,9 @@ test("every GitHub action is pinned to an exact commit, with its version noted",
     for (const m of fs.readFileSync(path.join(dir, f), "utf8").matchAll(/uses:\s*(\S+)(.*)/g)) {
       n++;
       assert.match(m[1], /^[\w.-]+\/[\w.-]+@[0-9a-f]{40}$/, `${f}: "${m[1]}" should be pinned to a full commit id, not a tag`);
-      assert.match(m[2], /#\s*v\d+\.\d+\.\d+/, `${f}: note the version after "${m[1]}" so a reader knows what the commit is`);
+      // The label must stand alone. Dependabot rewrites it only then: a note written after
+      // it left "v4.0.5" beside a 5.0.1 commit in December 2026.
+      assert.match(m[2], /^\s*#\s*v\d+\.\d+\.\d+\s*$/, `${f}: after "${m[1]}" write the version and nothing else (# v1.2.3), so a reader knows what the commit is and updates keep the label right`);
     }
   }
   assert.ok(n >= 10, "expected to find the workflows' actions");
