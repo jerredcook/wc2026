@@ -150,6 +150,82 @@ test("Women's World Cup page: layout holds as it opens on a small phone", opts, 
 for (const w of [320, 360, 390, 768]) {
   test(`Women's World Cup page: layout holds at ${w}px wide with every section opened`, opts, async () => checkLayout(await probe("url=/womens-world-cup.html&w=" + w + "&open=1&sections=" + CUP_IDS)));
 }
+/* The same page once matches are played: the finished 2023 tournament run through it (?replay=2023), whole and
+   stopped at moments when matches were on. This is what the 2027 page will look like from June 24. */
+const REPLAY = "/womens-world-cup.html%3Freplay%3D2023", LAST_GROUP_DAY = "%26at%3D2023-08-03T11%3A10Z", QUARTER_FINAL = "%26at%3D2023-08-11T01%3A30Z";
+test("Women's World Cup page, 2023 replay: the finished tournament is drawn in a real browser", opts, async () => {
+  const dom = await open("/womens-world-cup.html?replay=2023");
+  assert.match(section(dom, "note"), /Looking back\./); assert.match(dom, /<h1 id="title">Women's World Cup 2023<\/h1>/);
+  assert.match(section(dom, "head"), /World champions: <b>Spain<\/b>/);
+  assert.match(section(dom, "focus"), /Out<\/b> in the round of 16: lost to Sweden on penalties\./);
+  assert.equal((dom.match(/<table class="tbl">/g) || []).length, 9, "eight group tables and the followed team's own");
+  assert.equal((section(dom, "schedule").match(/<div class="rs">/g) || []).length >= 64, true, "every match has its result");
+  assert.equal((dom.match(/class="bm/g) || []).length, 16);
+  const live = await open("/womens-world-cup.html?replay=2023&at=2023-08-03T11:10Z");
+  assert.match(section(live, "head"), /<b>Live<\/b> now/); assert.match(section(live, "head"), /<span class="live">54'<\/span>/);
+  assert.match(section(live, "groups"), /46 of 48 group matches played/);
+  /* An address that asks for anything else gets the 2027 page. */
+  const other = await open("/womens-world-cup.html?replay=1999&at=2023-08-03T11:10Z");
+  assert.match(other, /<h1 id="title">Women's World Cup 2027<\/h1>/); assert.ok(!/Looking back/.test(other)); assert.match(section(other, "head"), /days to the opening match|opening match is/);
+});
+for (const [what, at, widths] of [["every result", "", [320, 768]], ["the last group day, with two matches on", LAST_GROUP_DAY, [320, 390]], ["a quarter-final being played", QUARTER_FINAL, [360]]]) for (const w of widths) {
+  test(`Women's World Cup page, 2023 replay (${what}): layout holds at ${w}px wide with every section opened`, opts, async () => {
+    const r = await probe("url=" + REPLAY + at + "&w=" + w + "&open=1&sections=note," + CUP_IDS);
+    checkLayout(r);
+    /* Eight tables (two to a row on a wide screen), 64 rows of schedule, sixteen bracket boxes. */
+    assert.ok(r.sections.groups > 700 && r.sections.schedule > 4000 && r.sections.bracket > 600, "the sections were really opened, with tables and results in them: " + JSON.stringify(r.sections));
+  });
+}
+test("Women's World Cup page, 2023 replay: as it opens it is still a few screens, not a scroll", opts, async () => {
+  const r = await probe("url=" + REPLAY + "&w=360&sections=note," + CUP_IDS);
+  checkLayout(r);
+  for (const id of ["groups", "schedule", "bracket", "stadiums"]) assert.ok(r.sections[id] >= 44 && r.sections[id] < 90, `#${id} is one line when folded (${r.sections[id]}px)`);
+});
+test("Women's World Cup page: a fold the reader opened stays open when newer scores are drawn", opts, async () => {
+  /* Open the schedule, its group-stage half and the first match's goals; then a score changes and the page redraws. */
+  const run = "S.open['s.schedule'] = true; render(); document.querySelector('#schedule details.fold').open = true; document.querySelector('#schedule details.mx').open = true;"
+    + " window.__before = document.querySelectorAll('#schedule details[open]').length; S.d = JSON.parse(JSON.stringify(S.d)); S.d.matches[0].score = [9, 9]; render();";
+  const ask = "[window.__before, document.querySelectorAll('#schedule details[open]').length, document.querySelector('#schedule .rs').textContent.replace(/\\s+/g, ' ').trim(), document.querySelector('#schedule details.mx').open]";
+  const r = await probe("url=" + REPLAY + "&w=390&sections=" + CUP_IDS + "&run=" + encodeURIComponent(run) + "&ask=" + encodeURIComponent(ask));
+  assert.deepEqual(r.answer, [3, 3, "New Zealand 9 Norway 9", true], "the section, the half and the goals are all still open, around the new score");
+});
+/* Live scores. The test machine does not ask the real feed (and the feed's host turns away browsers that say they
+     are automated): the page's request is answered here with the recorded 2023 scoreboard, or refused. */
+const FEED_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/scoreboard?dates=2023&limit=200";
+const stubFeed = answer => "const real = window.fetch; window.__asked = []; window.fetch = (u, o) => (String(u).indexOf(FEED) === 0 ? (window.__asked.push(String(u)), " + answer + ") : real(u, o));";
+test("Women's World Cup page: while the tournament is on, the feed's scores are laid over the file", opts, async () => {
+  /* The 2027 page, given the 2023 file as it was before a ball was kicked, with the tournament "on". */
+  const run = "(async () => { " + stubFeed("real('/test/fixtures/cup-w2023-feed.json')")
+    + " S.d = Cup.asOf(await (await real('data/cup/w2023.json')).json(), Date.parse('2023-07-01T00:00Z')); Cup.watch = () => 'idle'; render(); window.__before = document.querySelectorAll('.rs').length; await pull(); })()";
+  const ask = "[window.__before, document.querySelectorAll('#schedule .rs').length, window.__asked, document.getElementById('stamp').textContent, document.getElementById('note').textContent, document.querySelector('#head .cdn').textContent, S.watching, document.querySelectorAll('table.tbl').length]";
+  const r = await probe("url=/womens-world-cup.html&w=390&sections=" + CUP_IDS + "&run=" + encodeURIComponent(run) + "&ask=" + encodeURIComponent(ask));
+  checkLayout(r);
+  assert.deepEqual(r.answer.slice(0, 3), [0, 64, [FEED_URL]], "no result before; all 64 after one request, to the feed's scoreboard for that year");
+  assert.match(r.answer[3], /^Scores checked at \d{1,2}:\d\d/);
+  assert.deepEqual(r.answer.slice(4), ["", "World champions: Spain", true, 9], "no warning; the top card, the tables and the followed team's card all follow the feed; and the page keeps watching");
+});
+test("Women's World Cup page: when the feed cannot be reached, the results on file stay up and the page says so", opts, async () => {
+  const run = "(async () => { " + stubFeed("Promise.reject(new Error('offline'))")
+    + " S.d = Cup.asOf(await (await real('data/cup/w2023.json')).json(), Date.parse('2023-07-25T00:00Z')); Cup.watch = () => 'idle'; await pull(); })()";
+  const ask = "[window.__asked.length, document.querySelectorAll('#schedule .rs').length, document.getElementById('note').textContent, document.getElementById('stamp').textContent, S.liveBad, S.watching]";
+  const r = await probe("url=/womens-world-cup.html&w=360&sections=note," + CUP_IDS + "&run=" + encodeURIComponent(run) + "&ask=" + encodeURIComponent(ask));
+  checkLayout(r);
+  assert.deepEqual(r.answer.slice(0, 2), [1, 15], "asked once; the fifteen matches played by then are still drawn from the file");
+  assert.match(r.answer[2], /^Live scores could not be reached\. Showing the results on file from \w{3} \d{1,2}, \d{4}\.$/);
+  assert.match(r.answer[3], /^Data last updated /); assert.deepEqual(r.answer.slice(4), [1, true], "and it will try again");
+});
+test("Women's World Cup page: outside the tournament and in a replay the feed is not asked; the replay's own check asks once", opts, async () => {
+  const today = await probe("url=/womens-world-cup.html&w=360&sections=" + CUP_IDS + "&run=" + encodeURIComponent("(async () => { " + stubFeed("real('/test/fixtures/cup-w2023-feed.json')") + " await pull(); })()") + "&ask=" + encodeURIComponent("[window.__asked.length, S.watching, Cup.watch(view(), new Date())]"));
+  if (today.answer[2] === "off") assert.deepEqual(today.answer.slice(0, 2), [0, false], "months before the opening match, nothing is asked");
+  const ask = "[window.__asked, document.getElementById('feedTry').textContent, S.watching, document.querySelectorAll('#schedule .rs').length]";
+  const run = ok => "(async () => { " + stubFeed(ok ? "real('/test/fixtures/cup-w2023-feed.json')" : "real('/no-such-file.json')") + " await pull(); window.__pulled = window.__asked.length; await tryFeed(); })()";
+  const yes = await probe("url=" + REPLAY + "&w=320&sections=note," + CUP_IDS + "&run=" + encodeURIComponent(run(true)) + "&ask=" + encodeURIComponent(ask + ".concat([window.__pulled])"));
+  checkLayout(yes);
+  assert.deepEqual(yes.answer, [[FEED_URL], "The feed answered: 64 results read.", false, 64, 0], "the replay itself asked nothing; the check asked once and read every result");
+  const no = await probe("url=" + REPLAY + "&w=320&sections=note," + CUP_IDS + "&run=" + encodeURIComponent(run(false)) + "&ask=" + encodeURIComponent(ask));
+  checkLayout(no);
+  assert.equal(no.answer[1], "The feed could not be reached from this device.");
+});
 test("a challenge link opens on the friend's call, in a real browser", opts, async () => {
   const men = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "usa", "men.json"), "utf8")), m = men.fixtures[0];
   if (!m) return;   // nothing scheduled: there is no match to challenge on

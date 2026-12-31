@@ -1,0 +1,3554 @@
+{
+ "edition": "w2023",
+ "name": "FIFA Women's World Cup 2023",
+ "league": "fifa.wwc",
+ "host": "Australia and New Zealand",
+ "start": "2023-07-20",
+ "end": "2023-08-20",
+ "zone": "Australia/Sydney",
+ "through": 2,
+ "tiebreak": "overall",
+ "source": "Matches and teams: ESPN. Knockout pairings and open places: FIFA's match schedule.",
+ "teams": [
+  {
+   "id": "2750",
+   "name": "Argentina",
+   "abbr": "ARG",
+   "group": "G",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/arg.png",
+   "color": "74acdf",
+   "alt": "173e69"
+  },
+  {
+   "id": "2751",
+   "name": "Australia",
+   "abbr": "AUS",
+   "group": "B",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+   "color": "2a2d7c",
+   "alt": "ed2f31"
+  },
+  {
+   "id": "2752",
+   "name": "Brazil",
+   "abbr": "BRA",
+   "group": "F",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+   "color": "fee000",
+   "alt": "009c37"
+  },
+  {
+   "id": "2753",
+   "name": "Canada",
+   "abbr": "CAN",
+   "group": "B",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/can.png",
+   "color": "ed2224",
+   "alt": "ffffff"
+  },
+  {
+   "id": "2754",
+   "name": "China",
+   "abbr": "CHN",
+   "group": "D",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/chn.png",
+   "color": "dd342c",
+   "alt": "ffe533"
+  },
+  {
+   "id": "11337",
+   "name": "Colombia",
+   "abbr": "COL",
+   "group": "H",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/col.png",
+   "color": "fbd632",
+   "alt": "21418c"
+  },
+  {
+   "id": "2894",
+   "name": "Costa Rica",
+   "abbr": "CRC",
+   "group": "C",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/crc.png",
+   "color": "ce1126",
+   "alt": "ffffff"
+  },
+  {
+   "id": "2896",
+   "name": "Denmark",
+   "abbr": "DEN",
+   "group": "D",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/den.png",
+   "color": "d02a3e",
+   "alt": "ffffff"
+  },
+  {
+   "id": "5159",
+   "name": "England",
+   "abbr": "ENG",
+   "group": "D",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/eng.png",
+   "color": "ce1124",
+   "alt": "ffffff"
+  },
+  {
+   "id": "2755",
+   "name": "France",
+   "abbr": "FRA",
+   "group": "F",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+   "color": "002f79",
+   "alt": "ffffff"
+  },
+  {
+   "id": "2756",
+   "name": "Germany",
+   "abbr": "GER",
+   "group": "H",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/ger.png",
+   "color": "000000",
+   "alt": "db2c32"
+  },
+  {
+   "id": "2891",
+   "name": "Haiti",
+   "abbr": "HAI",
+   "group": "D",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/hai.png",
+   "color": "0033a0",
+   "alt": "EF0000"
+  },
+  {
+   "id": "2792",
+   "name": "Italy",
+   "abbr": "ITA",
+   "group": "G",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
+   "color": "24923c",
+   "alt": "ffffff"
+  },
+  {
+   "id": "2893",
+   "name": "Jamaica",
+   "abbr": "JAM",
+   "group": "F",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/jam.png",
+   "color": "348b42",
+   "alt": "f9e032"
+  },
+  {
+   "id": "2758",
+   "name": "Japan",
+   "abbr": "JPN",
+   "group": "C",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
+   "color": "ed1c24",
+   "alt": "ffffff"
+  },
+  {
+   "id": "18221",
+   "name": "Morocco",
+   "abbr": "MAR",
+   "group": "H",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/mor.png",
+   "color": "df2027",
+   "alt": "009060"
+  },
+  {
+   "id": "7151",
+   "name": "Netherlands",
+   "abbr": "NED",
+   "group": "E",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/ned.png",
+   "color": "ec2f00",
+   "alt": "003da5"
+  },
+  {
+   "id": "4153",
+   "name": "New Zealand",
+   "abbr": "NZL",
+   "group": "A",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/nzl.png",
+   "color": "273476",
+   "alt": "ffffff"
+  },
+  {
+   "id": "2761",
+   "name": "Nigeria",
+   "abbr": "NGA",
+   "group": "B",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/nga.png",
+   "color": "008751",
+   "alt": "ffffff"
+  },
+  {
+   "id": "2762",
+   "name": "Norway",
+   "abbr": "NOR",
+   "group": "A",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/nor.png",
+   "color": "ef2b2d",
+   "alt": "002868"
+  },
+  {
+   "id": "2895",
+   "name": "Panama",
+   "abbr": "PAN",
+   "group": "F",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/pan.png",
+   "color": "d60a14",
+   "alt": "ffffff"
+  },
+  {
+   "id": "21546",
+   "name": "Philippines",
+   "abbr": "PHI",
+   "group": "A",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/phi.png",
+   "color": "1f449b",
+   "alt": "ce2931"
+  },
+  {
+   "id": "9531",
+   "name": "Portugal",
+   "abbr": "POR",
+   "group": "E",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/por.png",
+   "color": "006600",
+   "alt": "da291c"
+  },
+  {
+   "id": "4178",
+   "name": "Republic of Ireland",
+   "abbr": "IRL",
+   "group": "B",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/irl.png",
+   "color": "049a64",
+   "alt": "f58241"
+  },
+  {
+   "id": "13313",
+   "name": "South Africa",
+   "abbr": "RSA",
+   "group": "G",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/rsa.png",
+   "color": "ffef00",
+   "alt": "002f00"
+  },
+  {
+   "id": "17639",
+   "name": "South Korea",
+   "abbr": "KOR",
+   "group": "H",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/kors.png",
+   "color": "ce2028",
+   "alt": "1e4384"
+  },
+  {
+   "id": "17640",
+   "name": "Spain",
+   "abbr": "ESP",
+   "group": "C",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
+   "color": "c60b1e",
+   "alt": "ffc400"
+  },
+  {
+   "id": "2764",
+   "name": "Sweden",
+   "abbr": "SWE",
+   "group": "G",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/swe.png",
+   "color": "fecb00",
+   "alt": "006aa7"
+  },
+  {
+   "id": "17641",
+   "name": "Switzerland",
+   "abbr": "SUI",
+   "group": "A",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/sui.png",
+   "color": "d72b2c",
+   "alt": "ffffff"
+  },
+  {
+   "id": "2765",
+   "name": "United States",
+   "abbr": "USA",
+   "group": "E",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+   "color": "213065",
+   "alt": "d42339"
+  },
+  {
+   "id": "17815",
+   "name": "Vietnam",
+   "abbr": "VIE",
+   "group": "E",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/vie.png",
+   "color": "DA251D",
+   "alt": "ffffff"
+  },
+  {
+   "id": "20795",
+   "name": "Zambia",
+   "abbr": "ZAM",
+   "group": "C",
+   "logo": "https://a.espncdn.com/i/teamlogos/countries/500/zam.png",
+   "color": "00843d",
+   "alt": "FFCD00"
+  }
+ ],
+ "open": [],
+ "groups": [
+  {
+   "name": "A",
+   "teams": [
+    "4153",
+    "2762",
+    "21546",
+    "17641"
+   ],
+   "open": []
+  },
+  {
+   "name": "B",
+   "teams": [
+    "2751",
+    "2753",
+    "2761",
+    "4178"
+   ],
+   "open": []
+  },
+  {
+   "name": "C",
+   "teams": [
+    "2894",
+    "2758",
+    "17640",
+    "20795"
+   ],
+   "open": []
+  },
+  {
+   "name": "D",
+   "teams": [
+    "2754",
+    "2896",
+    "5159",
+    "2891"
+   ],
+   "open": []
+  },
+  {
+   "name": "E",
+   "teams": [
+    "7151",
+    "9531",
+    "2765",
+    "17815"
+   ],
+   "open": []
+  },
+  {
+   "name": "F",
+   "teams": [
+    "2752",
+    "2755",
+    "2893",
+    "2895"
+   ],
+   "open": []
+  },
+  {
+   "name": "G",
+   "teams": [
+    "2750",
+    "2792",
+    "13313",
+    "2764"
+   ],
+   "open": []
+  },
+  {
+   "name": "H",
+   "teams": [
+    "11337",
+    "2756",
+    "18221",
+    "17639"
+   ],
+   "open": []
+  }
+ ],
+ "venues": [
+  {
+   "id": "5574",
+   "name": "Coopers Stadium",
+   "city": "Adelaide"
+  },
+  {
+   "id": "4603",
+   "name": "Eden Park",
+   "city": "Auckland"
+  },
+  {
+   "id": "1800",
+   "name": "Suncorp Stadium",
+   "city": "Brisbane"
+  },
+  {
+   "id": "4650",
+   "name": "Forsyth Barr Stadium",
+   "city": "Dunedin"
+  },
+  {
+   "id": "4605",
+   "name": "FMG Stadium Waikato",
+   "city": "Hamilton"
+  },
+  {
+   "id": "5571",
+   "name": "AAMI Park",
+   "city": "Melbourne"
+  },
+  {
+   "id": "5573",
+   "name": "HBF Park",
+   "city": "Perth"
+  },
+  {
+   "id": "4639",
+   "name": "Accor Stadium",
+   "city": "Sydney"
+  },
+  {
+   "id": "5370",
+   "name": "Allianz Stadium",
+   "city": "Sydney"
+  },
+  {
+   "id": "3058",
+   "name": "Sky Stadium",
+   "city": "Wellington"
+  }
+ ],
+ "matches": [
+  {
+   "id": "622584",
+   "date": "2023-07-20T07:00Z",
+   "stage": "group",
+   "venue": "4603",
+   "home": "4153",
+   "away": "2762",
+   "tv": [
+    "Fox"
+   ],
+   "group": "A",
+   "st": "post",
+   "score": [
+    1,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "48'",
+     0,
+     "g",
+     "Hannah Wilkinson"
+    ],
+    [
+     "85'",
+     1,
+     "y",
+     "Emilie Haavi"
+    ]
+   ],
+   "att": 42137
+  },
+  {
+   "id": "622585",
+   "date": "2023-07-20T10:00Z",
+   "stage": "group",
+   "venue": "4639",
+   "home": "2751",
+   "away": "4178",
+   "tv": [
+    "Fox"
+   ],
+   "group": "B",
+   "st": "post",
+   "score": [
+    1,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "41'",
+     1,
+     "y",
+     "Denise O'Sullivan"
+    ],
+    [
+     "52'",
+     0,
+     "p",
+     "Steph Catley"
+    ]
+   ],
+   "att": 75784
+  },
+  {
+   "id": "622582",
+   "date": "2023-07-21T02:30Z",
+   "stage": "group",
+   "venue": "5571",
+   "home": "2761",
+   "away": "2753",
+   "tv": [
+    "Fox"
+   ],
+   "group": "B",
+   "st": "post",
+   "score": [
+    0,
+    0
+   ],
+   "ev": [
+    [
+     "54'",
+     0,
+     "y",
+     "Blessing Demehin"
+    ],
+    [
+     "74'",
+     1,
+     "y",
+     "Ashley Lawrence"
+    ],
+    [
+     "90'+8'",
+     0,
+     "r",
+     "Deborah Abiodun"
+    ],
+    [
+     "90'+9'",
+     1,
+     "y",
+     "Evelyne Viens"
+    ]
+   ],
+   "att": 21410
+  },
+  {
+   "id": "622581",
+   "date": "2023-07-21T05:00Z",
+   "stage": "group",
+   "venue": "4650",
+   "home": "21546",
+   "away": "17641",
+   "tv": [
+    "FS1"
+   ],
+   "group": "A",
+   "st": "post",
+   "score": [
+    0,
+    2
+   ],
+   "won": 1,
+   "ev": [
+    [
+     "8'",
+     1,
+     "y",
+     "Ramona Bachmann"
+    ],
+    [
+     "38'",
+     0,
+     "y",
+     "Sofia Wunsch"
+    ],
+    [
+     "45'",
+     1,
+     "p",
+     "Ramona Bachmann"
+    ],
+    [
+     "64'",
+     1,
+     "g",
+     "Seraina Piubel"
+    ],
+    [
+     "83'",
+     1,
+     "y",
+     "Noelle Maritz"
+    ]
+   ],
+   "att": 13711
+  },
+  {
+   "id": "622583",
+   "date": "2023-07-21T07:30Z",
+   "stage": "group",
+   "venue": "3058",
+   "home": "17640",
+   "away": "2894",
+   "tv": [
+    "FS1"
+   ],
+   "group": "C",
+   "st": "post",
+   "score": [
+    3,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "21'",
+     0,
+     "o",
+     "Valeria Del Campo"
+    ],
+    [
+     "23'",
+     0,
+     "g",
+     "Aitana Bonmatí"
+    ],
+    [
+     "27'",
+     0,
+     "g",
+     "Esther González"
+    ]
+   ],
+   "att": 22966
+  },
+  {
+   "id": "622580",
+   "date": "2023-07-22T01:00Z",
+   "stage": "group",
+   "venue": "4603",
+   "home": "2765",
+   "away": "17815",
+   "tv": [
+    "Fox"
+   ],
+   "group": "E",
+   "st": "post",
+   "score": [
+    3,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "14'",
+     0,
+     "g",
+     "Sophia Wilson"
+    ],
+    [
+     "45'+7'",
+     0,
+     "g",
+     "Sophia Wilson"
+    ],
+    [
+     "56'",
+     0,
+     "y",
+     "Lindsey Heaps"
+    ],
+    [
+     "75'",
+     1,
+     "y",
+     "Huynh Nhu"
+    ],
+    [
+     "77'",
+     0,
+     "g",
+     "Lindsey Heaps"
+    ]
+   ],
+   "att": 41107
+  },
+  {
+   "id": "622577",
+   "date": "2023-07-22T07:00Z",
+   "stage": "group",
+   "venue": "4605",
+   "home": "20795",
+   "away": "2758",
+   "tv": [
+    "FS1"
+   ],
+   "group": "C",
+   "st": "post",
+   "score": [
+    0,
+    5
+   ],
+   "won": 1,
+   "ev": [
+    [
+     "43'",
+     1,
+     "g",
+     "Hinata Miyazawa"
+    ],
+    [
+     "51'",
+     0,
+     "y",
+     "Catherine Musonda"
+    ],
+    [
+     "55'",
+     1,
+     "g",
+     "Mina Tanaka"
+    ],
+    [
+     "62'",
+     1,
+     "g",
+     "Hinata Miyazawa"
+    ],
+    [
+     "71'",
+     1,
+     "g",
+     "Jun Endo"
+    ],
+    [
+     "90'+7'",
+     0,
+     "r",
+     "Catherine Musonda"
+    ],
+    [
+     "90'+11'",
+     1,
+     "p",
+     "Riko Ueki"
+    ]
+   ],
+   "att": 16111
+  },
+  {
+   "id": "622578",
+   "date": "2023-07-22T09:30Z",
+   "stage": "group",
+   "venue": "1800",
+   "home": "5159",
+   "away": "2891",
+   "tv": [
+    "Fox"
+   ],
+   "group": "D",
+   "st": "post",
+   "score": [
+    1,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "19'",
+     1,
+     "y",
+     "Dayana Pierre-Louis"
+    ],
+    [
+     "29'",
+     0,
+     "p",
+     "Georgia Stanway"
+    ],
+    [
+     "45'+9'",
+     0,
+     "y",
+     "Georgia Stanway"
+    ],
+    [
+     "51'",
+     0,
+     "y",
+     "Lauren Hemp"
+    ]
+   ],
+   "att": 44369
+  },
+  {
+   "id": "622579",
+   "date": "2023-07-22T12:00Z",
+   "stage": "group",
+   "venue": "5573",
+   "home": "2896",
+   "away": "2754",
+   "tv": [
+    "Fox"
+   ],
+   "group": "D",
+   "st": "post",
+   "score": [
+    1,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "40'",
+     0,
+     "y",
+     "Rikke Sevecke"
+    ],
+    [
+     "89'",
+     0,
+     "g",
+     "Amalie Vangsgaard"
+    ]
+   ],
+   "att": 16989
+  },
+  {
+   "id": "622576",
+   "date": "2023-07-23T05:00Z",
+   "stage": "group",
+   "venue": "3058",
+   "home": "2764",
+   "away": "13313",
+   "tv": [
+    "FS1"
+   ],
+   "group": "G",
+   "st": "post",
+   "score": [
+    2,
+    1
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "48'",
+     1,
+     "g",
+     "Hildah Magaia"
+    ],
+    [
+     "65'",
+     0,
+     "g",
+     "Fridolina Rolfö"
+    ],
+    [
+     "74'",
+     1,
+     "y",
+     "Kholosa Biyana"
+    ],
+    [
+     "89'",
+     1,
+     "y",
+     "Refiloe Jane"
+    ],
+    [
+     "90'",
+     0,
+     "g",
+     "Amanda Ilestedt"
+    ]
+   ],
+   "att": 18317
+  },
+  {
+   "id": "622574",
+   "date": "2023-07-23T07:30Z",
+   "stage": "group",
+   "venue": "4650",
+   "home": "7151",
+   "away": "9531",
+   "tv": [
+    "FS1"
+   ],
+   "group": "E",
+   "st": "post",
+   "score": [
+    1,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "13'",
+     0,
+     "g",
+     "Stefanie van der Gragt"
+    ],
+    [
+     "56'",
+     1,
+     "y",
+     "Jéssica Silva"
+    ],
+    [
+     "78'",
+     0,
+     "y",
+     "Daniëlle van de Donk"
+    ],
+    [
+     "84'",
+     1,
+     "y",
+     "Diana Gomes"
+    ]
+   ],
+   "att": 11991
+  },
+  {
+   "id": "622575",
+   "date": "2023-07-23T10:00Z",
+   "stage": "group",
+   "venue": "5370",
+   "home": "2755",
+   "away": "2893",
+   "tv": [
+    "Fox"
+   ],
+   "group": "F",
+   "st": "post",
+   "score": [
+    0,
+    0
+   ],
+   "ev": [
+    [
+     "14'",
+     0,
+     "y",
+     "Clara Mateo"
+    ],
+    [
+     "24'",
+     1,
+     "y",
+     "Atlanta Primus"
+    ],
+    [
+     "37'",
+     1,
+     "y",
+     "Khadija Shaw"
+    ],
+    [
+     "90'+2'",
+     1,
+     "r",
+     "Khadija Shaw"
+    ]
+   ],
+   "att": 39045
+  },
+  {
+   "id": "622572",
+   "date": "2023-07-24T06:00Z",
+   "stage": "group",
+   "venue": "4603",
+   "home": "2792",
+   "away": "2750",
+   "tv": [
+    "FS1"
+   ],
+   "group": "G",
+   "st": "post",
+   "score": [
+    1,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "12'",
+     1,
+     "y",
+     "Mariana Larroquette"
+    ],
+    [
+     "25'",
+     0,
+     "y",
+     "Arianna Caruso"
+    ],
+    [
+     "68'",
+     1,
+     "y",
+     "Miriam Mayorga"
+    ],
+    [
+     "76'",
+     1,
+     "y",
+     "Florencia Bonsegundo"
+    ],
+    [
+     "85'",
+     0,
+     "y",
+     "Barbara Bonansea"
+    ],
+    [
+     "87'",
+     0,
+     "g",
+     "Cristiana Girelli"
+    ],
+    [
+     "90'+6'",
+     1,
+     "y",
+     "Eliana Stábile"
+    ]
+   ],
+   "att": 30889
+  },
+  {
+   "id": "622573",
+   "date": "2023-07-24T08:30Z",
+   "stage": "group",
+   "venue": "5571",
+   "home": "2756",
+   "away": "18221",
+   "tv": [
+    "FS1"
+   ],
+   "group": "H",
+   "st": "post",
+   "score": [
+    6,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "11'",
+     0,
+     "g",
+     "Alexandra Popp"
+    ],
+    [
+     "39'",
+     0,
+     "g",
+     "Alexandra Popp"
+    ],
+    [
+     "46'",
+     0,
+     "g",
+     "Klara Bühl"
+    ],
+    [
+     "54'",
+     0,
+     "o",
+     "Hanane Aït El Haj"
+    ],
+    [
+     "75'",
+     0,
+     "y",
+     "Nicole Anyomi"
+    ],
+    [
+     "79'",
+     0,
+     "o",
+     "Yasmin Mrabet"
+    ],
+    [
+     "90'",
+     0,
+     "g",
+     "Lea Schüller"
+    ]
+   ],
+   "att": 27256
+  },
+  {
+   "id": "622571",
+   "date": "2023-07-24T11:00Z",
+   "stage": "group",
+   "venue": "5574",
+   "home": "2752",
+   "away": "2895",
+   "tv": [
+    "FS1"
+   ],
+   "group": "F",
+   "st": "post",
+   "score": [
+    4,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "19'",
+     0,
+     "g",
+     "Ary Borges"
+    ],
+    [
+     "39'",
+     0,
+     "g",
+     "Ary Borges"
+    ],
+    [
+     "48'",
+     0,
+     "g",
+     "Bia Zaneratto"
+    ],
+    [
+     "70'",
+     0,
+     "g",
+     "Ary Borges"
+    ]
+   ],
+   "att": 13142
+  },
+  {
+   "id": "622570",
+   "date": "2023-07-25T02:00Z",
+   "stage": "group",
+   "venue": "5370",
+   "home": "11337",
+   "away": "17639",
+   "tv": [
+    "FS1"
+   ],
+   "group": "H",
+   "st": "post",
+   "score": [
+    2,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "10'",
+     0,
+     "y",
+     "Manuela Vanegas"
+    ],
+    [
+     "29'",
+     1,
+     "y",
+     "Shim Seo-Yeon"
+    ],
+    [
+     "30'",
+     0,
+     "p",
+     "Catalina Usme"
+    ],
+    [
+     "39'",
+     0,
+     "g",
+     "Linda Caicedo"
+    ],
+    [
+     "45'+6'",
+     0,
+     "y",
+     "Carolina Arias"
+    ],
+    [
+     "45'+7'",
+     1,
+     "y",
+     "Lim Seon-Joo"
+    ]
+   ],
+   "att": 24323
+  },
+  {
+   "id": "622569",
+   "date": "2023-07-25T05:30Z",
+   "stage": "group",
+   "venue": "3058",
+   "home": "4153",
+   "away": "21546",
+   "tv": [
+    "FS1"
+   ],
+   "group": "A",
+   "st": "post",
+   "score": [
+    0,
+    1
+   ],
+   "won": 1,
+   "ev": [
+    [
+     "24'",
+     1,
+     "g",
+     "Sarina Bolden"
+    ],
+    [
+     "42'",
+     0,
+     "y",
+     "Hannah Wilkinson"
+    ],
+    [
+     "49'",
+     1,
+     "y",
+     "Angela Beard"
+    ]
+   ],
+   "att": 32357
+  },
+  {
+   "id": "622568",
+   "date": "2023-07-25T08:00Z",
+   "stage": "group",
+   "venue": "4605",
+   "home": "17641",
+   "away": "2762",
+   "tv": [
+    "FS1"
+   ],
+   "group": "A",
+   "st": "post",
+   "score": [
+    0,
+    0
+   ],
+   "att": 10769
+  },
+  {
+   "id": "622566",
+   "date": "2023-07-26T05:00Z",
+   "stage": "group",
+   "venue": "4650",
+   "home": "2758",
+   "away": "2894",
+   "tv": [
+    "FS1"
+   ],
+   "group": "C",
+   "st": "post",
+   "score": [
+    2,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "25'",
+     0,
+     "g",
+     "Hikaru Naomoto"
+    ],
+    [
+     "27'",
+     0,
+     "g",
+     "Aoba Fujino"
+    ],
+    [
+     "85'",
+     1,
+     "y",
+     "Priscila Chinchilla"
+    ]
+   ],
+   "att": 6992
+  },
+  {
+   "id": "622567",
+   "date": "2023-07-26T07:30Z",
+   "stage": "group",
+   "venue": "4603",
+   "home": "17640",
+   "away": "20795",
+   "tv": [
+    "FS1"
+   ],
+   "group": "C",
+   "st": "post",
+   "score": [
+    5,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "9'",
+     0,
+     "g",
+     "Teresa Abelleira"
+    ],
+    [
+     "13'",
+     0,
+     "g",
+     "Jenni Hermoso"
+    ],
+    [
+     "69'",
+     0,
+     "g",
+     "Alba Redondo"
+    ],
+    [
+     "70'",
+     0,
+     "g",
+     "Jenni Hermoso"
+    ],
+    [
+     "85'",
+     0,
+     "g",
+     "Alba Redondo"
+    ],
+    [
+     "90'+1'",
+     1,
+     "y",
+     "Ochumba Lubandji"
+    ],
+    [
+     "90'+10'",
+     1,
+     "y",
+     "Martha Tembo"
+    ]
+   ],
+   "att": 20983
+  },
+  {
+   "id": "622565",
+   "date": "2023-07-26T12:00Z",
+   "stage": "group",
+   "venue": "5573",
+   "home": "2753",
+   "away": "4178",
+   "tv": [
+    "FS1"
+   ],
+   "group": "B",
+   "st": "post",
+   "score": [
+    2,
+    1
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "4'",
+     1,
+     "g",
+     "Katie McCabe"
+    ],
+    [
+     "36'",
+     0,
+     "y",
+     "Kadeisha Buchanan"
+    ],
+    [
+     "45'+5'",
+     0,
+     "o",
+     "Megan Connolly"
+    ],
+    [
+     "53'",
+     0,
+     "g",
+     "Adriana Leon"
+    ],
+    [
+     "61'",
+     0,
+     "y",
+     "Vanessa Gilles"
+    ],
+    [
+     "90'+8'",
+     1,
+     "y",
+     "Katie McCabe"
+    ]
+   ],
+   "att": 17065
+  },
+  {
+   "id": "622564",
+   "date": "2023-07-27T01:00Z",
+   "stage": "group",
+   "venue": "3058",
+   "home": "2765",
+   "away": "7151",
+   "tv": [
+    "Fox"
+   ],
+   "group": "E",
+   "st": "post",
+   "score": [
+    1,
+    1
+   ],
+   "ev": [
+    [
+     "17'",
+     1,
+     "g",
+     "Jill Roord"
+    ],
+    [
+     "51'",
+     0,
+     "y",
+     "Rose Lavelle"
+    ],
+    [
+     "62'",
+     0,
+     "g",
+     "Lindsey Heaps"
+    ]
+   ],
+   "att": 27312
+  },
+  {
+   "id": "622563",
+   "date": "2023-07-27T07:30Z",
+   "stage": "group",
+   "venue": "4605",
+   "home": "9531",
+   "away": "17815",
+   "tv": [
+    "FS1"
+   ],
+   "group": "E",
+   "st": "post",
+   "score": [
+    2,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "7'",
+     0,
+     "g",
+     "Telma Encarnação"
+    ],
+    [
+     "21'",
+     0,
+     "g",
+     "Kika Nazareth"
+    ],
+    [
+     "86'",
+     0,
+     "y",
+     "Ana Borges"
+    ]
+   ],
+   "att": 6645
+  },
+  {
+   "id": "622562",
+   "date": "2023-07-27T10:00Z",
+   "stage": "group",
+   "venue": "1800",
+   "home": "2751",
+   "away": "2761",
+   "tv": [
+    "FS1"
+   ],
+   "group": "B",
+   "st": "post",
+   "score": [
+    2,
+    3
+   ],
+   "won": 1,
+   "ev": [
+    [
+     "21'",
+     1,
+     "y",
+     "Michelle Alozie"
+    ],
+    [
+     "45'+1'",
+     0,
+     "g",
+     "Emily van Egmond"
+    ],
+    [
+     "45'+3'",
+     0,
+     "y",
+     "Caitlin Foord"
+    ],
+    [
+     "45'+6'",
+     1,
+     "g",
+     "Uchenna Kanu"
+    ],
+    [
+     "65'",
+     1,
+     "g",
+     "Osinachi Ohale"
+    ],
+    [
+     "72'",
+     1,
+     "g",
+     "Asisat Oshoala"
+    ],
+    [
+     "73'",
+     1,
+     "y",
+     "Asisat Oshoala"
+    ],
+    [
+     "90'+10'",
+     0,
+     "g",
+     "Alanna Kennedy"
+    ]
+   ],
+   "att": 49156
+  },
+  {
+   "id": "622561",
+   "date": "2023-07-28T00:00Z",
+   "stage": "group",
+   "venue": "4650",
+   "home": "2750",
+   "away": "13313",
+   "tv": [
+    "FS1"
+   ],
+   "group": "G",
+   "st": "post",
+   "score": [
+    2,
+    2
+   ],
+   "ev": [
+    [
+     "30'",
+     1,
+     "g",
+     "Linda Motlhalo"
+    ],
+    [
+     "43'",
+     1,
+     "y",
+     "Kholosa Biyana"
+    ],
+    [
+     "45'+1'",
+     0,
+     "y",
+     "Miriam Mayorga"
+    ],
+    [
+     "56'",
+     1,
+     "y",
+     "Tiisetso Makhubela"
+    ],
+    [
+     "66'",
+     1,
+     "g",
+     "Thembi Kgatlana"
+    ],
+    [
+     "74'",
+     0,
+     "g",
+     "Sophie Braun"
+    ],
+    [
+     "79'",
+     0,
+     "g",
+     "Romina Núñez"
+    ]
+   ],
+   "att": 8834
+  },
+  {
+   "id": "622560",
+   "date": "2023-07-28T08:30Z",
+   "stage": "group",
+   "venue": "5370",
+   "home": "5159",
+   "away": "2896",
+   "tv": [
+    "FS1"
+   ],
+   "group": "D",
+   "st": "post",
+   "score": [
+    1,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "6'",
+     0,
+     "g",
+     "Lauren James"
+    ]
+   ],
+   "att": 40439
+  },
+  {
+   "id": "622559",
+   "date": "2023-07-28T11:00Z",
+   "stage": "group",
+   "venue": "5574",
+   "home": "2754",
+   "away": "2891",
+   "tv": [
+    "FS1"
+   ],
+   "group": "D",
+   "st": "post",
+   "score": [
+    1,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "29'",
+     0,
+     "r",
+     "Zhang Rui"
+    ],
+    [
+     "63'",
+     1,
+     "y",
+     "Melchie Dumornay"
+    ],
+    [
+     "74'",
+     0,
+     "p",
+     "Wang Shuang"
+    ],
+    [
+     "90'+13'",
+     1,
+     "y",
+     ""
+    ]
+   ],
+   "att": 12675
+  },
+  {
+   "id": "622558",
+   "date": "2023-07-29T07:30Z",
+   "stage": "group",
+   "venue": "3058",
+   "home": "2764",
+   "away": "2792",
+   "tv": [
+    "FS1"
+   ],
+   "group": "G",
+   "st": "post",
+   "score": [
+    5,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "39'",
+     0,
+     "g",
+     "Amanda Ilestedt"
+    ],
+    [
+     "44'",
+     0,
+     "g",
+     "Fridolina Rolfö"
+    ],
+    [
+     "45'+1'",
+     0,
+     "g",
+     "Stina Blackstenius"
+    ],
+    [
+     "50'",
+     0,
+     "g",
+     "Amanda Ilestedt"
+    ],
+    [
+     "90'+5'",
+     0,
+     "g",
+     "Rebecka Blomqvist"
+    ]
+   ],
+   "att": 29143
+  },
+  {
+   "id": "622557",
+   "date": "2023-07-29T10:00Z",
+   "stage": "group",
+   "venue": "1800",
+   "home": "2755",
+   "away": "2752",
+   "tv": [
+    "Fox"
+   ],
+   "group": "F",
+   "st": "post",
+   "score": [
+    2,
+    1
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "11'",
+     0,
+     "y",
+     "Kenza Dali"
+    ],
+    [
+     "17'",
+     0,
+     "g",
+     "Eugénie Le Sommer"
+    ],
+    [
+     "29'",
+     0,
+     "y",
+     "Sandie Toletti"
+    ],
+    [
+     "44'",
+     1,
+     "y",
+     "Luana"
+    ],
+    [
+     "58'",
+     1,
+     "g",
+     "Debinha"
+    ],
+    [
+     "69'",
+     0,
+     "y",
+     "Sakina Karchaoui"
+    ],
+    [
+     "83'",
+     0,
+     "g",
+     "Wendie Renard"
+    ],
+    [
+     "90'+9'",
+     0,
+     "y",
+     ""
+    ]
+   ],
+   "att": 49378
+  },
+  {
+   "id": "622556",
+   "date": "2023-07-29T12:30Z",
+   "stage": "group",
+   "venue": "5573",
+   "home": "2895",
+   "away": "2893",
+   "tv": [
+    "Fox"
+   ],
+   "group": "F",
+   "st": "post",
+   "score": [
+    0,
+    1
+   ],
+   "won": 1,
+   "ev": [
+    [
+     "13'",
+     0,
+     "y",
+     "Emily Cedeño"
+    ],
+    [
+     "17'",
+     0,
+     "y",
+     "Deysiré Salazar"
+    ],
+    [
+     "31'",
+     1,
+     "y",
+     "Deneisha Blackwood"
+    ],
+    [
+     "56'",
+     1,
+     "g",
+     "Allyson Swaby"
+    ]
+   ],
+   "att": 15987
+  },
+  {
+   "id": "622553",
+   "date": "2023-07-30T04:30Z",
+   "stage": "group",
+   "venue": "5574",
+   "home": "17639",
+   "away": "18221",
+   "tv": [
+    "Fox"
+   ],
+   "group": "H",
+   "st": "post",
+   "score": [
+    0,
+    1
+   ],
+   "won": 1,
+   "ev": [
+    [
+     "6'",
+     1,
+     "g",
+     "Ibtissam Jraïdi"
+    ],
+    [
+     "81'",
+     1,
+     "y",
+     "Nouhaila Benzina"
+    ]
+   ],
+   "att": 12886
+  },
+  {
+   "id": "622552",
+   "date": "2023-07-30T07:00Z",
+   "stage": "group",
+   "venue": "4603",
+   "home": "2762",
+   "away": "21546",
+   "tv": [
+    "FS1"
+   ],
+   "group": "A",
+   "st": "post",
+   "score": [
+    6,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "6'",
+     0,
+     "g",
+     "Sophie Román Haug"
+    ],
+    [
+     "17'",
+     0,
+     "g",
+     "Sophie Román Haug"
+    ],
+    [
+     "31'",
+     0,
+     "g",
+     "Caroline Graham Hansen"
+    ],
+    [
+     "48'",
+     0,
+     "o",
+     "Alicia Barker"
+    ],
+    [
+     "53'",
+     0,
+     "p",
+     "Guro Reiten"
+    ],
+    [
+     "54'",
+     1,
+     "y",
+     "Katrina Guillou"
+    ],
+    [
+     "67'",
+     1,
+     "r",
+     "Sofia Wunsch"
+    ],
+    [
+     "86'",
+     0,
+     "y",
+     "Vilde Bøe Risa"
+    ],
+    [
+     "90'+5'",
+     0,
+     "g",
+     "Sophie Román Haug"
+    ]
+   ],
+   "att": 34697
+  },
+  {
+   "id": "622555",
+   "date": "2023-07-30T07:00Z",
+   "stage": "group",
+   "venue": "4650",
+   "home": "17641",
+   "away": "4153",
+   "tv": [
+    "Fox"
+   ],
+   "group": "A",
+   "st": "post",
+   "score": [
+    0,
+    0
+   ],
+   "att": 25947
+  },
+  {
+   "id": "622554",
+   "date": "2023-07-30T09:30Z",
+   "stage": "group",
+   "venue": "5370",
+   "home": "2756",
+   "away": "11337",
+   "tv": [
+    "FS1"
+   ],
+   "group": "H",
+   "st": "post",
+   "score": [
+    1,
+    2
+   ],
+   "won": 1,
+   "ev": [
+    [
+     "52'",
+     1,
+     "g",
+     "Linda Caicedo"
+    ],
+    [
+     "56'",
+     0,
+     "y",
+     "Lena Oberdorf"
+    ],
+    [
+     "62'",
+     1,
+     "y",
+     "Lorena Bedoya Durango"
+    ],
+    [
+     "79'",
+     1,
+     "y",
+     "Diana Ospina Garcia"
+    ],
+    [
+     "88'",
+     1,
+     "y",
+     "Catalina Pérez"
+    ],
+    [
+     "89'",
+     0,
+     "p",
+     "Alexandra Popp"
+    ],
+    [
+     "90'+7'",
+     1,
+     "g",
+     "Manuela Vanegas"
+    ]
+   ],
+   "att": 40499
+  },
+  {
+   "id": "622550",
+   "date": "2023-07-31T07:00Z",
+   "stage": "group",
+   "venue": "3058",
+   "home": "2758",
+   "away": "17640",
+   "tv": [
+    "Fox"
+   ],
+   "group": "C",
+   "st": "post",
+   "score": [
+    4,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "12'",
+     0,
+     "g",
+     "Hinata Miyazawa"
+    ],
+    [
+     "29'",
+     0,
+     "g",
+     "Riko Ueki"
+    ],
+    [
+     "40'",
+     0,
+     "g",
+     "Hinata Miyazawa"
+    ],
+    [
+     "45'+1'",
+     1,
+     "y",
+     "Olga Carmona"
+    ],
+    [
+     "82'",
+     0,
+     "g",
+     "Mina Tanaka"
+    ],
+    [
+     "89'",
+     1,
+     "y",
+     "Oihane Hernández"
+    ]
+   ],
+   "att": 20957
+  },
+  {
+   "id": "622551",
+   "date": "2023-07-31T07:00Z",
+   "stage": "group",
+   "venue": "4605",
+   "home": "2894",
+   "away": "20795",
+   "tv": [
+    "FS1"
+   ],
+   "group": "C",
+   "st": "post",
+   "score": [
+    1,
+    3
+   ],
+   "won": 1,
+   "ev": [
+    [
+     "3'",
+     1,
+     "g",
+     "Lushomo Mweemba"
+    ],
+    [
+     "6'",
+     0,
+     "y",
+     "Katherine Alvarado"
+    ],
+    [
+     "21'",
+     0,
+     "y",
+     "Mariana Benavides"
+    ],
+    [
+     "23'",
+     0,
+     "y",
+     "Valeria Del Campo"
+    ],
+    [
+     "31'",
+     1,
+     "p",
+     "Barbra Banda"
+    ],
+    [
+     "40'",
+     1,
+     "y",
+     "Martha Tembo"
+    ],
+    [
+     "47'",
+     0,
+     "g",
+     "Melissa Herrera"
+    ],
+    [
+     "66'",
+     1,
+     "y",
+     "Barbra Banda"
+    ],
+    [
+     "90'+3'",
+     1,
+     "g",
+     "Racheal Kundananji"
+    ]
+   ],
+   "att": 8117
+  },
+  {
+   "id": "622548",
+   "date": "2023-07-31T10:00Z",
+   "stage": "group",
+   "venue": "5571",
+   "home": "2753",
+   "away": "2751",
+   "tv": [
+    "Fox"
+   ],
+   "group": "B",
+   "st": "post",
+   "score": [
+    0,
+    4
+   ],
+   "won": 1,
+   "ev": [
+    [
+     "9'",
+     1,
+     "g",
+     "Hayley Raso"
+    ],
+    [
+     "39'",
+     1,
+     "g",
+     "Hayley Raso"
+    ],
+    [
+     "45'+5'",
+     1,
+     "y",
+     ""
+    ],
+    [
+     "58'",
+     1,
+     "g",
+     "Mary Fowler"
+    ],
+    [
+     "68'",
+     1,
+     "y",
+     "Emily van Egmond"
+    ],
+    [
+     "81'",
+     1,
+     "y",
+     "Mackenzie Arnold"
+    ],
+    [
+     "90'+4'",
+     1,
+     "p",
+     "Steph Catley"
+    ]
+   ],
+   "att": 27706
+  },
+  {
+   "id": "622549",
+   "date": "2023-07-31T10:00Z",
+   "stage": "group",
+   "venue": "1800",
+   "home": "4178",
+   "away": "2761",
+   "tv": [
+    "FS1"
+   ],
+   "group": "B",
+   "st": "post",
+   "score": [
+    0,
+    0
+   ],
+   "ev": [
+    [
+     "68'",
+     0,
+     "y",
+     "Katie McCabe"
+    ]
+   ],
+   "att": 24884
+  },
+  {
+   "id": "622546",
+   "date": "2023-08-01T07:00Z",
+   "stage": "group",
+   "venue": "4603",
+   "home": "9531",
+   "away": "2765",
+   "tv": [
+    "Fox"
+   ],
+   "group": "E",
+   "st": "post",
+   "score": [
+    0,
+    0
+   ],
+   "ev": [
+    [
+     "39'",
+     1,
+     "y",
+     "Rose Lavelle"
+    ],
+    [
+     "52'",
+     1,
+     "y",
+     "Sophia Wilson"
+    ],
+    [
+     "56'",
+     0,
+     "y",
+     "Carole Costa"
+    ],
+    [
+     "72'",
+     0,
+     "y",
+     "Diana Gomes"
+    ],
+    [
+     "81'",
+     1,
+     "y",
+     "Naomi Girma"
+    ],
+    [
+     "85'",
+     0,
+     "y",
+     "Catarina Amado"
+    ]
+   ],
+   "att": 42958
+  },
+  {
+   "id": "622547",
+   "date": "2023-08-01T07:00Z",
+   "stage": "group",
+   "venue": "4650",
+   "home": "17815",
+   "away": "7151",
+   "tv": [
+    "FS1"
+   ],
+   "group": "E",
+   "st": "post",
+   "score": [
+    0,
+    7
+   ],
+   "won": 1,
+   "ev": [
+    [
+     "8'",
+     1,
+     "g",
+     "Lieke Martens"
+    ],
+    [
+     "11'",
+     1,
+     "g",
+     "Katja Snoeijs"
+    ],
+    [
+     "18'",
+     1,
+     "g",
+     "Esmee Brugts"
+    ],
+    [
+     "23'",
+     1,
+     "g",
+     "Jill Roord"
+    ],
+    [
+     "45'",
+     1,
+     "g",
+     "Daniëlle van de Donk"
+    ],
+    [
+     "57'",
+     1,
+     "g",
+     "Esmee Brugts"
+    ],
+    [
+     "83'",
+     0,
+     "y",
+     "Duong Thi Van"
+    ],
+    [
+     "83'",
+     1,
+     "g",
+     "Jill Roord"
+    ]
+   ],
+   "att": 8215
+  },
+  {
+   "id": "622544",
+   "date": "2023-08-01T11:00Z",
+   "stage": "group",
+   "venue": "5574",
+   "home": "2754",
+   "away": "5159",
+   "tv": [
+    "Fox"
+   ],
+   "group": "D",
+   "st": "post",
+   "score": [
+    1,
+    6
+   ],
+   "won": 1,
+   "ev": [
+    [
+     "4'",
+     1,
+     "g",
+     "Alessia Russo"
+    ],
+    [
+     "26'",
+     1,
+     "g",
+     "Lauren Hemp"
+    ],
+    [
+     "41'",
+     1,
+     "g",
+     "Lauren James"
+    ],
+    [
+     "56'",
+     1,
+     "y",
+     "Lucy Bronze"
+    ],
+    [
+     "57'",
+     0,
+     "p",
+     "Wang Shuang"
+    ],
+    [
+     "65'",
+     1,
+     "g",
+     "Lauren James"
+    ],
+    [
+     "77'",
+     1,
+     "g",
+     "Chloe Kelly"
+    ],
+    [
+     "84'",
+     1,
+     "g",
+     "Rachel Daly"
+    ]
+   ],
+   "att": 13497
+  },
+  {
+   "id": "622545",
+   "date": "2023-08-01T11:00Z",
+   "stage": "group",
+   "venue": "5573",
+   "home": "2891",
+   "away": "2896",
+   "tv": [
+    "FS1"
+   ],
+   "group": "D",
+   "st": "post",
+   "score": [
+    0,
+    2
+   ],
+   "won": 1,
+   "ev": [
+    [
+     "21'",
+     1,
+     "p",
+     "Pernille Harder"
+    ],
+    [
+     "66'",
+     1,
+     "y",
+     "Karen Holmgaard"
+    ],
+    [
+     "90'+10'",
+     1,
+     "g",
+     "Sanne Troelsgaard"
+    ]
+   ],
+   "att": 17897
+  },
+  {
+   "id": "622542",
+   "date": "2023-08-02T07:00Z",
+   "stage": "group",
+   "venue": "4605",
+   "home": "2750",
+   "away": "2764",
+   "tv": [
+    "Fox"
+   ],
+   "group": "G",
+   "st": "post",
+   "score": [
+    0,
+    2
+   ],
+   "won": 1,
+   "ev": [
+    [
+     "20'",
+     1,
+     "y",
+     "Olivia Schough"
+    ],
+    [
+     "45'+4'",
+     0,
+     "y",
+     "Camila Gómez"
+    ],
+    [
+     "66'",
+     1,
+     "g",
+     "Rebecka Blomqvist"
+    ],
+    [
+     "90'",
+     1,
+     "p",
+     "Elin Rubensson"
+    ]
+   ],
+   "att": 17907
+  },
+  {
+   "id": "622543",
+   "date": "2023-08-02T07:00Z",
+   "stage": "group",
+   "venue": "3058",
+   "home": "13313",
+   "away": "2792",
+   "tv": [
+    "FS1"
+   ],
+   "group": "G",
+   "st": "post",
+   "score": [
+    3,
+    2
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "11'",
+     1,
+     "p",
+     "Arianna Caruso"
+    ],
+    [
+     "32'",
+     0,
+     "o",
+     "Benedetta Orsi"
+    ],
+    [
+     "67'",
+     0,
+     "g",
+     "Hildah Magaia"
+    ],
+    [
+     "74'",
+     1,
+     "g",
+     "Arianna Caruso"
+    ],
+    [
+     "90'+2'",
+     0,
+     "g",
+     "Thembi Kgatlana"
+    ]
+   ],
+   "att": 14967
+  },
+  {
+   "id": "622540",
+   "date": "2023-08-02T10:00Z",
+   "stage": "group",
+   "venue": "5370",
+   "home": "2895",
+   "away": "2755",
+   "tv": [
+    "Fox"
+   ],
+   "group": "F",
+   "st": "post",
+   "score": [
+    3,
+    6
+   ],
+   "won": 1,
+   "ev": [
+    [
+     "2'",
+     0,
+     "g",
+     "Marta Cox"
+    ],
+    [
+     "21'",
+     1,
+     "g",
+     "Maëlle Lakrar"
+    ],
+    [
+     "28'",
+     1,
+     "g",
+     "Kadidiatou Diani"
+    ],
+    [
+     "37'",
+     1,
+     "p",
+     "Kadidiatou Diani"
+    ],
+    [
+     "45'+5'",
+     1,
+     "g",
+     "Léa Le Garrec"
+    ],
+    [
+     "52'",
+     1,
+     "p",
+     "Kadidiatou Diani"
+    ],
+    [
+     "64'",
+     0,
+     "p",
+     "Yomira Pinzón"
+    ],
+    [
+     "66'",
+     0,
+     "y",
+     "Yomira Pinzón"
+    ],
+    [
+     "87'",
+     0,
+     "g",
+     "Lineth Cedeño"
+    ],
+    [
+     "90'+10'",
+     1,
+     "g",
+     "Vicki Bècho"
+    ]
+   ],
+   "att": 40498
+  },
+  {
+   "id": "622541",
+   "date": "2023-08-02T10:00Z",
+   "stage": "group",
+   "venue": "5571",
+   "home": "2893",
+   "away": "2752",
+   "tv": [
+    "FS1"
+   ],
+   "group": "F",
+   "st": "post",
+   "score": [
+    0,
+    0
+   ],
+   "ev": [
+    [
+     "30'",
+     0,
+     "y",
+     "Cheyna Matthews"
+    ]
+   ],
+   "att": 27638
+  },
+  {
+   "id": "622538",
+   "date": "2023-08-03T10:00Z",
+   "stage": "group",
+   "venue": "1800",
+   "home": "17639",
+   "away": "2756",
+   "tv": [
+    "Fox"
+   ],
+   "group": "H",
+   "st": "post",
+   "score": [
+    1,
+    1
+   ],
+   "ev": [
+    [
+     "6'",
+     0,
+     "g",
+     "Cho So-Hyun"
+    ],
+    [
+     "42'",
+     1,
+     "g",
+     "Alexandra Popp"
+    ],
+    [
+     "90'+6'",
+     1,
+     "y",
+     "Marina Hegering"
+    ]
+   ],
+   "att": 38945
+  },
+  {
+   "id": "622539",
+   "date": "2023-08-03T10:00Z",
+   "stage": "group",
+   "venue": "5573",
+   "home": "18221",
+   "away": "11337",
+   "tv": [
+    "FS1"
+   ],
+   "group": "H",
+   "st": "post",
+   "score": [
+    1,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "45'+4'",
+     0,
+     "g",
+     "Anissa Lahmari"
+    ],
+    [
+     "51'",
+     1,
+     "y",
+     "Manuela Vanegas"
+    ],
+    [
+     "90'+11'",
+     0,
+     "y",
+     "Ghizlane Chebbak"
+    ]
+   ],
+   "att": 17342
+  },
+  {
+   "id": "622601",
+   "date": "2023-08-05T05:00Z",
+   "stage": "r16",
+   "venue": "4603",
+   "home": "17641",
+   "away": "17640",
+   "tv": [
+    "FS1"
+   ],
+   "no": 49,
+   "slots": [
+    "1A",
+    "2C"
+   ],
+   "st": "post",
+   "score": [
+    1,
+    5
+   ],
+   "won": 1,
+   "ev": [
+    [
+     "5'",
+     1,
+     "g",
+     "Aitana Bonmatí"
+    ],
+    [
+     "11'",
+     0,
+     "o",
+     "Laia Codina"
+    ],
+    [
+     "17'",
+     1,
+     "g",
+     "Alba Redondo"
+    ],
+    [
+     "36'",
+     1,
+     "g",
+     "Aitana Bonmatí"
+    ],
+    [
+     "45'",
+     1,
+     "g",
+     "Laia Codina"
+    ],
+    [
+     "70'",
+     1,
+     "g",
+     "Jenni Hermoso"
+    ],
+    [
+     "73'",
+     0,
+     "y",
+     "Julia Stierli"
+    ]
+   ],
+   "att": 43217
+  },
+  {
+   "id": "622600",
+   "date": "2023-08-05T08:00Z",
+   "stage": "r16",
+   "venue": "3058",
+   "home": "2758",
+   "away": "2762",
+   "tv": [
+    "FS1"
+   ],
+   "no": 50,
+   "slots": [
+    "1C",
+    "2A"
+   ],
+   "st": "post",
+   "score": [
+    3,
+    1
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "15'",
+     0,
+     "o",
+     "Ingrid Syrstad Engen"
+    ],
+    [
+     "20'",
+     1,
+     "g",
+     "Guro Reiten"
+    ],
+    [
+     "50'",
+     0,
+     "g",
+     "Risa Shimizu"
+    ],
+    [
+     "81'",
+     0,
+     "g",
+     "Hinata Miyazawa"
+    ]
+   ],
+   "att": 33042
+  },
+  {
+   "id": "622599",
+   "date": "2023-08-06T02:00Z",
+   "stage": "r16",
+   "venue": "5370",
+   "home": "7151",
+   "away": "13313",
+   "tv": [
+    "Fox"
+   ],
+   "no": 51,
+   "slots": [
+    "1E",
+    "2G"
+   ],
+   "st": "post",
+   "score": [
+    2,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "9'",
+     0,
+     "g",
+     "Jill Roord"
+    ],
+    [
+     "67'",
+     0,
+     "y",
+     "Daniëlle van de Donk"
+    ],
+    [
+     "68'",
+     0,
+     "g",
+     "Lineth Beerensteyn"
+    ]
+   ],
+   "att": 40233
+  },
+  {
+   "id": "622598",
+   "date": "2023-08-06T09:00Z",
+   "stage": "r16",
+   "venue": "5571",
+   "home": "2764",
+   "away": "2765",
+   "tv": [
+    "Fox"
+   ],
+   "no": 52,
+   "slots": [
+    "1G",
+    "2E"
+   ],
+   "st": "post",
+   "score": [
+    0,
+    0
+   ],
+   "pens": [
+    5,
+    4
+   ],
+   "how": "pens",
+   "won": 0,
+   "ev": [
+    [
+     "49'",
+     0,
+     "y",
+     "Kosovare Asllani"
+    ],
+    [
+     "119'",
+     1,
+     "y",
+     "Julie Ertz"
+    ]
+   ],
+   "att": 27706
+  },
+  {
+   "id": "622596",
+   "date": "2023-08-07T07:30Z",
+   "stage": "r16",
+   "venue": "1800",
+   "home": "5159",
+   "away": "2761",
+   "tv": [
+    "FS1"
+   ],
+   "no": 54,
+   "slots": [
+    "1D",
+    "2B"
+   ],
+   "st": "post",
+   "score": [
+    0,
+    0
+   ],
+   "pens": [
+    4,
+    2
+   ],
+   "how": "pens",
+   "won": 0,
+   "ev": [
+    [
+     "87'",
+     0,
+     "r",
+     "Lauren James"
+    ]
+   ],
+   "att": 49461
+  },
+  {
+   "id": "622597",
+   "date": "2023-08-07T10:30Z",
+   "stage": "r16",
+   "venue": "4639",
+   "home": "2751",
+   "away": "2896",
+   "tv": [
+    "FS1"
+   ],
+   "no": 53,
+   "slots": [
+    "1B",
+    "2D"
+   ],
+   "st": "post",
+   "score": [
+    2,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "29'",
+     0,
+     "g",
+     "Caitlin Foord"
+    ],
+    [
+     "66'",
+     1,
+     "y",
+     "Janni Thomsen"
+    ],
+    [
+     "70'",
+     0,
+     "g",
+     "Hayley Raso"
+    ]
+   ],
+   "att": 75784
+  },
+  {
+   "id": "622594",
+   "date": "2023-08-08T08:00Z",
+   "stage": "r16",
+   "venue": "5571",
+   "home": "11337",
+   "away": "2893",
+   "tv": [
+    "FS1"
+   ],
+   "no": 56,
+   "slots": [
+    "1H",
+    "2F"
+   ],
+   "st": "post",
+   "score": [
+    1,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "41'",
+     1,
+     "y",
+     "Chantelle Swaby"
+    ],
+    [
+     "45'+1'",
+     1,
+     "y",
+     "Drew Spence"
+    ],
+    [
+     "51'",
+     0,
+     "g",
+     "Catalina Usme"
+    ],
+    [
+     "70'",
+     0,
+     "y",
+     "Daniela Arias"
+    ]
+   ],
+   "att": 27706
+  },
+  {
+   "id": "622595",
+   "date": "2023-08-08T11:00Z",
+   "stage": "r16",
+   "venue": "5574",
+   "home": "2755",
+   "away": "18221",
+   "tv": [
+    "FS1"
+   ],
+   "no": 55,
+   "slots": [
+    "1F",
+    "2H"
+   ],
+   "st": "post",
+   "score": [
+    4,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "15'",
+     0,
+     "g",
+     "Kadidiatou Diani"
+    ],
+    [
+     "20'",
+     0,
+     "g",
+     "Kenza Dali"
+    ],
+    [
+     "23'",
+     0,
+     "g",
+     "Eugénie Le Sommer"
+    ],
+    [
+     "57'",
+     1,
+     "y",
+     "Hanane Aït El Haj"
+    ],
+    [
+     "70'",
+     0,
+     "g",
+     "Eugénie Le Sommer"
+    ]
+   ],
+   "att": 13557
+  },
+  {
+   "id": "622592",
+   "date": "2023-08-11T01:00Z",
+   "stage": "qf",
+   "venue": "3058",
+   "home": "17640",
+   "away": "7151",
+   "tv": [
+    "Fox"
+   ],
+   "no": 57,
+   "slots": [
+    "W49",
+    "W51"
+   ],
+   "st": "post",
+   "score": [
+    2,
+    1
+   ],
+   "how": "aet",
+   "won": 0,
+   "ev": [
+    [
+     "35'",
+     0,
+     "y",
+     "Oihane Hernández"
+    ],
+    [
+     "61'",
+     1,
+     "y",
+     "Damaris Egurrola"
+    ],
+    [
+     "81'",
+     0,
+     "p",
+     "Mariona Caldentey"
+    ],
+    [
+     "90'+1'",
+     1,
+     "g",
+     "Stefanie van der Gragt"
+    ],
+    [
+     "111'",
+     0,
+     "g",
+     "Salma Paralluelo"
+    ]
+   ],
+   "att": 32021
+  },
+  {
+   "id": "622593",
+   "date": "2023-08-11T07:30Z",
+   "stage": "qf",
+   "venue": "4603",
+   "home": "2758",
+   "away": "2764",
+   "tv": [
+    "Fox"
+   ],
+   "no": 58,
+   "slots": [
+    "W50",
+    "W52"
+   ],
+   "st": "post",
+   "score": [
+    1,
+    2
+   ],
+   "won": 1,
+   "ev": [
+    [
+     "32'",
+     1,
+     "g",
+     "Amanda Ilestedt"
+    ],
+    [
+     "51'",
+     1,
+     "p",
+     "Filippa Angeldahl"
+    ],
+    [
+     "79'",
+     0,
+     "y",
+     "Riko Ueki"
+    ],
+    [
+     "87'",
+     0,
+     "g",
+     "Honoka Hayashi"
+    ]
+   ],
+   "att": 43217
+  },
+  {
+   "id": "622590",
+   "date": "2023-08-12T07:00Z",
+   "stage": "qf",
+   "venue": "1800",
+   "home": "2751",
+   "away": "2755",
+   "tv": [
+    "Fox"
+   ],
+   "no": 59,
+   "slots": [
+    "W53",
+    "W55"
+   ],
+   "st": "post",
+   "score": [
+    0,
+    0
+   ],
+   "pens": [
+    7,
+    6
+   ],
+   "how": "pens",
+   "won": 0,
+   "ev": [
+    [
+     "92'",
+     0,
+     "y",
+     "Katrina Gorry"
+    ]
+   ],
+   "att": 49461
+  },
+  {
+   "id": "622591",
+   "date": "2023-08-12T10:30Z",
+   "stage": "qf",
+   "venue": "4639",
+   "home": "5159",
+   "away": "11337",
+   "tv": [
+    "Fox"
+   ],
+   "no": 60,
+   "slots": [
+    "W54",
+    "W56"
+   ],
+   "st": "post",
+   "score": [
+    2,
+    1
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "44'",
+     1,
+     "g",
+     "Leicy Santos"
+    ],
+    [
+     "45'+6'",
+     0,
+     "g",
+     "Lauren Hemp"
+    ],
+    [
+     "63'",
+     0,
+     "g",
+     "Alessia Russo"
+    ]
+   ],
+   "att": 75784
+  },
+  {
+   "id": "622589",
+   "date": "2023-08-15T08:00Z",
+   "stage": "sf",
+   "venue": "4603",
+   "home": "17640",
+   "away": "2764",
+   "tv": [
+    "Fox"
+   ],
+   "no": 61,
+   "slots": [
+    "W57",
+    "W58"
+   ],
+   "st": "post",
+   "score": [
+    2,
+    1
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "81'",
+     0,
+     "g",
+     "Salma Paralluelo"
+    ],
+    [
+     "88'",
+     1,
+     "g",
+     "Rebecka Blomqvist"
+    ],
+    [
+     "89'",
+     0,
+     "g",
+     "Olga Carmona"
+    ]
+   ],
+   "att": 43217
+  },
+  {
+   "id": "622588",
+   "date": "2023-08-16T10:00Z",
+   "stage": "sf",
+   "venue": "4639",
+   "home": "2751",
+   "away": "5159",
+   "tv": [
+    "Fox"
+   ],
+   "no": 62,
+   "slots": [
+    "W59",
+    "W60"
+   ],
+   "st": "post",
+   "score": [
+    1,
+    3
+   ],
+   "won": 1,
+   "ev": [
+    [
+     "10'",
+     1,
+     "y",
+     "Alex Greenwood"
+    ],
+    [
+     "36'",
+     1,
+     "g",
+     "Ella Toone"
+    ],
+    [
+     "63'",
+     0,
+     "g",
+     "Sam Kerr"
+    ],
+    [
+     "71'",
+     1,
+     "g",
+     "Lauren Hemp"
+    ],
+    [
+     "86'",
+     1,
+     "g",
+     "Alessia Russo"
+    ],
+    [
+     "90'+5'",
+     1,
+     "y",
+     "Chloe Kelly"
+    ]
+   ],
+   "att": 75784
+  },
+  {
+   "id": "622587",
+   "date": "2023-08-19T08:00Z",
+   "stage": "third",
+   "venue": "1800",
+   "home": "2764",
+   "away": "2751",
+   "tv": [
+    "Fox"
+   ],
+   "no": 63,
+   "slots": [
+    "L61",
+    "L62"
+   ],
+   "st": "post",
+   "score": [
+    2,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "30'",
+     0,
+     "p",
+     "Fridolina Rolfö"
+    ],
+    [
+     "45'+1'",
+     1,
+     "y",
+     "Katrina Gorry"
+    ],
+    [
+     "62'",
+     0,
+     "g",
+     "Kosovare Asllani"
+    ],
+    [
+     "88'",
+     0,
+     "y",
+     "Elin Rubensson"
+    ],
+    [
+     "90'+5'",
+     0,
+     "y",
+     "Lina Hurtig"
+    ]
+   ],
+   "att": 49461
+  },
+  {
+   "id": "622586",
+   "date": "2023-08-20T10:00Z",
+   "stage": "final",
+   "venue": "4639",
+   "home": "17640",
+   "away": "5159",
+   "tv": [
+    "Fox"
+   ],
+   "no": 64,
+   "slots": [
+    "W61",
+    "W62"
+   ],
+   "st": "post",
+   "score": [
+    1,
+    0
+   ],
+   "won": 0,
+   "ev": [
+    [
+     "29'",
+     0,
+     "g",
+     "Olga Carmona"
+    ],
+    [
+     "55'",
+     1,
+     "y",
+     "Lauren Hemp"
+    ],
+    [
+     "78'",
+     0,
+     "y",
+     "Salma Paralluelo"
+    ]
+   ],
+   "att": 75784
+  }
+ ],
+ "captured": "2026-12-31T00:58Z"
+}

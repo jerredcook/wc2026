@@ -7,6 +7,7 @@
  "end": "2027-07-25",
  "zone": "America/Sao_Paulo",
  "through": 2,
+ "tiebreak": "h2h",
  "source": "Matches and teams: ESPN. Knockout pairings and open places: FIFA's match schedule.",
  "teams": [
   {
@@ -16,7 +17,8 @@
    "group": "G",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/alg.png",
    "color": "5bbd19",
-   "alt": "000000"
+   "alt": "000000",
+   "rank": 73
   },
   {
    "id": "2750",
@@ -25,7 +27,8 @@
    "group": "C",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/arg.png",
    "color": "74acdf",
-   "alt": "173e69"
+   "alt": "173e69",
+   "rank": 29
   },
   {
    "id": "2751",
@@ -34,7 +37,8 @@
    "group": "C",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
    "color": "2a2d7c",
-   "alt": "ed2f31"
+   "alt": "ed2f31",
+   "rank": 15
   },
   {
    "id": "2752",
@@ -43,7 +47,8 @@
    "group": "A",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
    "color": "fee000",
-   "alt": "009c37"
+   "alt": "009c37",
+   "rank": 7
   },
   {
    "id": "13310",
@@ -52,7 +57,8 @@
    "group": "F",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/crm.png",
    "color": "00723a",
-   "alt": "ffff00"
+   "alt": "ffff00",
+   "rank": 60
   },
   {
    "id": "2753",
@@ -61,7 +67,8 @@
    "group": "D",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/can.png",
    "color": "ed2224",
-   "alt": "ffffff"
+   "alt": "ffffff",
+   "rank": 8
   },
   {
    "id": "2754",
@@ -70,7 +77,8 @@
    "group": "D",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/chn.png",
    "color": "dd342c",
-   "alt": "ffe533"
+   "alt": "ffe533",
+   "rank": 19
   },
   {
    "id": "11337",
@@ -79,7 +87,8 @@
    "group": "B",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/col.png",
    "color": "fbd632",
-   "alt": "21418c"
+   "alt": "21418c",
+   "rank": 22
   },
   {
    "id": "2896",
@@ -88,7 +97,8 @@
    "group": "B",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/den.png",
    "color": "d02a3e",
-   "alt": "ffffff"
+   "alt": "ffffff",
+   "rank": 11
   },
   {
    "id": "5159",
@@ -97,7 +107,8 @@
    "group": "B",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/eng.png",
    "color": "ce1124",
-   "alt": "ffffff"
+   "alt": "ffffff",
+   "rank": 2
   },
   {
    "id": "2755",
@@ -106,7 +117,8 @@
    "group": "F",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
    "color": "002f79",
-   "alt": "ffffff"
+   "alt": "ffffff",
+   "rank": 6
   },
   {
    "id": "2756",
@@ -115,7 +127,8 @@
    "group": "E",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/ger.png",
    "color": "000000",
-   "alt": "db2c32"
+   "alt": "db2c32",
+   "rank": 3
   },
   {
    "id": "3683",
@@ -124,7 +137,8 @@
    "group": "F",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/isl.png",
    "color": "0000cd",
-   "alt": "C60000"
+   "alt": "C60000",
+   "rank": 16
   },
   {
    "id": "2792",
@@ -133,7 +147,8 @@
    "group": "D",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
    "color": "24923c",
-   "alt": "ffffff"
+   "alt": "ffffff",
+   "rank": 14
   },
   {
    "id": "2893",
@@ -142,7 +157,8 @@
    "group": "F",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/jam.png",
    "color": "348b42",
-   "alt": "f9e032"
+   "alt": "f9e032",
+   "rank": 35
   },
   {
    "id": "2758",
@@ -151,7 +167,8 @@
    "group": "G",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
    "color": "ed1c24",
-   "alt": "ffffff"
+   "alt": "ffffff",
+   "rank": 5
   },
   {
    "id": "22060",
@@ -160,7 +177,8 @@
    "group": "C",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/mwi.png",
    "color": "D20300",
-   "alt": "ffffff"
+   "alt": "ffffff",
+   "rank": 99
   },
   {
    "id": "2812",
@@ -169,7 +187,8 @@
    "group": "G",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/mex.png",
    "color": "5bbd19",
-   "alt": "ea2300"
+   "alt": "ea2300",
+   "rank": 28
   },
   {
    "id": "18221",
@@ -178,7 +197,8 @@
    "group": "B",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/mor.png",
    "color": "df2027",
-   "alt": "009060"
+   "alt": "009060",
+   "rank": 65
   },
   {
    "id": "7151",
@@ -187,7 +207,8 @@
    "group": "G",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/ned.png",
    "color": "ec2f00",
-   "alt": "003da5"
+   "alt": "003da5",
+   "rank": 9
   },
   {
    "id": "4153",
@@ -196,7 +217,8 @@
    "group": "A",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/nzl.png",
    "color": "273476",
-   "alt": "ffffff"
+   "alt": "ffffff",
+   "rank": 33
   },
   {
    "id": "2759",
@@ -205,7 +227,8 @@
    "group": "A",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/korn.png",
    "color": "C60000",
-   "alt": "C60000"
+   "alt": "C60000",
+   "rank": 12
   },
   {
    "id": "2762",
@@ -214,7 +237,8 @@
    "group": "E",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/nor.png",
    "color": "ef2b2d",
-   "alt": "002868"
+   "alt": "002868",
+   "rank": 13
   },
   {
    "id": "21546",
@@ -223,7 +247,8 @@
    "group": "H",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/phi.png",
    "color": "1f449b",
-   "alt": "ce2931"
+   "alt": "ce2931",
+   "rank": 39
   },
   {
    "id": "4178",
@@ -232,7 +257,8 @@
    "group": "H",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/irl.png",
    "color": "049a64",
-   "alt": "f58241"
+   "alt": "f58241",
+   "rank": 17
   },
   {
    "id": "17639",
@@ -241,7 +267,8 @@
    "group": "E",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/kors.png",
    "color": "ce2028",
-   "alt": "1e4384"
+   "alt": "1e4384",
+   "rank": 20
   },
   {
    "id": "17640",
@@ -250,7 +277,8 @@
    "group": "C",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
    "color": "c60b1e",
-   "alt": "ffc400"
+   "alt": "ffc400",
+   "rank": 1
   },
   {
    "id": "2764",
@@ -259,7 +287,8 @@
    "group": "H",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/swe.png",
    "color": "fecb00",
-   "alt": "006aa7"
+   "alt": "006aa7",
+   "rank": 10
   },
   {
    "id": "2765",
@@ -268,7 +297,8 @@
    "group": "H",
    "logo": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
    "color": "213065",
-   "alt": "d42339"
+   "alt": "d42339",
+   "rank": 4
   }
  ],
  "open": [
@@ -1297,5 +1327,5 @@
    ]
   }
  ],
- "captured": "2026-12-30T22:02Z"
+ "captured": "2026-12-31T00:58Z"
 }

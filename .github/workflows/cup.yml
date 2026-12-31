@@ -1,15 +1,25 @@
 name: Tournament data (Women's World Cup 2027)
 
-# Rebuilds data/cup/w2027.json, the tournament's teams, groups, stadiums and
-# matches, from ESPN's feed and FIFA's knockout schedule (scripts/build-cup.mjs),
-# and commits it when it changed: a kickoff moved, a channel added, a play-off
-# winner named. One request to the feed. The script leaves the previous file in
-# place and exits non-zero if the feed cannot be read or does not add up to the
-# tournament.
+# Rebuilds data/cup/w2027.json, the tournament's teams, groups, stadiums,
+# matches and results, from ESPN's feed and FIFA's knockout schedule
+# (scripts/build-cup.mjs), and commits it when it changed: a kickoff moved, a
+# channel added, a play-off winner named, a FIFA ranking published, and from
+# June 24 each finished match. One request to the feed.
+#
+# The script leaves the previous file in place and exits non-zero if the feed
+# cannot be read or does not add up to the tournament. It also exits non-zero
+# after writing the file when the feed and its own arithmetic disagree (a
+# knockout team the tables did not expect, a goal list that does not add up to
+# its score): the data is still published, and the run fails at the end so that
+# somebody looks.
 
 on:
   schedule:
-    - cron: "25 8 * * *"    # once a day while the tournament is months away (GitHub may run it hours late; that is fine for now)
+    - cron: "25 8 * * *"         # once a day while the tournament is months away (GitHub may run it hours late; that is fine for now)
+    # During the tournament (June 24 to July 26), every 20 minutes at best. GitHub runs schedules late and skips
+    # some, which is why the page reads scores from the feed itself and this file only has to catch up.
+    - cron: "*/20 * 24-30 6 *"
+    - cron: "*/20 * 1-26 7 *"
   workflow_dispatch: {}
 
 permissions:
@@ -32,10 +42,22 @@ jobs:
           node-version: "22"
 
       - name: Read the tournament from the feed
+        id: build
+        continue-on-error: true      # a disagreement with the feed is reported after the data is published (the last step)
         run: node scripts/build-cup.mjs
+
+      - name: See whether anything changed
+        id: diff
+        run: |
+          if [ -n "$(git status --porcelain data/cup)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No changes: nothing to check or commit."
+          fi
 
       # The data is only committed if the whole test suite passes with it.
       - name: Check the data and the app against it
+        if: steps.diff.outputs.changed == 'true'
         # Tried twice, as the deploy does: on the hosted runner the browser the layout tests need sometimes does not
         # answer in time. A real fault fails both times.
         run: |
@@ -45,6 +67,7 @@ jobs:
 
       - name: Commit changed data
         id: commit
+        if: steps.diff.outputs.changed == 'true'
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -72,4 +95,10 @@ jobs:
             echo "Could not start the deploy (try $try of 5)."
             if [ "$try" -lt 5 ]; then sleep $((try * 20)); fi
           done
+          exit 1
+
+      - name: Fail the run if the script reported a problem
+        if: steps.build.outcome == 'failure'
+        run: |
+          echo "build-cup.mjs reported a problem (see the first step): nothing was written, or the feed and the tables here disagree."
           exit 1

@@ -1,19 +1,31 @@
 /* The tournament data builder (scripts/build-cup.mjs): the feed's matches joined to FIFA's knockout
-   schedule, and the gate that stops a feed that does not add up from replacing a good file.
-   The feed copy is the real 2027 scoreboard as it stood on 2026-12-30, trimmed with slim(). */
+   schedule, the results once matches are played, and the gate that stops a feed that does not add up
+   from replacing a good file.
+   The feed copies are the real scoreboards as they stood on 2026-12-30, trimmed with slim(): the 2027
+   tournament (nothing played yet) and the finished 2023 one. Beside them are FIFA's own match calendars
+   for both, cut down to what is compared here (test/fixtures/cup-w20xx-fifa.json). */
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { build, slim, cityKey, dayIn, EDITIONS } from "../scripts/build-cup.mjs";
+import Cup from "../js/cup.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ED = EDITIONS.w2027;
+const ED = EDITIONS.w2027, ED23 = EDITIONS.w2023;
 const feed = () => JSON.parse(readFileSync(path.join(HERE, "fixtures", "cup-w2027-feed.json"), "utf8"));
+const feed23 = () => JSON.parse(readFileSync(path.join(HERE, "fixtures", "cup-w2023-feed.json"), "utf8"));
+const fifa = year => JSON.parse(readFileSync(path.join(HERE, "fixtures", `cup-w${year}-fifa.json`), "utf8")).matches;
 const NOW = new Date("2027-01-02T03:04:05Z");
 const made = (board = feed(), old = null) => build(board, ED, old, NOW);
+const made23 = (board = feed23()) => build(board, ED23, null, NOW);
 const cityOf = (d, m) => d.venues.find(v => v.id === m.venue).city;
+const nameOf = (d, id) => (d.teams.find(t => t.id === id) || {}).name;
+/* FIFA's name for a team where the feed uses another. */
+const FIFA_NAME = { "USA": "United States", "DPR Korea": "North Korea", "Korea Republic": "South Korea", "China PR": "China" };
+/* FIFA's match at the same kickoff in the same city. */
+const fifaMatch = (F, d, m) => { const f = F.filter(x => Date.parse(x.date) === Date.parse(m.date) && cityKey(x.city) === cityKey(cityOf(d, m))); assert.equal(f.length, 1, `one FIFA match at ${m.date} in ${cityOf(d, m)}`); return f[0]; };
 /* The feed's event for a knockout match number, found the way the builder finds it. */
 const eventOf = (board, no) => {
   const [, stage, day, city] = ED.knockout.find(k => k[0] === no);
@@ -82,18 +94,137 @@ test("cup: every knockout match is placed by its day and city and carries FIFA's
 });
 
 test("cup: the knockout schedule as entered is a real bracket", () => {
-  const K = ED.knockout, by = stage => K.filter(k => k[1] === stage), sides = rows => rows.flatMap(k => [k[4], k[5]]).sort();
-  assert.deepEqual(sides(by("r16")), ED.groups.flatMap(g => ["1" + g, "2" + g]).sort(), "each group's winner and runner-up play once in the round of 16");
-  for (const k of by("r16")) { assert.match(k[4], /^1[A-H]$/); assert.match(k[5], /^2[A-H]$/); assert.notEqual(k[4][1], k[5][1], "two teams from one group do not meet again at once"); }
-  assert.deepEqual(sides(by("qf")), by("r16").map(k => "W" + k[0]).sort(), "each round-of-16 winner plays one quarter-final");
-  assert.deepEqual(sides(by("sf")), by("qf").map(k => "W" + k[0]).sort(), "each quarter-final winner plays one semi-final");
-  assert.deepEqual(sides(by("final")), by("sf").map(k => "W" + k[0]).sort());
-  assert.deepEqual(sides(by("third")), by("sf").map(k => "L" + k[0]).sort());
-  /* Follow a slot to its semi-final: a group's winner and runner-up must be in opposite halves. */
-  const next = slot => K.find(k => k[4] === slot || k[5] === slot), semi = slot => { let k = next(slot); while (k[1] !== "sf") k = next("W" + k[0]); return k[0]; };
+  for (const E of [ED, ED23]) {
+    const K = E.knockout, by = stage => K.filter(k => k[1] === stage), sides = rows => rows.flatMap(k => [k[4], k[5]]).sort();
+    assert.deepEqual(sides(by("r16")), E.groups.flatMap(g => ["1" + g, "2" + g]).sort(), "each group's winner and runner-up play once in the round of 16");
+    for (const k of by("r16")) { assert.match(k[4], /^1[A-H]$/); assert.match(k[5], /^2[A-H]$/); assert.notEqual(k[4][1], k[5][1], "two teams from one group do not meet again at once"); }
+    assert.deepEqual(sides(by("qf")), by("r16").map(k => "W" + k[0]).sort(), "each round-of-16 winner plays one quarter-final");
+    assert.deepEqual(sides(by("sf")), by("qf").map(k => "W" + k[0]).sort(), "each quarter-final winner plays one semi-final");
+    assert.deepEqual(sides(by("final")), by("sf").map(k => "W" + k[0]).sort());
+    assert.deepEqual(sides(by("third")), by("sf").map(k => "L" + k[0]).sort());
+    assert.equal(new Set(K.map(k => k[0])).size, 16);
+    assert.deepEqual(K.map(k => k[0]).sort((a, b) => a - b), Array.from({ length: 16 }, (_, i) => 49 + i));
+    assert.equal(new Set(K.map(k => k[1] + k[2] + cityKey(k[3]))).size, 16, "no two knockout matches of a round share a day and a city, which is how they are told apart in the feed");
+    assert.deepEqual(Object.values(E.counts).reduce((a, b) => a + b, 0), 64);
+  }
+  /* 2027: follow a slot to its semi-final. A group's winner and runner-up are in opposite halves. (In 2023 they were not.) */
+  const K = ED.knockout, next = slot => K.find(k => k[4] === slot || k[5] === slot), semi = slot => { let k = next(slot); while (k[1] !== "sf") k = next("W" + k[0]); return k[0]; };
   for (const g of ED.groups) assert.notEqual(semi("1" + g), semi("2" + g), `the winner and runner-up of Group ${g} can only meet again in the final`);
-  assert.equal(new Set(K.map(k => k[0])).size, 16);
-  assert.deepEqual(Object.values(ED.counts).reduce((a, b) => a + b, 0), 64);
+});
+
+test("cup: all 64 matches of 2027 are the ones in FIFA's own calendar", () => {
+  /* Who meets whom in the knockout rounds is entered by hand in the script. FIFA's calendar, read the same day as
+     the feed, has every match's number, kickoff, city and sides: each match built here must be one of them. */
+  const { data: d } = made(), F = fifa(2027), seen = new Set();
+  assert.equal(F.length, 64);
+  for (const m of d.matches) {
+    const x = fifaMatch(F, d, m); seen.add(x.no);
+    for (const [i, id] of [m.home, m.away].entries()) {
+      const theirs = [x.a, x.b][i];
+      if (id) assert.equal(nameOf(d, id), FIFA_NAME[theirs] || theirs, `match ${x.no}, side ${i}`);
+      else if (m.no) assert.equal(m.slots[i].replace(/^L/, "RU"), theirs, `match ${x.no}: who meets`);
+      else assert.ok(theirs.startsWith(m.slots[i] + " "), `match ${x.no}: the place still to be won is ${theirs}`);
+    }
+    assert.equal(m.no || null, x.no > 48 ? x.no : null, "the knockout matches carry FIFA's numbers");
+    assert.equal(m.group || "", x.group || "");
+  }
+  assert.equal(seen.size, 64, "and each of FIFA's matches is matched once");
+});
+
+test("cup: the finished 2023 tournament builds whole, and every result is the one FIFA has", () => {
+  const { data: d, problems, notes } = made23(), F = fifa(2023);
+  assert.deepEqual(problems, []);
+  assert.deepEqual(notes, [], "every goal list adds up to its score, and every knockout team is the one the tables and results lead to");
+  assert.deepEqual([d.edition, d.matches.length, d.teams.length, d.open.length, d.venues.length, d.tiebreak, d.through], ["w2023", 64, 32, 0, 10, "overall", 2]);
+  assert.ok(d.matches.every(m => m.st === "post" && m.home && m.away), "every match played, every team known");
+  for (const m of d.matches) {
+    const x = fifaMatch(F, d, m);
+    assert.deepEqual([nameOf(d, m.home), nameOf(d, m.away)], [x.a, x.b].map(n => FIFA_NAME[n] || n), `match ${x.no}: the same two teams, the same way round`);
+    assert.deepEqual(m.score, x.score, `match ${x.no}: the score`);
+    assert.deepEqual(m.pens || null, x.pens || null, `match ${x.no}: the shoot-out`);
+    assert.equal(m.how || "", x.type === 2 ? "pens" : x.type === 3 ? "aet" : "", `match ${x.no}: how it was settled`);
+    if (m.no) { assert.equal(m.no, x.no); assert.deepEqual(m.slots.map(s => s.replace(/^L/, "RU")), x.slots, `match ${x.no}: who meets`); }
+    else assert.equal(m.group, x.group);
+  }
+  assert.deepEqual(d.matches.filter(m => m.no).map(m => m.no).sort((a, b) => a - b), Array.from({ length: 16 }, (_, i) => 49 + i));
+  assert.ok(d.teams.every(t => !("rank" in t)), "no ranking for 2023: it was not one of that tournament's tie-breaks");
+  /* The file in the repository is this build. */
+  const { captured, ...onFile } = JSON.parse(readFileSync(path.join(HERE, "..", "data", "cup", "w2023.json"), "utf8")), { captured: c2, ...built } = d;
+  assert.deepEqual(onFile, built);
+  assert.ok(!isNaN(Date.parse(captured)));
+});
+
+test("cup: where the feed and the results on file disagree it is noted, and the feed's version is still written", () => {
+  /* A goal missing from the feed's list. */
+  const short = feed23(), fin = short.events.find(e => e.season.slug === "final").competitions[0];
+  fin.details = fin.details.filter(x => !x.scoringPlay);
+  const a = made23(short);
+  assert.deepEqual(a.problems, []);
+  assert.deepEqual(a.notes.length, 1); assert.match(a.notes[0], /^match \d+: the feed lists 0 goals for a side that scored 1$/);
+  assert.deepEqual(a.data.matches.find(m => m.stage === "final").score, [1, 0], "the score stands");
+
+  /* A knockout team the tables did not expect: the feed has New Zealand where Norway finished second in Group A. */
+  const wrong = feed23(), all = wrong.events.flatMap(e => e.competitions[0].competitors), nz = all.find(x => x.team.displayName === "New Zealand").team;
+  const r16 = wrong.events.find(e => e.season.slug === "round-of-16" && e.competitions[0].competitors.some(x => x.team.displayName === "Japan"));
+  const nor = r16.competitions[0].competitors.find(x => x.team.displayName === "Norway"), norId = nor.team.id;
+  nor.team = nz; for (const x of r16.competitions[0].details) if (x.team.id === norId) x.team.id = nz.id;      // its goal goes with it
+  const b = made23(wrong);
+  assert.deepEqual(b.problems, []);
+  assert.deepEqual(b.notes, ["match 50: the feed names New Zealand where the results on file give Norway"]);
+  assert.equal(nameOf(b.data, b.data.matches.find(m => m.no === 50).away), "New Zealand", "the feed is what happened: it is written as it is");
+
+  /* A group result changed after the event (Morocco 0-0 Colombia, not 1-0): both of Group H's places would differ. */
+  const replayed = feed23(), mc = replayed.events.find(e => e.competitions[0].competitors.every(x => ["Morocco", "Colombia"].includes(x.team.displayName))).competitions[0];
+  for (const x of mc.competitors) { x.score = "0"; x.winner = false; } mc.details = mc.details.filter(x => !x.scoringPlay);
+  const c = made23(replayed);
+  assert.deepEqual(c.notes.slice().sort(), ["match 55: the feed names Morocco where the results on file give Germany"], "with that draw Germany, not Morocco, would have gone through");
+});
+
+test("cup: where the feed calls the other side home, the knockout slots turn with it", () => {
+  const b = feed23(), m49 = made23().data.matches.find(m => m.no === 49), e = b.events.find(x => String(x.id) === m49.id);
+  for (const x of e.competitions[0].competitors) x.homeAway = x.homeAway === "home" ? "away" : "home";
+  const { data: d, problems, notes } = made23(b), m = d.matches.find(x => x.no === 49);
+  assert.deepEqual([problems, notes], [[], []], "the same two teams the other way round is not a disagreement");
+  assert.deepEqual([nameOf(d, m.home), nameOf(d, m.away), m.slots, m.score, m.won], ["Spain", "Switzerland", ["2C", "1A"], [5, 1], 0], "each slot stays with the side it belongs to");
+  assert.deepEqual(m49.slots, ["1A", "2C"]);
+  const q = Cup.filled({ ...d, matches: d.matches.map(x => (x.no ? { ...x, home: null, away: null } : x)) }).matches;
+  assert.deepEqual([nameOf(d, q.find(x => x.no === 49).home), nameOf(d, q.find(x => x.no === 57).home)], ["Spain", "Spain"], "and the bracket fills the same from there");
+});
+
+test("cup: each 2027 team carries its FIFA ranking, the last thing that can part two teams", () => {
+  const ranks = { USA: 4, Ireland: 17, Sweden: 10, Philippines: 40, Brazil: 7, "North Korea": 12 };
+  const { data: d } = build(feed(), ED, null, NOW, ranks), rank = n => d.teams.find(t => t.name === n).rank;
+  assert.equal(d.tiebreak, "h2h");
+  assert.deepEqual(["United States", "Republic of Ireland", "Sweden", "Philippines", "Brazil", "North Korea"].map(rank), [4, 17, 10, 40, 7, 12], "FIFA lists the United States as USA and the Republic of Ireland as Ireland");
+  assert.ok(!("rank" in d.teams.find(t => t.name === "Japan")), "a team the ranking does not have gets no made-up position");
+  /* When the ranking file cannot be read, the positions on file stand and the file is unchanged. */
+  const again = build(feed(), ED, d, new Date("2027-03-03T03:03:03Z"), null);
+  assert.equal(again.data.teams.find(t => t.name === "United States").rank, 4);
+  assert.equal(again.same, true);
+  assert.equal(build(feed(), ED, d, NOW, { ...ranks, USA: 1 }).same, false, "a new ranking is a change");
+  for (const bad of [0, -3, 2.5, "4", null]) assert.ok(!("rank" in build(feed(), ED, null, NOW, { USA: bad }).data.teams.find(t => t.name === "United States")), "only a whole position counts");
+  /* The file in the repository: all 29 teams ranked, from the ranking on file. */
+  const onFile = JSON.parse(readFileSync(path.join(HERE, "..", "data", "cup", "w2027.json"), "utf8"));
+  assert.equal(onFile.tiebreak, "h2h");
+  assert.ok(onFile.teams.every(t => Number.isInteger(t.rank) && t.rank > 0 && t.rank < 250), "every team in the file has a position");
+});
+
+test("cup: a tournament still to come is written without a single result field, and a postponed match says so", () => {
+  const { data: d } = made();
+  assert.ok(d.matches.every(m => Cup.RES.every(k => !(k in m))));
+  /* A match being played when the file is built is written as not yet played: a minute and a score frozen in the
+     file would be shown as live for hours. The page reads it from the feed. Its result is written once it is over. */
+  const live = feed(), e = live.events[0], c = e.competitions[0];
+  e.status = { displayClock: "67'", type: { name: "STATUS_SECOND_HALF", state: "in", completed: false, shortDetail: "67'" } }; c.competitors[0].score = "1"; c.competitors[1].score = "0";
+  assert.deepEqual(Cup.result(e), { st: "in", score: [1, 0], clock: "67'" }, "the feed does say it is being played");
+  assert.equal(JSON.stringify(made(live).data), JSON.stringify(d), "and the file is exactly what it was before kickoff");
+  e.status = { displayClock: "90'+5'", type: { name: "STATUS_FULL_TIME", state: "post", completed: true, shortDetail: "FT" } };
+  const over = made(live).data.matches.find(m => m.id === String(e.id));
+  assert.deepEqual([over.st, over.score, over.won], ["post", [1, 0], 0]);
+  const b = feed(); b.events[0].status = { type: { name: "STATUS_POSTPONED", state: "post", completed: false, description: "Postponed" } };
+  const p = made(b).data.matches.find(m => m.id === String(b.events[0].id));
+  assert.deepEqual([p.note, p.st, p.score], ["Postponed", undefined, undefined]);
+  assert.deepEqual(made(b).problems, []);
 });
 
 test("cup: a kickoff late in the Brazilian evening stays on its Brazilian day", () => {
@@ -173,11 +304,18 @@ test("cup: nothing changed means the same file, down to the time it was captured
   assert.equal(changed.data.captured, "2027-03-03T03:03Z");
 });
 
-test("cup: slim keeps everything the builder reads and little else", () => {
-  const rich = feed();
-  for (const e of rich.events) { e.status = { type: { state: "pre" } }; e.links = [{ href: "x" }]; e.competitions[0].odds = [null]; e.competitions[0].competitors[0].records = []; }
-  assert.equal(JSON.stringify(build(slim(rich), ED, null, NOW).data), JSON.stringify(made().data));
-  assert.equal(JSON.stringify(slim(rich)), JSON.stringify(feed()));
+test("cup: slim keeps everything the builder and the page read, and little else", () => {
+  for (const [f, E] of [[feed, ED], [feed23, ED23]]) {
+    const rich = f();
+    for (const e of rich.events) {
+      e.links = [{ href: "x" }]; e.uid = "u"; e.status.period = 2; e.status.type.id = "28";
+      const c = e.competitions[0]; c.odds = [null]; c.competitors[0].records = []; c.competitors[1].form = "WWL";
+      for (const x of c.details || []) { x.type = { id: "70", text: "Goal" }; x.scoreValue = 1; x.redCard = x.redCard || false; if (x.athletesInvolved) x.athletesInvolved[0].jersey = "9"; }
+    }
+    assert.equal(JSON.stringify(slim(rich)), JSON.stringify(f()), "the extras are dropped, and what is kept is kept exactly");
+    assert.equal(JSON.stringify(build(slim(rich), E, null, NOW).data), JSON.stringify(build(f(), E, null, NOW).data));
+  }
+  assert.deepEqual(slim(null), { events: [] }); assert.deepEqual(slim({}), { events: [] });
 });
 
 test("cup: the tournament file in the repository is whole", () => {

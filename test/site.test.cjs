@@ -109,6 +109,23 @@ test("every scheduled workflow can also be started by hand", () => {
   }
 });
 
+test("a workflow step written on one line has nothing in it that YAML reads as something else", () => {
+  /* `run: echo "see the first step: nothing was written"` is not a command to YAML: the colon and space inside make
+     the line a mapping, the whole file fails to load, and GitHub quietly stops running the workflow. (Written that
+     way on 2026-12-31 and caught by hand before it was pushed; no test would have noticed.) A step with a ": " or
+     a " #" in it goes on its own lines under "run: |". */
+  const dir = path.join(ROOT, ".github", "workflows");
+  let n = 0;
+  for (const f of fs.readdirSync(dir)) {
+    for (const m of fs.readFileSync(path.join(dir, f), "utf8").matchAll(/^\s*(?:-\s+)?(?:run|name|if):[ \t]+(?![|>'"\[{])(.+)$/gm)) {
+      n++;
+      assert.ok(!/: /.test(m[1]) && !/:$/.test(m[1].trim()), `${f}: "${m[1].trim().slice(0, 60)}" has a colon and a space in it; put it under "run: |" or in quotes`);
+      assert.ok(!/\s#/.test(m[1].replace(/\s+#[^"']*$/, "")), `${f}: "${m[1].trim().slice(0, 60)}" has a " #" in the middle of it`);
+    }
+  }
+  assert.ok(n >= 30, "expected to find the workflows' one-line steps (found " + n + ")");
+});
+
 test("data files say when the feeds were last checked, and it is not before 'updated'", () => {
   for (const t of ["men", "women"]) {
     const d = JSON.parse(read(`data/usa/${t}.json`));

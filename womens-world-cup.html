@@ -56,7 +56,16 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.01em}
 .tm,.vs{display:inline-block;max-width:100%}
 .vs .tm{display:inline}
 .tm.slot{color:var(--ink2);font-weight:500}
+.tm.out{color:var(--ink2);font-weight:500}
 .v{color:var(--ink3);font-weight:500;font-size:12px;margin:0 2px}
+/* A match that has started: one side to a line, its goals at the right. And anything being played right now. */
+.rs{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:baseline}
+.rn{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.rn small{font-weight:600;font-size:12px;color:var(--ink2)}
+.rn.on{color:var(--red)}
+.tm.out+.rn{font-weight:600;color:var(--ink2)}
+.live{color:var(--red);font-weight:800;white-space:nowrap}
+.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:4px;vertical-align:1px}
 
 /* One match: when, who, and a line saying what and where */
 .m{display:grid;grid-template-columns:68px 1fr;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -66,7 +75,14 @@ h1{font-size:22px;font-weight:700;letter-spacing:-.01em}
 .md small{display:block;font-weight:600;color:var(--ink3);font-size:11px}
 .mt{font-size:14px;font-weight:600;min-width:0;line-height:1.5}
 .mw{font-size:12px;font-weight:500;color:var(--ink3);line-height:1.35;margin-top:1px}
-.m.me .mt{color:var(--navy)}
+.tm.mine{color:var(--navy)}
+.cd .m:first-of-type{margin-top:6px;border-top:1px solid var(--line)}
+/* A match's goals, folded under its row */
+.mx>summary{display:inline-flex;align-items:center;min-height:30px;font-size:12px;font-weight:600;color:var(--navy)}
+.mx>summary::after{content:"▸";margin-left:4px;font-size:10px}
+.mx[open]>summary::after{content:"▾"}
+.mxb{font-size:12px;font-weight:500;color:var(--ink2);line-height:1.5;padding-bottom:2px}
+.mxb b{color:var(--ink);font-weight:600}
 .dayh{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:14px 0 0;padding-bottom:4px;border-bottom:1px solid var(--line)}
 .path{list-style:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink2);line-height:1.45}
 .path li+li{margin-top:4px}
@@ -100,6 +116,27 @@ summary::-webkit-details-marker{display:none}
 .gt{font-size:14px;font-weight:600;padding:4px 0;line-height:1.3}
 .gt.me{color:var(--navy)}
 .gt small{display:block;font-size:11px;font-weight:500;color:var(--ink3)}
+/* Once a ball has been kicked each group is a table: one to a row on a phone, two on a wide screen */
+.grps.tb{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.gs{font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink3);margin-left:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:5px 2px;text-align:center;font-weight:500;border-bottom:1px solid var(--line)}
+.tbl thead th{font-size:10.5px;font-weight:700;color:var(--ink3);letter-spacing:.04em}
+.tbl th.tn,.tbl th[scope=row]{text-align:left}
+.tbl th[scope=row]{font-size:14px;font-weight:600}
+.tbl td{width:26px}
+.tbl .ps{width:16px;color:var(--ink3);font-size:12px}
+.tbl .pt{font-weight:800}
+.tbl tr.me th[scope=row]{color:var(--navy)}
+.tbl tr.in .ps{color:var(--good);font-weight:800}
+.tbl tr.cut th,.tbl tr.cut td{border-bottom:2px solid var(--ink3)}
+.tbl tbody tr:last-child th,.tbl tbody tr:last-child td{border-bottom:0}
+.gn{font-size:11.5px;color:var(--ink3);line-height:1.4;margin-top:5px}
+.rules{margin:12px 0 0}
+.tw{container-type:inline-size;margin:4px 0 6px}
+/* Won, drawn and lost are shown where the table itself has the room (not by the screen's width: two tables side
+   by side on a wide screen are each as narrow as one on a phone). */
+@container (max-width:379px){.tbl .x{display:none}}
 
 /* The knockout rounds as a tree: each match above the two that feed it */
 .bkt{margin-top:2px}
@@ -109,8 +146,16 @@ summary::-webkit-details-marker{display:none}
 .bw{font-size:12px;color:var(--ink2);line-height:1.35}
 .bw b{color:var(--ink)}
 .bt{font-size:14px;font-weight:600;line-height:1.5;margin-top:1px}
-.bm.me .bt{color:var(--navy)}
 .chip.you{background:var(--goodbg);color:var(--good);margin-left:2px}
+.bo{font-size:12px;color:var(--ink3)}
+.after{margin:8px 0 0}
+/* Looking back at a finished tournament */
+.replay{font-size:13px;line-height:1.45;padding:12px 14px;border-left:4px solid var(--navy)}
+.replay .jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.replay .jump a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:16px;font-size:12.5px;font-weight:600;text-decoration:none;background:var(--bg)}
+.replay .jump a.on{border-color:var(--navy);background:var(--card)}
+.replay .try{margin-top:8px;font-size:12.5px;color:var(--ink2)}
+.replay .try button{font:inherit;font-weight:600;color:var(--navy);background:none;border:0;padding:0;min-height:36px;text-decoration:underline;cursor:pointer}
 
 /* Stadiums */
 .sd{padding:8px 0;border-bottom:1px solid var(--line)}
@@ -122,9 +167,10 @@ summary::-webkit-details-marker{display:none}
 <body>
 <div class="wrap">
   <a class="back btn" href="ao.html">&larr; AO Matchday</a>
-  <h1>Women's World Cup 2027</h1>
+  <h1 id="title">Women's World Cup 2027</h1>
   <p class="sub">Groups, schedule and the road to the final</p>
 
+  <div id="note"></div>
   <div id="head"><div class="card cnote" style="margin-bottom:14px">Loading the tournament&hellip;</div></div>
   <div id="focus"></div>
   <div id="groups"></div>
@@ -143,11 +189,19 @@ summary::-webkit-details-marker{display:none}
 <script src="js/cup.js"></script>
 <script>
 "use strict";
-/* The page: loads the tournament file, draws each section with js/cup.js, and remembers which sections are open. */
-const EDITION = "w2027", FOCUS = "USA", KEY = "cup." + EDITION;
+/* The page: loads the tournament file, lays the live feed over it while the tournament is on, draws each section
+   with js/cup.js, and remembers which sections are open.
+   ?replay=2023 shows the finished 2023 tournament through the same code, to see how the page behaves once matches
+   are played; with &at=<a time> it shows that tournament as it stood at that moment. */
+const Q = new URLSearchParams(location.search), REPLAY = Q.get("replay") === "2023";
+const EDITION = REPLAY ? "w2023" : "w2027", FOCUS = "USA", KEY = "cup." + EDITION;
+const AT = REPLAY && Q.get("at") && !isNaN(Date.parse(Q.get("at"))) ? Date.parse(Q.get("at")) : null;
+const clock = () => (AT != null ? new Date(AT) : new Date());
+const FEED = "https://site.api.espn.com/apis/site/v2/sports/soccer/";
 const $ = id => document.getElementById(id);
-const S = { d: null, tries: 0, open: {} }, SEC_DEF = {};
+const S = { d: null, board: null, liveAt: 0, liveBad: 0, watching: false, tries: 0, open: {} }, SEC_DEF = {}, DRAWN = {};
 try { const o = JSON.parse(localStorage.getItem(KEY + ".open") || "{}") || {}; for (const k of Object.keys(o)) if (/^s\.[a-z]+$/.test(k)) S.open[k] = !!o[k]; } catch (e) {}
+if (REPLAY) { $("title").textContent = "Women's World Cup 2023"; document.title = "Women's World Cup 2023 (looking back) — AO Matchday"; }
 
 /* Count a named action in GoatCounter (shows up as an event, e.g. "wwc: open-bracket"). */
 function track(name) { name = "wwc: " + name; try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {} }
@@ -165,16 +219,59 @@ function setOpen(key, on) {
   try { const o = {}; for (const k of Object.keys(S.open)) if (/^s\.[a-z]+$/.test(k)) o[k] = S.open[k]; localStorage.setItem(KEY + ".open", JSON.stringify(o)); } catch (e) {}
 }
 
+/* What is on screen: the file, with the feed's newer results laid over it, cut back to the replay's moment if one
+   is set, and with every knockout place filled in that the results decide. */
+function view() {
+  let d = S.board ? Cup.apply(S.d, S.board) : S.d;
+  if (AT != null) d = Cup.asOf(d, AT);
+  return Cup.filled(d);
+}
+/* A section is only written again when what it shows has changed, and the folds a reader opened inside it
+   (a match's goals, a half of the schedule) stay open across a redraw. */
+function put(id, html) {
+  if (DRAWN[id] === html) return;
+  const el = $(id), open = new Set([...el.querySelectorAll("details[data-k][open]")].map(x => x.dataset.k));
+  DRAWN[id] = html; el.innerHTML = html;
+  for (const x of el.querySelectorAll("details[data-k]")) if (open.has(x.dataset.k)) x.open = true;
+}
 function render() {
-  const d = S.d;
-  $("head").innerHTML = Cup.head(d, new Date());
-  $("focus").innerHTML = Cup.focusCard(d, FOCUS);
-  $("groups").innerHTML = sec("groups", "Groups", Cup.groupsLine(d), Cup.groups(d, FOCUS));
-  $("schedule").innerHTML = sec("schedule", "Schedule", Cup.scheduleLine(d), Cup.schedule(d, FOCUS));
-  $("bracket").innerHTML = sec("bracket", "Bracket", Cup.bracketLine(d), Cup.bracket(d, FOCUS));
-  $("stadiums").innerHTML = sec("stadiums", "Stadiums", Cup.stadiumsLine(d), Cup.stadiums(d, FOCUS));
-  const at = Date.parse(d.captured);
-  $("stamp").textContent = isNaN(at) ? "" : "Schedule last changed " + new Date(at).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" }) + ". ";
+  const d = view(), now = clock();
+  put("note", REPLAY ? replayBar(S.d) : S.liveBad && !S.liveAt ? `<div class="card notice warn" role="status">Live scores could not be reached. Showing the results on file${isNaN(Date.parse(S.d.captured)) ? "" : " from " + stampDay(S.d.captured)}.</div>` : "");
+  put("head", Cup.head(d, now));
+  put("focus", Cup.focusCard(d, FOCUS));
+  put("groups", sec("groups", "Groups", Cup.groupsLine(d), Cup.groups(d, FOCUS)));
+  put("schedule", sec("schedule", "Schedule", Cup.scheduleLine(d), Cup.schedule(d, FOCUS)));
+  put("bracket", sec("bracket", "Bracket", Cup.bracketLine(d), Cup.bracket(d, FOCUS)));
+  put("stadiums", sec("stadiums", "Stadiums", Cup.stadiumsLine(d), Cup.stadiums(d, FOCUS)));
+  const at = Date.parse(S.d.captured);
+  $("stamp").textContent = REPLAY ? "" : S.liveAt ? "Scores checked at " + new Date(S.liveAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + (S.liveBad ? " (the latest try failed)" : "") + ". " : isNaN(at) ? "" : "Data last updated " + stampDay(at) + ". ";
+}
+const stampDay = t => new Date(t).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
+
+/* The bar above a replay: what this is, a few moments to jump to, and the way back. */
+function replayBar(d) {
+  const g = d.matches.filter(m => m.stage === "group"), ko = d.matches.filter(m => m.stage !== "group"), at = (m, min) => (m ? new Date(Date.parse(m.date) + min * 6e4).toISOString().slice(0, 16) + "Z" : null);
+  const stops = [["Opening week", at(g[0], 5000)], ["Last group day, live", at(g[g.length - 1], 70)], ["A quarter-final, live", at(ko.find(m => m.stage === "qf"), 30)], ["The final, live", at(ko.find(m => m.stage === "final"), 80)], ["Every result", ""]].filter(x => x[1] != null);
+  const here = AT != null ? new Date(AT).toISOString().slice(0, 16) + "Z" : "";
+  const when = AT != null ? "as it stood on " + new Date(AT).toLocaleDateString([], { weekday: "short", month: "short", day: "numeric", year: "numeric" }) + " at " + new Date(AT).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "with every result in";
+  return `<div class="card replay" role="status"><b>Looking back.</b> This is the 2023 tournament, ${Cup.esc(when)}, run through the page being built for 2027: it shows what the page does once matches are played.`
+    + `<div class="jump">${stops.map(([label, t]) => `<a class="btn${t === here ? " on" : ""}" href="?replay=2023${t ? "&amp;at=" + encodeURIComponent(t) : ""}">${label}</a>`).join("")}<a class="btn" href="womens-world-cup.html">Back to 2027</a></div>`
+    + `<div class="try"><button type="button" onclick="tryFeed()">Check live scores on this device</button> <span id="feedTry" role="status"></span></div></div>`;
+}
+/* In a replay nothing is asked of the live feed. This asks it once, on request: the same question the page will ask
+   during the 2027 tournament (here for the 2023 season), read with the same code. It shows whether live scores
+   reach this device, months before they are needed. */
+async function tryFeed() {
+  const out = $("feedTry"); if (!out || !S.d || !/^[a-z0-9.]+$/.test(S.d.league || "") || !/^\d{4}-/.test(S.d.start || "")) return;
+  out.textContent = "Asking the feed\u2026";
+  try {
+    const opt = { cache: "no-store" }; if (window.AbortSignal && AbortSignal.timeout) opt.signal = AbortSignal.timeout(12000);
+    const r = await fetch(FEED + S.d.league + "/scoreboard?dates=" + S.d.start.slice(0, 4) + "&limit=200", opt);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const n = Cup.apply(Cup.asOf(S.d, 0), await r.json()).matches.filter(m => m.st === "post").length;      // the file with every result taken out, then whatever the feed gives back
+    out.textContent = n ? "The feed answered: " + n + " results read." : "The feed answered, but with no results in it.";
+  } catch (e) { out.textContent = "The feed could not be reached from this device."; }
+  track("replay-feed-check");
 }
 
 /* A failed load says so and tries again (5, 10, 20 … up to 60 seconds apart); a file of the wrong shape counts as not loaded. */
@@ -185,16 +282,42 @@ async function load() {
     if (!r.ok) throw new Error("HTTP " + r.status);
     const d = await r.json();
     if (!d || !Array.isArray(d.matches) || !d.matches.length || !Array.isArray(d.groups) || !Array.isArray(d.teams) || !Array.isArray(d.venues)) throw new Error("not the expected shape");
-    S.d = d; S.tries = 0; render();
+    S.d = d; S.tries = 0; render(); pull();
   } catch (e) {
     S.tries++;
     if (!S.d) $("head").innerHTML = `<div class="card notice warn" role="status">The tournament could not be loaded. Trying again&hellip;</div>`;
     setTimeout(load, Math.min(60, 5 * Math.pow(2, S.tries - 1)) * 1000);
   }
 }
+
+/* While the tournament is on, scores come straight from the feed: the file is rebuilt only now and then, and a
+   match changes by the minute. One request brings every match. It is asked every 30 seconds while a match is
+   being played or about to start, every 10 minutes between matches, and not at all outside the tournament,
+   in a replay, or while the page is in the background. */
+let pollT = 0;
+async function pull() {
+  clearTimeout(pollT); S.watching = false;
+  if (!S.d || REPLAY || Cup.watch(view(), new Date()) === "off" || !/^[a-z0-9.]+$/.test(S.d.league || "") || !/^\d{4}-/.test(S.d.start || "")) return;
+  S.watching = true;
+  if (!document.hidden) {
+    try {
+      const opt = { cache: "no-store" }; if (window.AbortSignal && AbortSignal.timeout) opt.signal = AbortSignal.timeout(12000);
+      const r = await fetch(FEED + S.d.league + "/scoreboard?dates=" + S.d.start.slice(0, 4) + "&limit=200", opt);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const b = await r.json();
+      if (!b || !Array.isArray(b.events) || !b.events.length) throw new Error("no matches in the answer");
+      S.board = b; S.liveAt = Date.now(); S.liveBad = 0;
+    } catch (e) { S.liveBad++; }
+    render();
+  }
+  clearTimeout(pollT);
+  pollT = setTimeout(pull, Cup.watch(view(), new Date()) === "live" ? 30000 : 600000);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.watching) pull(); });
+
 load();
-/* The countdown moves on its own. */
-setInterval(() => { if (S.d) $("head").innerHTML = Cup.head(S.d, new Date()); }, 60000);
+/* The countdown moves on its own; and when the tournament's window opens while the page is, the watch starts. */
+setInterval(() => { if (!S.d) return; render(); if (!S.watching) pull(); }, 60000);
 
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
