@@ -195,8 +195,9 @@ test("cup page: the page loads its logic, its data and nothing from elsewhere bu
   for (const f of ["apply", "asOf", "filled", "watch"]) assert.match(html, new RegExp(`Cup\\.${f}\\(`), `the page uses Cup.${f}`);
   assert.ok(!/\beval\(|new Function|document\.write|innerHTML\s*\+=/.test(html.replace(/<style[\s\S]*?<\/style>/, "")));
   assert.deepEqual([...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map(m => m[1]), ["js/cup.js", "js/count.js"]);
-  for (const id of ["title", "note", "head", "focus", "groups", "schedule", "bracket", "stadiums", "stamp"]) assert.match(html, new RegExp(`id="${id}"`), `the page has a place for #${id}`);
-  for (const id of ["note", "head", "focus", "groups", "schedule", "bracket", "stadiums"]) assert.match(html, new RegExp(`put\\("${id}",`), `#${id} is drawn through put(), which keeps a reader's open folds across a redraw`);
+  for (const id of ["title", "note", "head", "focus", "groups", "schedule", "bracket", "scorers", "stadiums", "stamp"]) assert.match(html, new RegExp(`id="${id}"`), `the page has a place for #${id}`);
+  for (const f of ["scorers", "scorersLine"]) assert.match(html, new RegExp(`Cup\\.${f}\\(`), `the page draws with Cup.${f}`);
+  for (const id of ["note", "head", "focus", "groups", "schedule", "bracket", "scorers", "stadiums"]) assert.match(html, new RegExp(`put\\("${id}",`), `#${id} is drawn through put(), which keeps a reader's open folds across a redraw`);
   for (const f of ["head", "focusCard", "groups", "groupsLine", "schedule", "scheduleLine", "bracket", "bracketLine", "stadiums", "stadiumsLine"]) { assert.equal(typeof Cup[f], "function"); assert.match(html, new RegExp(`Cup\\.${f}\\(`), `the page draws with Cup.${f}`); }
   assert.match(html, /href="ao\.html"/, "a way back to the app");
   for (const m of html.matchAll(/on(?:toggle|click)="([a-zA-Z_$]+)\(/g)) assert.match(html, new RegExp("function " + m[1] + "\\("), `${m[1]} is called from the markup and must exist`);
@@ -382,7 +383,8 @@ test("cup page: nothing in a result can become markup", () => {
   evil.matches[0].note = "<marquee>Postponed"; for (const k of ["st", "score", "won", "ev", "att"]) delete evil.matches[0][k];
   evil.matches[1].id = "\"><script>alert(5)</script>";
   const now = new Date("2023-08-20T11:00:00Z");
-  const all = [Cup.head(evil, now, ET), Cup.focusCard(evil, "USA", ET), Cup.groups(evil, "USA"), Cup.schedule(evil, "USA", ET), Cup.bracket(evil, "USA", ET), Cup.groupsLine(evil), Cup.scheduleLine(evil, ET), Cup.bracketLine(evil, ET)].join("\n");
+  const lead = JSON.parse(JSON.stringify(evil)); lead.matches.find(x => x.no === 54).ev = Array.from({ length: 9 }, (_, i) => [i + "'", 0, "g", "<img src=x onerror=alert(1)>"]);      // enough goals to lead the scorers
+  const all = [Cup.head(evil, now, ET), Cup.focusCard(evil, "USA", ET), Cup.groups(evil, "USA"), Cup.schedule(evil, "USA", ET), Cup.bracket(evil, "USA", ET), Cup.groupsLine(evil), Cup.scheduleLine(evil, ET), Cup.bracketLine(evil, ET), Cup.scorers(lead, "USA"), Cup.scorersLine(lead)].join("\n");
   assert.ok(!/<(img src=x|script|svg|marquee|i>|u>|s>|b>1|b onmouseover|x>)/i.test(all), "no tag from the data reaches the page");
   assert.match(all, /&lt;img src=x onerror=alert\(1\)&gt; &lt;i&gt;9&#39;/); assert.match(all, /&lt;b onmouseover=alert\(4\)&gt;45&#39;/); assert.match(all, /&lt;marquee&gt;Postponed/);
   assert.match(all, /data-k="x&quot;&gt;&lt;script&gt;alert\(5\)&lt;\/script&gt;"/, "a match id is escaped where it names a fold");
@@ -399,4 +401,42 @@ test("cup page: nothing in a result can become markup", () => {
     for (const h of [Cup.head(d, n, ET), Cup.focusCard(d, "USA", ET), Cup.groups(d, "USA"), Cup.schedule(d, "USA", ET), Cup.bracket(d, "USA", ET), Cup.groupsLine(d), Cup.scheduleLine(d, ET), Cup.bracketLine(d, ET), Cup.stadiumsLine(d)]) assert.equal(typeof h, "string");
     assert.equal(typeof Cup.watch(d, n), "string"); assert.ok(Cup.filled(d)); assert.ok(Cup.asOf(d, +n)); assert.ok(Cup.apply(d, { events: [{ id: "1" }] }));
   }
+});
+
+test("cup page: the scorers, once there are any", () => {
+  const rows = html => [...html.matchAll(/<div class="sr( me)?"><span class="sp">([^<]*)<small>(?:<img[^>]*>)?([^<]*)<\/small><\/span><b class="sg">(\d+)<\/b><\/div>/g)].map(m => [m[2], m[3].replace(/&middot;/g, "·"), +m[4]]);
+  const html = Cup.scorers(at(), "USA"), R = rows(html), list = Cup.scorerList(at()), goalsOf = n => (list.find(x => x.name === n) || {}).goals;
+  /* The 2023 tournament's record: Miyazawa's five, four players on four, and 164 goals in all. */
+  assert.deepEqual(R.slice(0, 5), [["Hinata Miyazawa", "Japan", 5], ["Alexandra Popp", "Germany · 1 penalty", 4], ["Amanda Ilestedt", "Sweden", 4], ["Jill Roord", "Netherlands", 4], ["Kadidiatou Diani", "France · 2 penalties", 4]]);
+  assert.equal(R.length, 17, "the tenth scorer has three goals, so everyone on three is listed");
+  assert.ok(R.slice(5).every(r => r[2] === 3)); assert.deepEqual(R.slice(5).map(r => r[0]), R.slice(5).map(r => r[0]).sort((a, b) => a.localeCompare(b)), "players level on goals are in alphabetical order");
+  assert.match(text(html), /United States: Lindsey Heaps 2, Sophia Wilson 2\n164 goals in 64 matches, 8 of them own goals\. Players level on goals are listed in alphabetical order\.$/);
+  assert.equal(text(Cup.scorersLine(at())), "Hinata Miyazawa (Japan) · 5 goals");
+  assert.equal(list.reduce((n, x) => n + x.goals, 0), 164 - 8, "every goal but the own goals has a scorer");
+  assert.equal(list.reduce((n, x) => n + x.pens, 0), 20);
+  assert.equal(goalsOf("Chloe Kelly"), 1, "her two kicks in shoot-outs are not goals");
+  assert.equal(goalsOf("Laia Codina"), 1, "one goal for Spain; the own goal in the same match is not hers to count");
+  assert.equal(count(Cup.scorers(at(), "ESP"), /<div class="sr me">/g), 3, "the followed team's players stand out in the list");
+
+  /* As the tournament goes: one scorer after the first match, two level a few days in, and a crowd on one goal counted and not listed. */
+  assert.equal(text(Cup.scorersLine(at("2023-07-20T09:30:00Z"))), "Hannah Wilkinson (New Zealand) · 1 goal");
+  assert.match(text(Cup.scorers(at("2023-07-20T09:30:00Z"), "USA")), /1 goal in 1 match\. Players level/);
+  assert.equal(text(Cup.scorersLine(at("2023-07-23T12:00:00Z"))), "Hinata Miyazawa and Sophia Wilson · 2 goals each");
+  assert.match(text(Cup.scorers(at("2023-07-23T12:00:00Z"), "USA")), /United States: Sophia Wilson 2, Lindsey Heaps 1\n21 goals in 12 matches, 1 of them an own goal\./);
+  const day7 = Cup.scorers(at("2023-07-26T12:00:00Z"), "USA");
+  assert.equal(text(Cup.scorersLine(at("2023-07-26T12:00:00Z"))), "Ary Borges (Brazil) · 3 goals");
+  assert.ok(rows(day7).length <= 20 && rows(day7).every(r => r[2] >= 2), "only those above the crowd are listed"); assert.match(text(day7), /and 26 players on 1 goal\./);
+
+  /* Before a goal has been scored there is no list at all (and so no section on the page). */
+  assert.equal(Cup.scorers(D, "USA"), ""); assert.equal(Cup.scorersLine(D), ""); assert.equal(Cup.scorers(at("2023-07-20T07:30:00Z"), "USA"), "");
+  for (const junk of [null, {}, { matches: [{ st: "post", score: [1, 0], ev: "x" }, { st: "post", score: [1, 0], ev: [null, ["9'", 5, "g", "Nobody"], ["9'", 0, "g", ""], ["9'", 0, "y", "Booked"]] }] }]) assert.deepEqual(Cup.scorerList(junk), []);
+
+  /* Made-up cases: more than twenty players all on one goal; and two players of the same name on different teams. */
+  const team = id => ({ id, name: "Team " + id, abbr: id, group: "A", logo: "" });
+  const many = { teams: [team("A"), team("B")], matches: [{ id: "1", date: "2027-06-24T19:00Z", stage: "group", group: "A", home: "A", away: "B", st: "post", score: [21, 0], ev: Array.from({ length: 21 }, (_, i) => [i + 1 + "'", 0, "g", "Player " + String(i).padStart(2, "0")]) }] };
+  assert.equal(text(Cup.scorers(many, "X")), "21 players on 1 goal each.\n21 goals in 1 match. Players level on goals are listed in alphabetical order.");
+  assert.equal(text(Cup.scorersLine(many)), "21 players on 1 goal");
+  const twins = { teams: [team("A"), team("B")], matches: [{ id: "1", stage: "group", group: "A", home: "A", away: "B", st: "post", score: [2, 1], ev: [["1'", 0, "g", "Kim"], ["2'", 1, "p", "Kim"], ["3'", 0, "g", "Kim"]] }] };
+  assert.deepEqual(Cup.scorerList(twins), [{ name: "Kim", team: "A", goals: 2, pens: 0 }, { name: "Kim", team: "B", goals: 1, pens: 1 }]);
+  assert.equal(text(Cup.scorersLine(twins)), "Kim (Team A) · 2 goals");
 });

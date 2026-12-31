@@ -152,7 +152,7 @@ for (const w of [320, 360, 390, 768]) {
 }
 /* The same page once matches are played: the finished 2023 tournament run through it (?replay=2023), whole and
    stopped at moments when matches were on. This is what the 2027 page will look like from June 24. */
-const REPLAY = "/womens-world-cup.html%3Freplay%3D2023", LAST_GROUP_DAY = "%26at%3D2023-08-03T11%3A10Z", QUARTER_FINAL = "%26at%3D2023-08-11T01%3A30Z";
+const REPLAY = "/womens-world-cup.html%3Freplay%3D2023", REPLAY_IDS = "note," + CUP_IDS + ",scorers", LAST_GROUP_DAY = "%26at%3D2023-08-03T11%3A10Z", QUARTER_FINAL = "%26at%3D2023-08-11T01%3A30Z";
 test("Women's World Cup page, 2023 replay: the finished tournament is drawn in a real browser", opts, async () => {
   const dom = await open("/womens-world-cup.html?replay=2023");
   assert.match(section(dom, "note"), /Looking back\./); assert.match(dom, /<h1 id="title">Women's World Cup 2023<\/h1>/);
@@ -161,25 +161,27 @@ test("Women's World Cup page, 2023 replay: the finished tournament is drawn in a
   assert.equal((dom.match(/<table class="tbl">/g) || []).length, 9, "eight group tables and the followed team's own");
   assert.equal((section(dom, "schedule").match(/<div class="rs">/g) || []).length >= 64, true, "every match has its result");
   assert.equal((dom.match(/class="bm/g) || []).length, 16);
+  assert.match(section(dom, "scorers"), /Hinata Miyazawa \(Japan\) (&middot;|·) 5 goals/);
   const live = await open("/womens-world-cup.html?replay=2023&at=2023-08-03T11:10Z");
   assert.match(section(live, "head"), /<b>Live<\/b> now/); assert.match(section(live, "head"), /<span class="live">54'<\/span>/);
   assert.match(section(live, "groups"), /46 of 48 group matches played/);
   /* An address that asks for anything else gets the 2027 page. */
   const other = await open("/womens-world-cup.html?replay=1999&at=2023-08-03T11:10Z");
-  assert.match(other, /<h1 id="title">Women's World Cup 2027<\/h1>/); assert.ok(!/Looking back/.test(other)); assert.match(section(other, "head"), /days to the opening match|opening match is/);
+  assert.match(other, /<h1 id="title">Women's World Cup 2027<\/h1>/); assert.ok(!/Looking back/.test(other));
+  assert.match(other, /<div id="scorers"><\/div>/, "with no goal scored yet there is no scorers section"); assert.match(section(other, "head"), /days to the opening match|opening match is/);
 });
 for (const [what, at, widths] of [["every result", "", [320, 768]], ["the last group day, with two matches on", LAST_GROUP_DAY, [320, 390]], ["a quarter-final being played", QUARTER_FINAL, [360]]]) for (const w of widths) {
   test(`Women's World Cup page, 2023 replay (${what}): layout holds at ${w}px wide with every section opened`, opts, async () => {
-    const r = await probe("url=" + REPLAY + at + "&w=" + w + "&open=1&sections=note," + CUP_IDS);
+    const r = await probe("url=" + REPLAY + at + "&w=" + w + "&open=1&sections=" + REPLAY_IDS);
     checkLayout(r);
     /* Eight tables (two to a row on a wide screen), 64 rows of schedule, sixteen bracket boxes. */
-    assert.ok(r.sections.groups > 700 && r.sections.schedule > 4000 && r.sections.bracket > 600, "the sections were really opened, with tables and results in them: " + JSON.stringify(r.sections));
+    assert.ok(r.sections.groups > 700 && r.sections.schedule > 4000 && r.sections.bracket > 600 && r.sections.scorers > 300, "the sections were really opened, with tables, results and scorers in them: " + JSON.stringify(r.sections));
   });
 }
 test("Women's World Cup page, 2023 replay: as it opens it is still a few screens, not a scroll", opts, async () => {
-  const r = await probe("url=" + REPLAY + "&w=360&sections=note," + CUP_IDS);
+  const r = await probe("url=" + REPLAY + "&w=360&sections=" + REPLAY_IDS);
   checkLayout(r);
-  for (const id of ["groups", "schedule", "bracket", "stadiums"]) assert.ok(r.sections[id] >= 44 && r.sections[id] < 90, `#${id} is one line when folded (${r.sections[id]}px)`);
+  for (const id of ["groups", "schedule", "bracket", "scorers", "stadiums"]) assert.ok(r.sections[id] >= 44 && r.sections[id] < 90, `#${id} is one line when folded (${r.sections[id]}px)`);
 });
 test("Women's World Cup page: a fold the reader opened stays open when newer scores are drawn", opts, async () => {
   /* Open the schedule, its group-stage half and the first match's goals; then a score changes and the page redraws. */

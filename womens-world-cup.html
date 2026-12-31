@@ -157,6 +157,13 @@ summary::-webkit-details-marker{display:none}
 .replay .try{margin-top:8px;font-size:12.5px;color:var(--ink2)}
 .replay .try button{font:inherit;font-weight:600;color:var(--navy);background:none;border:0;padding:0;min-height:36px;text-decoration:underline;cursor:pointer}
 
+/* Scorers: a name with the team under it, the goals at the right */
+.sr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.sp{font-size:14px;font-weight:600;line-height:1.3}
+.sp small{display:block;font-size:12px;font-weight:500;color:var(--ink3)}
+.sp small .lg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.sg{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.sr.me .sp{color:var(--navy)}
 /* Stadiums */
 .sd{padding:8px 0;border-bottom:1px solid var(--line)}
 .sd:last-child{border-bottom:0}
@@ -176,6 +183,7 @@ summary::-webkit-details-marker{display:none}
   <div id="groups"></div>
   <div id="schedule"></div>
   <div id="bracket"></div>
+  <div id="scorers"></div>
   <div id="stadiums"></div>
 
   <p class="foot">
@@ -242,6 +250,7 @@ function render() {
   put("groups", sec("groups", "Groups", Cup.groupsLine(d), Cup.groups(d, FOCUS)));
   put("schedule", sec("schedule", "Schedule", Cup.scheduleLine(d), Cup.schedule(d, FOCUS)));
   put("bracket", sec("bracket", "Bracket", Cup.bracketLine(d), Cup.bracket(d, FOCUS)));
+  put("scorers", Cup.scorersLine(d) ? sec("scorers", "Scorers", Cup.scorersLine(d), Cup.scorers(d, FOCUS)) : "");     // nothing until a goal has been scored
   put("stadiums", sec("stadiums", "Stadiums", Cup.stadiumsLine(d), Cup.stadiums(d, FOCUS)));
   const at = Date.parse(S.d.captured);
   $("stamp").textContent = REPLAY ? "" : S.liveAt ? "Scores checked at " + new Date(S.liveAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + (S.liveBad ? " (the latest try failed)" : "") + ". " : isNaN(at) ? "" : "Data last updated " + stampDay(at) + ". ";

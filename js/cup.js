@@ -499,6 +499,43 @@ const Cup = (() => {
     return `Final on ${esc(dayLabel(f.date, tz))} in ${esc(ix.city(f))}`;
   }
 
+  /* ── Scorers ──
+     Everyone who has scored, most goals first: [{ name, team, goals, pens }]. An own goal belongs to nobody's count,
+     and a shoot-out's kicks are not goals. Players level on goals are in alphabetical order: FIFA parts them by
+     assists and then minutes played, which this feed does not carry. */
+  function scorerList(d) {
+    const by = new Map();
+    for (const m of (d && d.matches) || []) {
+      if (!started(m)) continue;
+      for (const e of Array.isArray(m.ev) ? m.ev : []) {
+        if (!Array.isArray(e) || (e[2] !== "g" && e[2] !== "p") || !e[3] || (e[1] !== 0 && e[1] !== 1)) continue;
+        const team = e[1] ? m.away : m.home, k = team + "|" + e[3], x = by.get(k) || { name: String(e[3]), team, goals: 0, pens: 0 };
+        x.goals++; if (e[2] === "p") x.pens++; by.set(k, x);
+      }
+    }
+    return [...by.values()].sort((a, b) => b.goals - a.goals || a.name.localeCompare(b.name));
+  }
+  /* The leading scorers: the first ten and anyone level with the tenth, unless that is a crowd (more than twenty),
+     in which case only those above it are listed and the crowd is counted. Then the followed team's own scorers,
+     and the tournament's goals in all. Nothing until a goal has been scored. */
+  function scorers(d, abbr) {
+    const all = scorerList(d); if (!all.length) return "";
+    const ix = index(d), me = focusTeam(d, abbr), floor = all[Math.min(all.length, 10) - 1].goals, top = all.filter(x => x.goals >= floor);
+    const shown = top.length > 20 ? all.filter(x => x.goals > floor) : top, crowd = top.length > 20 ? top.length - shown.length : 0;
+    const one = x => { const t = ix.teams.get(x.team); return `<div class="sr${me && x.team === me.id ? " me" : ""}"><span class="sp">${esc(x.name)}<small>${t ? logo(t) + esc(t.name) : ""}${x.pens ? ` &middot; ${x.pens} ${x.pens === 1 ? "penalty" : "penalties"}` : ""}</small></span><b class="sg">${x.goals}</b></div>`; };
+    const mine = me ? all.filter(x => x.team === me.id) : [], played = (d.matches || []).filter(started), goals = played.reduce((n, m) => n + int(m.score[0]) + int(m.score[1]), 0);
+    const own = played.reduce((n, m) => n + (Array.isArray(m.ev) ? m.ev : []).filter(e => Array.isArray(e) && e[2] === "o").length, 0);
+    return shown.map(one).join("")
+      + (crowd ? `<div class="cnote after">${shown.length ? "and " : ""}${crowd} players on ${floor} ${floor === 1 ? "goal" : "goals"}${shown.length ? "" : " each"}.</div>` : "")
+      + (mine.length ? `<div class="cnote after"><b>${esc(me.name)}:</b> ${mine.map(x => `${esc(x.name)} ${x.goals}`).join(", ")}</div>` : "")
+      + `<div class="cnote after">${goals} ${goals === 1 ? "goal" : "goals"} in ${played.length} ${played.length === 1 ? "match" : "matches"}${own === 1 ? ", 1 of them an own goal" : own ? `, ${own} of them own goals` : ""}. Players level on goals are listed in alphabetical order.</div>`;
+  }
+  function scorersLine(d) {
+    const all = scorerList(d); if (!all.length) return "";
+    const ix = index(d), lead = all.filter(x => x.goals === all[0].goals), n = all[0].goals, team = x => { const t = ix.teams.get(x.team); return t ? " (" + esc(t.name) + ")" : ""; };
+    return lead.length === 1 ? `${esc(lead[0].name)}${team(lead[0])} &middot; ${n} ${n === 1 ? "goal" : "goals"}` : lead.length <= 3 ? `${esc(list(lead.map(x => x.name)))} &middot; ${n} ${n === 1 ? "goal" : "goals"} each` : `${lead.length} players on ${n} ${n === 1 ? "goal" : "goals"}`;
+  }
+
   function stadiums(d, abbr) {
     const me = focusTeam(d, abbr), all = d.matches || [];
     return (d.venues || []).map(v => {
@@ -512,7 +549,7 @@ const Cup = (() => {
   const stadiumsLine = d => { const v = d.venues || []; return v.length ? `${v.length} ${v.length === 1 ? "stadium" : new Set(v.map(x => x.city)).size === v.length ? "cities" : "stadiums"}` : ""; };
 
   return { esc, ROUND, RES, sameTv, dayKey, dayLabel, timeLabel, zoneLabel, span, index, focusTeam, slotText, openTeam, result, apply, table, conduct, filled, asOf, phase, watch, byDay, tree, pathOf,
-    head, row, focusCard, groups, groupsLine, schedule, scheduleLine, bracket, bracketLine, stadiums, stadiumsLine };
+    head, row, focusCard, groups, groupsLine, schedule, scheduleLine, bracket, bracketLine, scorerList, scorers, scorersLine, stadiums, stadiumsLine };
 })();
 
 if (typeof module === "object" && module.exports) module.exports = Cup;
