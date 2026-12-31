@@ -440,3 +440,22 @@ test("cup page: the scorers, once there are any", () => {
   assert.deepEqual(Cup.scorerList(twins), [{ name: "Kim", team: "A", goals: 2, pens: 0 }, { name: "Kim", team: "B", goals: 1, pens: 1 }]);
   assert.equal(text(Cup.scorersLine(twins)), "Kim (Team A) · 2 goals");
 });
+
+test("cup page: the app links to it, search engines may list it, and it opens offline", () => {
+  const read = f => readFileSync(path.join(HERE, "..", f), "utf8");
+  for (const f of ["index.html", "ao.html"]) {
+    const html = read(f);
+    assert.match(html, /<a class="morerow" href="womens-world-cup\.html">\s*<span class="ctitle">[^<]*Women's World Cup 2027<\/span>/, f + " links to the page by name");
+    assert.ok(html.indexOf('<a class="morerow" href="womens-world-cup.html"') < html.indexOf('<a class="morerow" href="worldcup.html"'), f + ": the tournament still to come is listed above the one that is over");
+    assert.equal((html.match(/<div class="kicker">More in the app<\/div>/g) || []).length, 1, f + ": one card for the app's other pages, not one each");
+  }
+  const page = read("womens-world-cup.html");
+  assert.ok(!/<meta name="robots"/i.test(page), "nothing keeps the page out of search engines now that the app links to it");
+  assert.match(page, /<link rel="canonical" href="https:\/\/jerredcook\.github\.io\/wc2026\/womens-world-cup\.html">/, "a replay address counts as this page, not as another one");
+  assert.ok(read("sitemap.xml").includes("<loc>https://jerredcook.github.io/wc2026/womens-world-cup.html</loc>"));
+  const shell = /const SHELL = (\[[^\]]*\])/.exec(read("sw.js"))[1];
+  for (const f of ["./womens-world-cup.html", "./js/cup.js"]) assert.ok(shell.includes(`"${f}"`), f + " is kept for offline use");
+  /* What the card says is what the tournament file says. */
+  assert.match(read("index.html"), /Brazil, June 24 to July 25 &middot; the eight groups, all 64 matches in your time zone/);
+  assert.deepEqual([D.host, D.start, D.end, D.groups.length, D.matches.length], ["Brazil", "2027-06-24", "2027-07-25", 8, 64]);
+});

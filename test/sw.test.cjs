@@ -45,7 +45,7 @@ test("install: takes over at once and stores the app's own files", async () => {
   const w = worker({ network: () => ok("x") });
   await w.fire("install");
   assert.equal(w.log.skipWaiting, 1);
-  for (const f of ["./", "./index.html", "./js/core.js", "./worldcup.html"]) assert.ok(w.log.added.includes(f), f + " is not in the offline set");
+  for (const f of ["./", "./index.html", "./js/core.js", "./worldcup.html", "./womens-world-cup.html", "./js/cup.js"]) assert.ok(w.log.added.includes(f), f + " is not in the offline set");
 });
 
 test("activate: older versions' caches are cleared out", async () => {

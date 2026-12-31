@@ -11,6 +11,11 @@ How the numbers work, for a version like 0.1.2:
 
 Schedules, squads, scores and rankings refresh on their own all day. Those are content updates, not new versions, and are not listed here.
 
+## 0.4.0 — 2026-12-31
+
+- **The Women's World Cup 2027 has a page.** A new link at the bottom of the app, above the one for the World Cup, opens it: the eight groups, all 64 matches under your own days and times, the knockout bracket and the stadiums in Brazil. The United States' group, its three matches and where finishing first or second would lead are at the top. The tournament runs from June 24 to July 25, 2027; three of its 32 places are still to be won in February.
+- **Ready for the tournament.** From the first match the page shows live scores, the group tables, each result with its goals, the bracket as it fills in and the leading scorers.
+
 ## 0.3.2 — 2026-12-01
 
 - **Where to watch, up top.** The watch party card at the top of the page now names the channels showing the match ("Watch on Paramount+"), so you no longer have to scroll down to the match card to find them.

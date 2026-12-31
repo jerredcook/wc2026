@@ -8,7 +8,7 @@
 /* The app's version. This line is the only place the number lives: the footer,
    the anonymous error reports and the release check all read it from here.
    "-pre" means "on the way to that version, not released yet". See CHANGELOG.md. */
-const VERSION = "0.3.2";
+const VERSION = "0.4.0";
 /* The feed shortens Telemundo to "Tele", which reads as a typo. Every place a channel is drawn goes through this. */
 const tvName = x => (x === "Tele" ? "Telemundo" : String(x));
 

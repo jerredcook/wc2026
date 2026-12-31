@@ -177,7 +177,12 @@ details[open]>summary::before{content:"▾ "}
 .mx{grid-column:1 / -1}
 .empty{font-size:13px;color:var(--ink3);padding:6px 0}
 .foot{font-size:11px;color:var(--ink3);line-height:1.6;margin-top:18px}
-.morecard{display:block;text-decoration:none;color:inherit}
+/* The other pages of the app: one card, a row for each, the whole row a link */
+.otherpages{padding-bottom:6px}
+.morerow{display:block;text-decoration:none;color:inherit;padding:10px 0}
+.morerow+.morerow{border-top:1px solid var(--line)}
+.morerow .ctitle,.morerow .cnote{display:block}
+.morerow .cnote{margin:2px 0 0}
 .btn,.fb{min-height:36px}
 .seg button,.step button,.call .lock,dialog button{min-height:36px}
 button:focus-visible,a:focus-visible,[role=button]:focus-visible,summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:6px}
@@ -400,11 +405,17 @@ a.btn{display:inline-block;text-decoration:none;color:var(--ink)}
 
   <div id="poll"></div>
 
-  <a class="card morecard" href="worldcup.html">
+  <div class="card otherpages">
     <div class="kicker">More in the app</div>
-    <div class="ctitle" style="margin-top:4px">🏆 World Cup</div>
-    <div class="cnote" style="margin:2px 0 0">The complete 2026 tournament, preserved match by match &middot; men's &amp; women's FIFA world rankings &middot; every World Cup since 1930 &rarr;</div>
-  </a>
+    <a class="morerow" href="womens-world-cup.html">
+      <span class="ctitle">🏆 Women's World Cup 2027</span>
+      <span class="cnote">Brazil, June 24 to July 25 &middot; the eight groups, all 64 matches in your time zone and the road to the final &rarr;</span>
+    </a>
+    <a class="morerow" href="worldcup.html">
+      <span class="ctitle">🏆 World Cup</span>
+      <span class="cnote">The complete 2026 tournament, preserved match by match &middot; men's &amp; women's FIFA world rankings &middot; every World Cup since 1930 &rarr;</span>
+    </a>
+  </div>
 
   <p class="foot">
     <a id="ver" href="https://github.com/jerredcook/wc2026/blob/main/CHANGELOG.md" target="_blank" rel="noopener">AO Matchday</a> &middot; <a href="privacy.html">Privacy</a> &middot; The matchday app of AO Central New Jersey, built by a chapter member. Not a product of American Outlaws national, and not affiliated with or endorsed by U.S. Soccer, Concacaf or FIFA. American Outlaws chapter and watch party listings are copied from theamericanoutlaws.com.
