@@ -101,6 +101,14 @@ test("every workflow that pushes also starts the deploy, and is allowed to", () 
   assert.ok(deploy.indexOf("build-id.mjs") < deploy.indexOf("upload-pages-artifact"), "the fingerprint is written before the site is uploaded");
 });
 
+test("Google Search Console's ownership file is in place, exactly as Google wrote it", () => {
+  /* The owner proved the site is theirs to Google with this file (2026-12-31), for the address https://jerredcook.github.io/wc2026/.
+     Google reads it again from time to time: if it is deleted, renamed or edited, the owner loses the search data.
+     It has to sit at the top of the site, beside the sitemap it lets them submit. */
+  assert.equal(read("googleed13ea0531007a68.html"), "google-site-verification: googleed13ea0531007a68.html");
+  assert.ok(exists("sitemap.xml"));
+});
+
 test("every scheduled workflow can also be started by hand", () => {
   const dir = path.join(ROOT, ".github", "workflows");
   for (const f of fs.readdirSync(dir)) {
